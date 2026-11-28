@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en" class="vyora-dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ef233c">
+<title>VYORA — Fitness Copilot</title>
+<link rel="icon" href="assets/vyora-logo.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="css/vyora-pro.css">
+<link rel="stylesheet" href="css/pace.css">
+<link rel="stylesheet" href="css/ovula-home.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/orb/orb.css">
+</head>
+
+<div class="app">
+  <!-- Left sidebar navigation (replaces horizontal top bar) -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+  <nav class="rail" id="appSidebar" aria-label="Main navigation">
+    <div class="rail-top">
+      <div class="brand" title="VYORA">
+        <div class="brand-row">
+          <img class="brand-icon" src="assets/vyora-icon.png" alt="" aria-hidden="true" />
+          <img class="brand-wordmark" src="assets/vyora-wordmark.png" alt="VYORA" />
+          <img class="brand-logo-mark" src="assets/vyora-icon.png" alt="VYORA" aria-hidden="true" />
+        </div>
+        <span class="brand-sub">AI FITNESS COPILOT</span>
+      </div>
+      <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Collapse sidebar" title="Collapse sidebar">
+        <span aria-hidden="true">«</span>
+      </button>
+    </div>
+    <div class="rail-nav" role="list">
+      <button type="button" class="navbtn active" data-target="home" role="listitem" title="Home">
+        <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg></span>
+        <span class="nav-label">Home</span>
+      </button>
+      <button type="button" class="navbtn" data-target="vyora" role="listitem" title="VYORA Chat">
+        <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9l-4 3v-3H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/></svg></span>
+        <span class="nav-label">VYORA</span>
+      </button>
+      <button type="button" class="navbtn" data-target="workout" role="listitem" title="Workout">
+        <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 8v8M17 8v8M4 10v4h3M17 10h3v4h-3M10 12h4"/></svg></span>
+        <span class="nav-label">Workout</span>
+      </button>
+      <button type="button" class="navbtn" data-target="training" role="listitem" title="Special Training">
+        <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 3 5 14h7l-1 7 8-11h-7l1-7z"/></svg></span>
+        <span class="nav-label">Special Training</span>
+      </button>
+      <button type="button" class="navbtn" data-target="diet" role="listitem" title="Diet">
+        <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c-2 4-6 6-6 10a6 6 0 0 0 12 0c0-4-4-6-6-10z"/></svg></span>
+        <span class="nav-label">Diet</span>
+      </button>
+      <button type="button" class="navbtn" data-target="locator" role="listitem" title="Gyms &amp; Cafés">
+        <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.2-7-11a7 7 0 1 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <span class="nav-label">Gyms &amp; Cafés</span>
+      </button>
+      <button type="button" class="navbtn" data-target="community" role="listitem" title="Community">
+        <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 11a3 3 0 1 0-2.8-4M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM4 19c0-2.5 2.2-4.5 5-4.5.8 0 1.5.1 2.2.4M14 14.5c2.8 0 5 2 5 4.5"/></svg></span>
+        <span class="nav-label">Community</span>
+      </button>
+      <button type="button" class="navbtn" data-target="ovula" role="listitem" title="OVULA">
+        <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <span class="nav-label">OVULA</span>
+      </button>
+      <button type="button" class="navbtn" data-target="business" role="listitem" title="For Business">
+        <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9l8-5 8 5v10H4zM9 19v-6h6v6"/></svg></span>
+        <span class="nav-label">For Business</span>
+      </button>
+      <button type="button" class="navbtn" data-target="health" role="listitem" title="Health Journey">
+        <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h4l2-5 3 10 2-5h5"/></svg></span>
+        <span class="nav-label">Health Journey</span>
+      </button>
+      <button type="button" class="navbtn" data-target="pro" role="listitem" title="VYORA Pro">
+        <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.2 5.4L20 9.2l-4 3.9.9 5.9L12 16.2 7.1 19l.9-5.9-4-3.9 5.8-.8L12 3z"/></svg></span>
+        <span class="nav-label">VYORA Pro</span>
+      </button>
+    </div>
+    <div class="rail-foot">
+      <div class="rail-foot-chip" title="Session">
+        <span class="rail-foot-avatar" aria-hidden="true"><img src="assets/vyora-logo.png" alt="" /></span>
+        <span class="rail-foot-meta">
+          <strong class="rail-foot-name">Guest</strong>
+          <span class="rail-foot-plan">Local session</span>
+        </span>
+      </div>
+      <p class="rail-foot-note">Prototype · AI via Gemini when configured</p>
+    </div>
+  </nav>
+  <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-controls="appSidebar" aria-expanded="false">
+    <span class="mobile-menu-bars" aria-hidden="true"></span>
+  </button>
+
+  
+  <!-- Permanent app top navbar (all pages) -->
+  <header class="app-topbar" id="appTopbar" role="banner">
+    <button type="button" class="app-topbar-search" id="appTopSearch" title="Search (Ctrl K)" aria-label="Search workouts, exercises, nutrition">
+      <span class="app-topbar-search-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </span>
+      <span class="app-topbar-search-placeholder">Search workouts, exercises, nutrition…</span>
+      <kbd class="app-topbar-kbd">Ctrl K</kbd>
+    </button>
+    <div class="app-topbar-right">
+      <div class="app-streak-badge" title="Daily streak" aria-label="12 day streak">
+        <video class="app-streak-fire" src="assets/firestreak.webm" autoplay muted loop playsinline aria-hidden="true"></video>
+        <span class="app-streak-count" id="vyoraStreakCount">12</span>
+              </div>
+      <button type="button" class="app-notify-btn" id="appNotifyBtn" title="Notifications" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9a6 6 0 0 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+        <span class="app-notify-dot" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+
+    <!-- HOME / VYORA COPILOT -->
+    <section id="home" class="view active">
+      <header class="editorial-hero">
+        <div class="hero-kicker"><span class="hero-mark">✦</span> VYORA FITNESS INTELLIGENCE · 01</div>
+        <div class="hero-title-wrap">
+          <div class="hero-title">BUILD</div>
+          <div class="hero-title">YOUR</div>
+          <div class="hero-title hero-title-outline">STRENGTH</div>
+        </div>
+        <div class="hero-meta">
+          <p>REDESIGN YOUR ROUTINE.<br>TRAIN SMARTER. LIVE STRONGER.</p>
+          <button class="btn hero-cta" data-target="workout">EXPLORE TRAINING ↗</button>
+          <span class="hero-index">VYORA™ / 2026</span>
+        </div>
+        <div class="hero-auth" role="group" aria-label="Account options">
+          <button type="button" class="btn ghost hero-auth-btn hero-auth-login" aria-disabled="true" title="Coming soon">LOGIN / SIGN UP</button>
+          <button type="button" class="btn hero-cta hero-auth-btn hero-auth-guest" id="heroGuestBtn">CONTINUE AS GUEST ↓</button>
+        </div>
+      </header>
+      <div class="editorial-divider"><span>AI-POWERED FITNESS COPILOT</span><span>REAL-TIME · PERSONAL · HUMAN</span></div>
+      <div class="deck">
+        <div class="deck-ring"></div>
+        <div class="orbit orbit-9">
+          <button class="node" style="--i:0" data-target="workout"><span>🏋</span>Workout</button>
+          <button class="node" style="--i:1" data-target="training"><span>⚡</span>Training</button>
+          <button class="node" style="--i:2" data-target="diet"><span>🥗</span>Diet</button>
+          <button class="node" style="--i:3" data-target="locator"><span>📍</span>Gyms</button>
+          <button class="node" style="--i:4" data-target="community"><span>🎥</span>Community</button>
+          <button class="node" style="--i:5" data-target="ovula"><span>🌸</span>OVULA</button>
+          <button class="node" style="--i:6" data-target="business"><span>📈</span>Business</button>
+          <button class="node" style="--i:7" data-target="health"><span>💊</span>Health</button>
+          <button class="node" style="--i:8" data-target="pro"><span>⭐</span>VYORA Pro</button>
+        </div>
+        <div class="deck-core">
+          <div class="orb orb-hero" id="orb">
+            <div class="orb-face"><svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+              <path d="M80,8C40,8 18,42 20,92c1,34 10,58 20,74v-64c0-48 16-72 40-72s40,24 40,72v64c10-16 19-40 20-74C142,42 120,8 80,8Z" fill="#1a181c"/>
+              <path d="M10,200 Q80,148 150,200 L150,225 L10,225 Z" fill="var(--accent)"/>
+              <ellipse cx="80" cy="100" rx="44" ry="52" fill="#E8BE9C"/>
+              <ellipse cx="42" cy="108" rx="7" ry="10" fill="#E4B594"/>
+              <ellipse cx="118" cy="108" rx="7" ry="10" fill="#E4B594"/>
+              <path d="M36,80C42,50 60,38 80,38S118,50 124,80C108,60 94,55 80,57S52,60 36,80Z" fill="#221f26"/>
+              <path class="brow l" d="M50,80Q58,74 68,78" stroke="#2b2730" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path class="brow r" d="M92,78Q102,74 110,80" stroke="#2b2730" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <g class="eye l"><path d="M50,96Q60,87 70,96Q60,105 50,96Z" fill="#fff"/><circle cx="60" cy="96" r="5.6" fill="#4a3222"/><circle cx="61.6" cy="93.8" r="1.7" fill="#fff"/><path d="M50,96Q60,86 70,96" stroke="#241f26" stroke-width="1.7" fill="none" stroke-linecap="round"/></g>
+              <g class="eye r"><path d="M90,96Q100,87 110,96Q100,105 90,96Z" fill="#fff"/><circle cx="100" cy="96" r="5.6" fill="#4a3222"/><circle cx="101.6" cy="93.8" r="1.7" fill="#fff"/><path d="M90,96Q100,86 110,96" stroke="#241f26" stroke-width="1.7" fill="none" stroke-linecap="round"/></g>
+              <path d="M80,96Q76,110 80,115Q84,112 82,109" stroke="#c99a78" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".5"/>
+              <ellipse cx="52" cy="118" rx="8" ry="5" fill="#e39a8a" opacity=".3"/>
+              <ellipse cx="108" cy="118" rx="8" ry="5" fill="#e39a8a" opacity=".3"/>
+              <path class="mouth mouth-closed" d="M64,132Q80,137 96,132Q80,142 64,132Z" fill="#c76c81"/>
+                <ellipse class="mouth mouth-open" cx="80" cy="136" rx="14" ry="8" fill="#8b3a4a" opacity="0"/>
+            </svg></div>
+            <div class="wave" id="orbWave">👋</div>
+          </div>
+          <p class="deck-tag">VYORA</p>
+          <p class="deck-sub">Your AI Fitness Copilot</p>
+        </div>
+      </div>
+      <div class="voicebar deck-voice"><div class="eq"><i></i><i></i><i></i><i></i><i></i></div><p class="orb-status" id="orbStatus">Ready</p></div>
+      <p class="deck-hint">Tap a node to explore, or scroll down to talk and build your plan.</p>
+
+      <div class="grid cols-3" style="margin-bottom:26px;">
+        <div class="stat"><b>12</b><span>day streak</span></div>
+        <div class="stat"><b>Push Day</b><span>today's workout</span></div>
+        <div class="stat"><b>1,840</b><span>kcal target</span></div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;" id="profileCard">
+        <h3 style="margin-top:0;">Build my plan</h3>
+        <p style="margin-top:0;">Tell VYORA about yourself and get a diet, workout, nearby gym, demo videos, and supplement picks made for you.</p>
+        <div class="grid cols-3">
+          <div class="field"><label for="pHeight">Height (cm)</label><input id="pHeight" type="number" placeholder="e.g. 170"/></div>
+          <div class="field"><label for="pWeight">Weight (kg)</label><input id="pWeight" type="number" placeholder="e.g. 65"/></div>
+          <div class="field"><label for="pAge">Age</label><input id="pAge" type="number" min="16" max="90" required placeholder="e.g. 28"/></div>
+          <div class="field"><label for="pGender">Gender</label>
+            <select id="pGender" style="width:100%;">
+              <option value="male">Male</option><option value="female">Female</option><option value="other">Other / Prefer not to say</option>
+            </select>
+          </div>
+          <div class="field"><label for="pDiet">Diet preference</label>
+            <select id="pDiet" style="width:100%;">
+              <option value="veg">Vegetarian</option><option value="nonveg">Non-vegetarian</option>
+              <option value="vegan">Vegan</option><option value="keto">Keto</option>
+            </select>
+          </div>
+          <div class="field"><label for="pGoal">Transformation goal</label>
+            <select id="pGoal" style="width:100%;">
+              <option value="general">General wellness</option><option value="fatloss">Fat loss</option><option value="musclegain">Muscle gain</option>
+              <option value="recomp">Body recomposition</option><option value="endurance">Endurance</option>
+            </select>
+          </div>
+          <div class="field"><label for="pActivity">Activity level</label>
+            <select id="pActivity" style="width:100%;">
+              <option value="light">Light</option><option value="sedentary">Sedentary</option>
+              <option value="moderate">Moderate</option><option value="active">Active</option>
+            </select>
+          </div>
+          <div class="field"><label for="pCuisine">Cuisine</label>
+            <select id="pCuisine" style="width:100%;">
+              <option value="any">Any</option><option value="north-indian">North Indian</option>
+              <option value="south-indian">South Indian</option>
+            </select>
+          </div>
+          <div class="field allergy-field"><span class="field-label">Allergies</span>
+            <div id="pAllergies" class="checkbox-row">
+              <label><input type="checkbox" value="nuts"> Nuts</label>
+              <label><input type="checkbox" value="soy"> Soy</label>
+              <label><input type="checkbox" value="gluten"> Gluten</label>
+              <label><input type="checkbox" value="dairy"> Dairy</label>
+              <label><input type="checkbox" value="eggs"> Eggs</label>
+              <label><input type="checkbox" value="fish"> Fish</label>
+            </div>
+          </div>
+                    <div class="field"><label for="pExperience">Training experience</label>
+            <select id="pExperience" style="width:100%;">
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="field"><label for="pDaysPerWeek">Training days / week</label>
+            <select id="pDaysPerWeek" style="width:100%;">
+              <option value="3">3 days</option>
+              <option value="4" selected>4 days</option>
+              <option value="5">5 days</option>
+              <option value="6">6 days</option>
+            </select>
+          </div>
+          <div class="field"><label for="pEquipment">Equipment</label>
+            <select id="pEquipment" style="width:100%;">
+              <option value="none">Bodyweight only</option>
+              <option value="minimal" selected>Minimal (bands / backpack)</option>
+              <option value="dumbbells">Dumbbells</option>
+              <option value="full_gym">Full gym</option>
+            </select>
+          </div>
+          <div class="field"><label for="pSessionMinutes">Session length (min)</label>
+            <input id="pSessionMinutes" type="number" min="15" max="90" value="35" placeholder="e.g. 35"/>
+          </div>
+          <div class="field"><label for="pLocation">City or neighborhood <span style="opacity:0.7;font-weight:400">(optional)</span></label>
+            <input id="pLocation" type="text" maxlength="80" placeholder="e.g. Koramangala, Jaipur" autocomplete="address-level2"/>
+          </div>
+<div class="field"><label>&nbsp;</label><button class="btn" id="pGenerate" style="width:100%;">Generate my plan</button></div>
+        </div>
+        <p id="pFormError" class="form-error" role="alert"></p>
+        <p id="pLocStatus" style="font-size:12.5px;margin:2px 0 0;"></p>
+      </div>
+
+      <div id="planResults" style="display:none;margin-bottom:20px;">
+        <div class="grid cols-2">
+          <div class="card">
+            <h3 style="margin-top:0;">Your diet plan</h3>
+            <p id="rDietSummary" style="margin-top:0;"></p>
+            <div id="rMeals"></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">Your workout split</h3>
+            <p id="rWorkoutSummary" style="margin-top:0;"></p>
+            <div id="rWorkoutDays"></div>
+          </div>
+        </div>
+        <div class="grid cols-2" style="margin-top:14px;">
+          <div class="card">
+            <h3 style="margin-top:0;">Gyms near you</h3>
+            <div id="rGyms"></div>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">Supplements to consider</h3>
+            <div id="rSupps"></div>
+            <p style="font-size:12px;margin-top:10px;">Suggestions, not prescriptions — check with a professional first.</p>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px;">
+          <h3 style="margin-top:0;">Demo videos to watch</h3>
+          <div class="grid cols-3" id="rVideos"></div>
+        </div>
+        <div class="card" style="margin-top:14px;">
+          <h3 style="margin-top:0;">Gemini AI Plan Review</h3>
+          <p id="aiPlanStatus">Generate a plan to request an AI review tailored to your goal and preferences.</p>
+          <div id="aiPlanText" style="white-space:pre-wrap;"></div>
+        </div>
+      </div>
+
+            <div class="card vyora-chat-cta">
+        <div class="orb-wrap" style="align-items:center;">
+          <div>
+            <h3 style="margin:0 0 4px;">Talk to VYORA</h3>
+            <p style="margin:0;color:var(--muted);">Your AI fitness copilot — coaching personalities, voice, and real Gemini replies.</p>
+          </div>
+          <button type="button" class="btn" data-target="vyora">Open VYORA Chat ↗</button>
+        </div>
+      </div>
+</section>
+
+    <!-- WORKOUT -->
+    
+    <!-- VYORA COPILOT CHAT -->
+    <section id="vyora" class="view vyora-page">
+      <header class="v-topbar">
+        <div class="v-brand-line">
+          <img class="v-brand-logo" src="assets/vyora-logo.png" alt="VYORA" />
+          <span class="v-brand-sep">/</span>
+          <span class="v-brand-sub">FITNESS COPILOT</span>
+        </div>
+        <div class="v-topbar-right">
+          <span class="v-online" title="Connected"><i></i> ONLINE</span>
+          <div class="v-persona-wrap">
+            <label class="sr-only" for="vyoraPersonaSelect">Coaching personality</label>
+            <select id="vyoraPersonaSelect" class="v-persona-select" aria-label="Coaching personality">
+              <option value="calm">Calm Guide</option>
+              <option value="drill">Drill Sergeant</option>
+              <option value="bro">Gym Bro</option>
+              <option value="nerd">Data Nerd</option>
+            </select>
+          </div>
+          <button type="button" class="v-new-chat" id="vyoraNewChat" title="Start a new chat">+ New chat</button>
+        </div>
+      </header>
+
+      <!-- Hidden legacy persona row for existing JS hooks -->
+      <div id="personaRow" class="persona-row v-persona-legacy" hidden aria-hidden="true" style="display:none!important">
+        <button data-p="calm" class="active">Calm Guide</button>
+        <button data-p="drill">Drill Sergeant</button>
+        <button data-p="bro">Gym Bro</button>
+        <button data-p="nerd">Data Nerd</button>
+      </div>
+
+      <!-- Speech orb (kept for lip-sync / speakWithOrb) -->
+      <div class="v-orb-slot" aria-hidden="true">
+        <div class="orb v-energy-orb" id="orbChat" style="display:none"></div>
+        <div class="wave" id="orbChatWave" hidden></div>
+        <p class="orb-status" id="orbChatStatus" hidden>Ready</p>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div class="v-empty" id="vyoraEmpty">
+        <div class="v-empty-orb" aria-hidden="true">
+          <div id="vyoraOrbEmpty" class="vyora-orb" role="img" aria-label="VYORA orb"></div>
+        </div>
+        <p class="v-empty-tag">DISCIPLINE BUILDS A BETTER <em>YOU</em></p>
+        <div class="v-empty-composer">
+          <div class="v-composer-shell">
+            <input id="vyoraInputEmpty" class="v-input" type="text" placeholder="Ask VYORA anything..." autocomplete="off" />
+            <div class="v-composer-tools">
+              <span class="v-composer-spacer"></span>
+              <button type="button" class="mic v-mic" id="vyoraMicEmpty" title="Voice input" aria-label="Voice input">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+              </button>
+              <button type="button" class="v-send" id="vyoraSendEmpty" title="Send" aria-label="Send">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3.4 20.6 21 12 3.4 3.4 3 10.8 15 12 3 13.2z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="v-suggestions" id="vyoraSuggestions">
+          <button type="button" class="v-sug" data-prompt="Give me a beginner full-body workout plan for this week.">
+            <span class="v-sug-ico">🏋</span>
+            <span class="v-sug-body"><strong>Workout Suggestions</strong><small>Get personalised workout plans for your goals.</small></span>
+            <span class="v-sug-arrow">→</span>
+          </button>
+          <button type="button" class="v-sug" data-prompt="Suggest a simple high-protein Indian meal plan for fat loss.">
+            <span class="v-sug-ico">🥣</span>
+            <span class="v-sug-body"><strong>Diet &amp; Nutrition Advice</strong><small>Get meal plans, calorie guidance and healthy food options.</small></span>
+            <span class="v-sug-arrow">→</span>
+          </button>
+          <button type="button" class="v-sug" data-prompt="How should I recover after a hard leg day?">
+            <span class="v-sug-ico">💬</span>
+            <span class="v-sug-body"><strong>Fitness Guidance</strong><small>Ask anything about fitness, recovery, supplements and more.</small></span>
+            <span class="v-sug-arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ACTIVE CHAT STATE -->
+      <div class="v-chat" id="vyoraChatPanel" hidden>
+        <div class="v-chat-intro" id="vyoraChatIntro">
+          <div id="vyoraOrbChat" class="vyora-orb v-chat-intro-orb" aria-hidden="true"></div>
+          <div>
+            <h2>Your next rep starts here.</h2>
+            <p>A little progress, every day.</p>
+          </div>
+        </div>
+        <div class="chat-log v-chat-log" id="vyoraLog"></div>
+        <button type="button" class="v-jump-latest" id="vyoraJumpLatest" title="Jump to latest messages" aria-label="Jump to latest messages">↓</button>
+      </div>
+
+      <!-- Bottom composer (chat mode) -->
+      <div class="v-bottom-composer" id="vyoraBottomComposer" hidden>
+        <div class="v-composer-shell v-composer-shell-bar">
+          <input id="vyoraInput" class="v-input" type="text" placeholder="Ask VYORA about your workout, meals, recovery…" autocomplete="off" />
+          <button type="button" class="mic v-mic" id="vyoraMic" title="Voice input" aria-label="Voice input">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          </button>
+          <button type="button" class="v-send" id="vyoraSend" title="Send" aria-label="Send">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3.4 20.6 21 12 3.4 3.4 3 10.8 15 12 3 13.2z"/></svg>
+          </button>
+        </div>
+        <p class="v-disclaimer">General fitness guidance, not medical advice.</p>
+      </div>
+    </section>
+
+<section id="workout" class="view">
+      <div class="workout-engine">
+        <header class="wk-hero">
+          <div class="wk-hero-left">
+            <div class="wk-hero-kicker"><span class="wk-hero-num">01</span> <strong>TRAIN HARDER</strong> <em>/</em></div>
+            <p class="wk-hero-label">Workout Engine</p>
+          </div>
+          <span class="wk-hero-right">WORKOUT ENGINE</span>
+        </header>
+
+        <div class="wk-layout">
+          <div class="wk-main">
+            <div class="wk-plan-head">
+              <h1 class="wk-plan-title">This week's plan</h1>
+              <p class="wk-plan-sub" id="workoutPlanStatus">Auto-built from your goal, equipment, and recent adherence. Check off sets as you go.</p>
+            </div>
+
+            <div id="workoutGeminiReview" class="wk-gemini" style="display:none;" role="region" aria-label="Gemini AI plan review">
+              <div class="wk-gemini-head">
+                <span class="wk-gemini-title"><span class="wk-gemini-spark" aria-hidden="true">✦</span> Gemini AI Plan Review</span>
+                <span class="wk-gemini-badge"><span aria-hidden="true">✦</span> AI Powered</span>
+              </div>
+              <p id="workoutGeminiBody" class="wk-gemini-body"></p>
+            </div>
+            <p id="workoutProgression" class="wk-progression" hidden></p>
+
+            <div class="daytabs wk-daytabs" id="dayTabs" role="tablist" aria-label="Workout days"></div>
+
+            <section class="wk-session-card" aria-labelledby="workoutSessionTitle">
+              <div class="wk-session-heading">
+                <div class="wk-session-heading-text">
+                  <h2 id="workoutSessionTitle" class="wk-session-title">—</h2>
+                  <p id="workoutSessionMeta" class="wk-session-meta"></p>
+                </div>
+                <div class="wk-session-ring-wrap" title="Session progress">
+                  <svg class="wk-session-ring" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle class="wk-ring-bg" cx="18" cy="18" r="15.5" fill="none" stroke-width="2.5"/>
+                    <circle id="workoutSessionRing" class="wk-ring-fg" cx="18" cy="18" r="15.5" fill="none" stroke-width="2.5"
+                      stroke-dasharray="97.4" stroke-dashoffset="97.4" transform="rotate(-90 18 18)"/>
+                  </svg>
+                  <span id="workoutSessionProgress" class="wk-session-progress">0/0</span>
+                </div>
+              </div>
+              <div class="wk-exercise-list" id="exList" role="tabpanel"></div>
+              <div class="wk-log-row">
+                <p id="workoutLogStatus" class="wk-log-status" role="status" aria-live="polite"></p>
+                <button id="workoutLogButton" class="wk-log-button" type="button" disabled>Log this workout</button>
+              </div>
+            </section>
+            <span class="wk-plan-badge" id="workoutPlanBadge" hidden><span aria-hidden="true"></span> ACTIVE PLAN</span>
+          </div>
+
+          <aside class="wk-sidebar" aria-label="Workout overview and actions">
+            <section class="wk-panel wk-overview">
+              <div class="wk-panel-top">
+                <h3 class="wk-panel-title"><span class="wk-ico-bars" aria-hidden="true"></span> Weekly progress</h3>
+                <span id="workoutWeekPct" class="wk-week-pct">0%</span>
+              </div>
+              <div class="wk-week-stats">
+                <div>
+                  <strong id="workoutWeekWorkouts">0 / 4</strong>
+                  <span>Workouts completed</span>
+                </div>
+                <div>
+                  <strong id="workoutWeekCount">0 / 12</strong>
+                  <span>Exercises done</span>
+                </div>
+              </div>
+              <div class="wk-week-days" id="workoutWeekDays" aria-label="Days of week"></div>
+              <div class="wk-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="workoutWeekProgress" hidden>
+                <span></span>
+              </div>
+              <p id="workoutWeekLabel" class="wk-muted-copy" hidden></p>
+            </section>
+
+            <section class="wk-panel wk-muscle">
+              <h3 class="wk-panel-title"><span class="wk-ico-body" aria-hidden="true"></span> Muscle focus <em>(today)</em></h3>
+              <div class="wk-muscle-body">
+                <svg class="wk-anatomy" viewBox="0 0 120 200" aria-hidden="true">
+                  <ellipse class="wk-anat-part" data-m="shoulders" cx="60" cy="28" rx="22" ry="10"/>
+                  <rect class="wk-anat-part" data-m="chest" x="38" y="38" width="44" height="28" rx="8"/>
+                  <rect class="wk-anat-part" data-m="core" x="44" y="68" width="32" height="30" rx="6"/>
+                  <rect class="wk-anat-part" data-m="quads" x="40" y="100" width="16" height="48" rx="6"/>
+                  <rect class="wk-anat-part" data-m="quads" x="64" y="100" width="16" height="48" rx="6"/>
+                  <rect class="wk-anat-part" data-m="calves" x="42" y="150" width="12" height="30" rx="5"/>
+                  <rect class="wk-anat-part" data-m="calves" x="66" y="150" width="12" height="30" rx="5"/>
+                  <rect class="wk-anat-part" data-m="glutes" x="42" y="94" width="36" height="12" rx="4"/>
+                  <circle cx="60" cy="14" r="10" fill="#2a2a30"/>
+                </svg>
+                <ul id="workoutFocusList" class="wk-focus-list"></ul>
+              </div>
+            </section>
+
+            <section class="wk-panel wk-burn">
+              <h3 class="wk-panel-title"><span class="wk-ico-fire" aria-hidden="true">🔥</span> Estimated burn</h3>
+              <p class="wk-burn-value"><strong id="workoutCalories">~320</strong> <span>kcal</span></p>
+              <p class="wk-muted-copy">Based on your plan and profile</p>
+            </section>
+
+            <section class="wk-panel wk-actions">
+              <h3 class="wk-panel-title"><span class="wk-ico-bolt" aria-hidden="true">⚡</span> Quick actions</h3>
+              <button id="workoutLogButton2" class="wk-action-button" type="button">
+                <span class="wk-action-ico" aria-hidden="true">✓</span>
+                <span>Log this workout</span>
+                <span class="wk-action-chevron" aria-hidden="true">›</span>
+              </button>
+              <button id="workoutSwapButton" class="wk-action-button" type="button">
+                <span class="wk-action-ico" aria-hidden="true">⇄</span>
+                <span>Swap exercise</span>
+                <span class="wk-action-chevron" aria-hidden="true">›</span>
+              </button>
+              <button id="workoutExploreButton" class="wk-action-button" type="button">
+                <span class="wk-action-ico" aria-hidden="true">☰</span>
+                <span>View exercise library</span>
+                <span class="wk-action-chevron" aria-hidden="true">›</span>
+              </button>
+              <button id="workoutAdjustButton" class="wk-action-button" type="button">
+                <span class="wk-action-ico" aria-hidden="true">⚙</span>
+                <span>Adjust plan</span>
+                <span class="wk-action-chevron" aria-hidden="true">›</span>
+              </button>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIAL TRAINING -->
+        <section id="training" class="view">
+      <div class="section-banner"><span>02</span><strong>TRAIN / EXPLORE / COMPETE</strong><em>SPECIAL TRAINING</em></div>
+
+      <div class="pace-app" id="paceApp">
+        <div class="pace-shell">
+          <aside class="pace-side" aria-label="Athlete platform navigation">
+            <div class="pace-brand">
+              <div>
+                <strong>PACE</strong>
+                <small>Athlete platform</small>
+              </div>
+            </div>
+            <button type="button" class="pace-nav-item active" data-page="dashboard">Dashboard</button>
+            <button type="button" class="pace-nav-item" data-page="record">Record</button>
+            <button type="button" class="pace-nav-item" data-page="activities">Activities</button>
+            <button type="button" class="pace-nav-item" data-page="segments">Segments</button>
+            <button type="button" class="pace-nav-item" data-page="leaderboard">Leaderboard</button>
+            <button type="button" class="pace-nav-item" data-page="challenges">Challenges</button>
+            <button type="button" class="pace-nav-item" data-page="community">Community</button>
+            <button type="button" class="pace-nav-item" data-page="profile">Profile</button>
+          </aside>
+
+          <div class="pace-main">
+            <!-- Dashboard -->
+            <div class="pace-page active" data-page="dashboard">
+              <section class="hero">
+                <div>
+                  <small class="eyebrow">YOUR WEEK</small>
+                  <h1>Train with intention.</h1>
+                  <p class="muted">Every session is a vote for the athlete you're becoming.</p>
+                  <button type="button" class="linkbtn" data-page-jump="activities">Explore your training ↗</button>
+                </div>
+                <div class="hero-orbit"><strong data-orbit>0<small>KM LOGGED</small></strong></div>
+              </section>
+              <div class="stats">
+                <div class="stat"><div class="between"><span>Distance logged</span><span>↗</span></div><strong data-stat="km">0<small>km</small></strong><p>+12% this month</p></div>
+                <div class="stat"><div class="between"><span>Time moving</span><span>⏱</span></div><strong data-stat="hours">0<small>hrs</small></strong><p>Across all activities</p></div>
+                <div class="stat"><div class="between"><span>Activities</span><span>✦</span></div><strong data-stat="count">0<small>sessions</small></strong><p>Training logged</p></div>
+                <div class="stat"><div class="between"><span>Weekly target</span><span>◎</span></div><strong data-stat="goal">0%<small>complete</small></strong><p data-goal-left>0 km to go</p></div>
+              </div>
+              <div class="two-col">
+                <section class="panel">
+                  <div class="section-head">
+                    <div><small class="eyebrow">YOUR TRAINING</small><h2>Recent activities</h2></div>
+                    <button type="button" class="quiet" data-page-jump="activities">View all ↗</button>
+                  </div>
+                  <div data-recent class="activity-list"></div>
+                </section>
+                <section class="panel">
+                  <small class="eyebrow">TRAINING FOCUS</small>
+                  <h2>Stay in rhythm</h2>
+                  <div class="focus"><span>✦</span><div><b>Build your base</b><p class="muted" style="margin:4px 0 0;font-size:13px">Keep easy sessions conversational this week.</p></div></div>
+                  <div class="between"><span>Weekly distance goal</span><b class="lime-text" data-stat="goal">0%</b></div>
+                  <div class="progress"><span data-goal-bar style="width:0%"></span></div>
+                  <div class="between muted"><span data-goal-done>0 km completed</span><span data-goal-target>25 km goal</span></div>
+                  <button type="button" class="outline full" style="margin-top:12px" data-page-jump="challenges">Find a challenge →</button>
+                </section>
+              </div>
+            </div>
+
+            <!-- Record -->
+            <div class="pace-page" data-page="record">
+              <div class="welcome">
+                <div>
+                  <small class="eyebrow">TRACK YOUR EFFORT</small>
+                  <h1>Record activity</h1>
+                  <p class="muted">A simple training recorder — GPS is simulated in this demo.</p>
+                </div>
+                <span class="status ready" data-rec-status>● Ready</span>
+              </div>
+              <div class="record-layout">
+                <section class="panel">
+                  <div class="types">
+                    <button type="button" class="chosen" data-type="Run">↗ Run</button>
+                    <button type="button" data-type="Ride">🚴 Ride</button>
+                    <button type="button" data-type="Hike">⛰ Hike</button>
+                  </div>
+                  <div class="fake-map">
+                    <div style="font-size:28px;margin-bottom:8px">◎</div>
+                    <span style="font-weight:700;letter-spacing:.12em;font-size:11px;color:var(--muted)">GPS PREVIEW</span>
+                    <p class="muted" style="margin:8px 0 0;font-size:12px">Tracking is simulated — no real location is collected.</p>
+                  </div>
+                  <div class="record-stats">
+                    <div><small>DISTANCE</small><strong data-rec-km>0.00 <i>km</i></strong></div>
+                    <div><small>ELAPSED TIME</small><strong data-rec-time>0:00</strong></div>
+                    <div><small>AVG PACE</small><strong data-rec-pace>—</strong></div>
+                  </div>
+                  <div class="controls">
+                    <button type="button" class="primary" data-rec-start>▶ Start recording</button>
+                    <button type="button" class="outline" data-rec-finish hidden>■ Finish &amp; save</button>
+                    <button type="button" class="outline" data-rec-reset hidden title="Discard">↺</button>
+                  </div>
+                </section>
+                <aside class="panel">
+                  <div style="font-size:22px;margin-bottom:8px">✦</div>
+                  <h2>Make it count.</h2>
+                  <p class="muted" style="font-size:13px">Choose activity, start recording, then finish to save to your history.</p>
+                  <div class="tip"><b>01</b><p><strong>Start when ready</strong><br/><span class="muted">Metrics update while recording.</span></p></div>
+                  <div class="tip"><b>02</b><p><strong>Pause when you need</strong><br/><span class="muted">Resume without losing your session.</span></p></div>
+                  <div class="tip"><b>03</b><p><strong>Save your effort</strong><br/><span class="muted">Session appears in Activities.</span></p></div>
+                </aside>
+              </div>
+            </div>
+
+            <!-- Activities -->
+            <div class="pace-page" data-page="activities">
+              <div class="welcome">
+                <div>
+                  <small class="eyebrow">HISTORY</small>
+                  <h1>Activities</h1>
+                  <p class="muted">Search, filter, and review your logged sessions.</p>
+                </div>
+                <button type="button" class="outline" data-export>Export JSON</button>
+              </div>
+              <div class="between" style="margin-bottom:12px;gap:12px;flex-wrap:wrap">
+                <input class="pace-search" type="search" placeholder="Search activities…" data-search />
+                <div class="filters">
+                  <button type="button" class="active" data-filter="All">All</button>
+                  <button type="button" data-filter="Run">Run</button>
+                  <button type="button" data-filter="Ride">Ride</button>
+                  <button type="button" data-filter="Hike">Hike</button>
+                </div>
+              </div>
+              <div data-list class="activity-list"></div>
+            </div>
+
+            <!-- Segments -->
+            <div class="pace-page" data-page="segments">
+              <div class="welcome">
+                <div>
+                  <small class="eyebrow">LOCAL LEGENDS</small>
+                  <h1>Segments</h1>
+                  <p class="muted">Featured segments and your demo ranking.</p>
+                </div>
+              </div>
+              <div class="panel"><div data-segments class="leader-list"></div></div>
+              <p class="local-note">Segment matching is demo-only until a map backend is connected.</p>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="pace-page" data-page="leaderboard">
+              <div class="welcome">
+                <div>
+                  <small class="eyebrow">RANKINGS</small>
+                  <h1>Leaderboard</h1>
+                  <p class="muted">Distance leaders this period (includes your logged km).</p>
+                </div>
+              </div>
+              <div class="panel"><div data-leaders class="leader-list"></div></div>
+            </div>
+
+            <!-- Challenges -->
+            <div class="pace-page" data-page="challenges">
+              <div class="welcome">
+                <div>
+                  <small class="eyebrow">GOALS</small>
+                  <h1>Challenges</h1>
+                  <p class="muted">Join or leave challenges — progress is stored on this device.</p>
+                </div>
+              </div>
+              <div class="challenge-grid" data-challenges></div>
+            </div>
+
+            <!-- Community -->
+            <div class="pace-page" data-page="community">
+              <div class="welcome">
+                <div>
+                  <small class="eyebrow">FEED</small>
+                  <h1>Community</h1>
+                  <p class="muted">Share updates and give kudos.</p>
+                </div>
+              </div>
+              <div class="panel composer" style="margin-bottom:14px">
+                <textarea data-composer placeholder="Share a training update…"></textarea>
+                <div class="between" style="margin-top:10px">
+                  <span class="muted" style="font-size:12px">Posts stay on this device</span>
+                  <button type="button" class="primary" data-post>Post</button>
+                </div>
+              </div>
+              <div data-feed class="feed"></div>
+            </div>
+
+            <!-- Profile -->
+            <div class="pace-page" data-page="profile">
+              <div class="welcome">
+                <div>
+                  <small class="eyebrow">YOU</small>
+                  <h1>Profile</h1>
+                  <p class="muted">Edit your athlete profile and weekly goal.</p>
+                </div>
+              </div>
+              <div class="panel form" style="max-width:480px">
+                <label>Name<input name="name" type="text" /></label>
+                <label>Handle<input name="handle" type="text" /></label>
+                <label>Location<input name="location" type="text" /></label>
+                <label>Bio<textarea name="bio" rows="3"></textarea></label>
+                <label>Goal<input name="goal" type="text" /></label>
+                <label>Weekly goal (km)<input name="weeklyGoal" type="number" min="1" step="1" /></label>
+                <div class="controls" style="margin-top:8px">
+                  <button type="button" class="primary" data-save-profile>Save profile</button>
+                  <button type="button" class="outline" data-reset-demo>Reset demo data</button>
+                </div>
+                <p class="local-note">All Pace data is stored in browser localStorage only.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pace-modal-backdrop" role="dialog" aria-modal="true">
+          <div class="pace-modal" data-modal-body></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIET -->
+    <section id="diet" class="view">
+      <div class="section-banner"><span>02</span><strong>FUEL BETTER</strong><em>NUTRITION ENGINE</em></div>
+      <p class="eyebrow">Nutrition Engine</p>
+      <h1 class="title">Today's fuel</h1>
+      <p class="sub">Targets recalculate as your weight and activity logs update.</p>
+      <p id="dietPlanStatus" class="bottom-note" role="status"></p>
+      <div id="dietGeminiReview" class="card" style="margin-bottom:12px;display:none;"></div>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3 style="margin-top:0;">Macros</h3>
+          <div id="dietMacros"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Plan notes</h3>
+          <div id="dietSummary"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px;">
+        <h3 style="margin-top:0;">Meals this week</h3>
+        <div id="dietDayTabs" class="day-tabs" role="tablist" aria-label="Meal plan days"></div>
+        <div id="dietMeals"></div>
+        <p id="dietDayTotal" class="bottom-note"></p>
+      </div>
+    </section>
+
+    <!-- LOCATOR -->
+    <section id="locator" class="view">
+      <div class="section-banner"><span>03</span><strong>FIND YOUR PLACE</strong><em>GYMS & CAFÉS</em></div>
+      <p class="eyebrow">Nearby</p>
+      <h1 class="title">Gyms &amp; healthy cafés</h1>
+      <p class="sub">Discovery is location-based in the full build; this demo shows sample listings near you.</p>
+      <div class="filter-row" id="placeFilter">
+        <button class="active" data-f="all">All</button>
+        <button data-f="gym">Gyms</button>
+        <button data-f="cafe">Cafés</button>
+      </div>
+      <div class="grid cols-2" id="placeList"></div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section id="community" class="view community-page">
+      <img class="com-hero" src="assets/community/01_community_banner.jpg" alt="VYORA Community. Train together. Grow together." width="1536" height="220">
+      <header class="com-page-heading">
+        <div>
+          <h1>Progress is better shared.</h1>
+          <p>Training notes, ideas, and small wins from the VYORA community.</p>
+        </div>
+      </header>
+
+      <div class="com-layout">
+        <div class="com-main">
+          <details class="com-composer" id="communityComposer">
+            <summary>
+              <span class="com-composer-mark" aria-hidden="true">+</span>
+              <span><strong>Share with the community</strong><small>Post a training note, idea, or win.</small></span>
+              <span class="com-composer-action">Write a post</span>
+            </summary>
+            <form class="com-composer-form" id="communityPostForm">
+              <div class="com-form-row">
+                <div class="field">
+                  <label for="postTitle">Title</label>
+                  <input id="postTitle" name="title" maxlength="180" placeholder="What would you like to share?" required>
+                </div>
+                <div class="field">
+                  <label for="postType">Post type</label>
+                  <select id="postType" name="type">
+                    <option value="article">Article</option>
+                    <option value="blog">Blog</option>
+                    <option value="video">Video</option>
+                    <option value="reel">Reel</option>
+                    <option value="photo">Photo</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="postBody">Your post</label>
+                <textarea id="postBody" name="body" rows="4" maxlength="5000" placeholder="Share what you learned, tried, or enjoyed." required></textarea>
+              </div>
+              <div class="com-form-row">
+                <div class="field">
+                  <label for="postTopic">Topic</label>
+                  <select id="postTopic" name="topic">
+                    <option value="training">Training</option>
+                    <option value="nutrition">Nutrition</option>
+                    <option value="progress">Progress</option>
+                    <option value="recovery">Recovery</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="postHashtags">Hashtags</label>
+                  <input id="postHashtags" name="hashtags" maxlength="120" placeholder="strength, consistency">
+                  <small class="com-field-hint">Add up to five tags. The selected topic is added automatically.</small>
+                </div>
+              </div>
+              <div class="com-form-row">
+                <div class="field">
+                  <label for="postAsset">Community image</label>
+                  <select id="postAsset" name="asset">
+                    <option value="">No image</option>
+                    <option value="/assets/community/02_strength_training.jpg">Strength training</option>
+                    <option value="/assets/community/03_running_outdoor.jpg">Running outdoors</option>
+                    <option value="/assets/community/04_meal_prep.jpg">Meal prep</option>
+                    <option value="/assets/community/05_yoga_recovery.jpg">Yoga and mobility</option>
+                    <option value="/assets/community/06_gym_motivation.jpg">Gym motivation</option>
+                    <option value="/assets/community/07_progress_journey.jpg">Progress journey</option>
+                    <option value="/assets/community/08_recovery_motivation.jpg">Recovery</option>
+                    <option value="/assets/community/09_discipline_motivation.jpg">Discipline</option>
+                    <option value="/assets/community/10_mindset_wellness.jpg">Mindset and wellness</option>
+                  </select>
+                  <img class="com-image-preview" id="postImagePreview" src="assets/community/02_strength_training.jpg" alt="Preview: strength training" hidden>
+                </div>
+                <div class="field">
+                  <label for="postMedia">Or add an HTTPS media link</label>
+                  <input id="postMedia" name="mediaUrl" type="url" inputmode="url" placeholder="https://example.com/image.jpg">
+                  <small class="com-field-hint">Uploads are not available yet. Choose a supplied photo or an HTTPS image link.</small>
+                </div>
+              </div>
+              <div class="com-composer-footer">
+                <p id="postCreateStatus" class="com-status" aria-live="polite"></p>
+                <button class="com-cancel-btn" id="postCancel" type="button">Cancel</button>
+                <button class="com-primary-btn" id="postPublish" type="submit">Publish post</button>
+              </div>
+            </form>
+          </details>
+
+          <div class="com-feed-tools">
+            <label class="com-search">
+              <span class="sr-only">Search community posts</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
+              <input id="communitySearch" type="search" placeholder="Search posts, people, or topics">
+            </label>
+            <label class="com-sort">
+              <span class="sr-only">Sort community posts</span>
+              <select id="communitySort">
+                <option value="newest">Newest</option>
+                <option value="popular">Most liked</option>
+              </select>
+            </label>
+          </div>
+          <div class="com-filters" role="group" aria-label="Filter posts by type">
+            <button type="button" class="active" data-post-filter="all" aria-pressed="true">All posts</button>
+            <button type="button" data-post-filter="article" aria-pressed="false">Articles</button>
+            <button type="button" data-post-filter="blog" aria-pressed="false">Blogs</button>
+            <button type="button" data-post-filter="video" aria-pressed="false">Videos</button>
+            <button type="button" data-post-filter="reel" aria-pressed="false">Reels</button>
+            <button type="button" data-post-filter="photo" aria-pressed="false">Photos</button>
+          </div>
+          <label class="com-topic-filter">
+            <span>Topic</span>
+            <select id="communityTopicFilter">
+              <option value="all">All topics</option>
+              <option value="training">Training</option>
+              <option value="nutrition">Nutrition</option>
+              <option value="progress">Progress</option>
+              <option value="recovery">Recovery</option>
+            </select>
+          </label>
+          <p id="postStatus" class="com-status com-feed-status" aria-live="polite"></p>
+          <p id="communityPreviewNotice" class="com-demo-notice" role="status" hidden>
+            Development preview: these examples are not community activity. Likes and comments last for this page session; saved posts stay on this device.
+          </p>
+          <div class="com-post-grid" id="postList" aria-live="polite" aria-busy="true"></div>
+        </div>
+
+        <aside class="com-rail" aria-label="Community highlights">
+          <section class="com-rail-section com-challenge">
+            <img src="assets/community/05_yoga_recovery.jpg" alt="Athlete stretching during a recovery session" loading="lazy" width="497" height="210">
+            <div class="com-rail-copy">
+              <p class="com-rail-label">Weekly challenge</p>
+              <h2>Make room for recovery.</h2>
+              <p>Add a short mobility session to your week. Rest and recovery are part of training.</p>
+            </div>
+          </section>
+          <section class="com-rail-section">
+            <h2>Trending topics</h2>
+            <div id="communityTopics" class="com-topic-list"></div>
+          </section>
+          <section class="com-rail-section">
+            <h2>Explore topics</h2>
+            <div id="communityExploreTopics" class="com-explore-topics"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- OVULA -->
+    <section id="ovula" class="view ovula-view" aria-label="OVULA wellness dashboard">
+      <div class="ovula-home" id="ovula-home">
+        <div class="ovula-workspace">
+          <header class="ovula-topbar">
+            <div class="ovula-wordmark">
+              <span class="ovula-brand-icon" aria-hidden="true">
+                <video class="ovula-lotus-animation" autoplay muted loop playsinline aria-hidden="true">
+                  <source src="assets/ovula-lotus.mp4" type="video/mp4">
+                </video>
+                <i class="fa-solid fa-spa ovula-lotus-fallback" aria-hidden="true"></i>
+              </span>
+              <span>OVULA</span><small>WELLNESS COPILOT</small>
+            </div>
+            <div class="ovula-header-controls">
+              <span class="ovula-online"><i aria-hidden="true"></i>ONLINE</span>
+              <button class="ovula-plan-button" type="button" data-ovula-tools>Cycle &amp; care</button>
+              <button class="ovula-new-chat" id="ovulaNewChat" type="button" title="Start a new chat">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i> New chat
+              </button>
+            </div>
+          </header>
+
+          <div class="ovula-main">
+            <section class="ovula-hero" aria-labelledby="ovula-hero-title">
+              <div class="ovula-chat-log" id="ovulaLog" aria-live="polite" aria-label="Conversation with OVULA">
+                <div class="msg bot">Hi, I'm OVULA. Tell me what you're feeling and I'll share some general self-care ideas.</div>
+              </div>
+              <div class="ovula-chat-intro" id="ovulaChatIntro">
+                <div id="ovula-crystal-orb-slot" class="ovula-crystal-orb-slot" aria-hidden="true"></div>
+                <div class="ovula-chat-intro-copy">
+                  <h1 id="ovula-hero-title">Your body deserves care at every pace.</h1>
+                  <p>A little care, every day.</p>
+                </div>
+              </div>
+              <div class="ovula-hero-copy">
+                <div class="ovula-composer" role="group" aria-label="Ask OVULA">
+                  <div class="ovula-prompt-row">
+                    <label class="ovula-sr-only" for="ovulaInput">Ask Ovula anything</label>
+                    <input id="ovulaInput" type="text" placeholder="Ask Ovula anything..." autocomplete="off">
+                    <button class="ovula-mic-button" id="ovulaMic" type="button" title="Voice input" aria-label="Use voice input">
+                      <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+                    </button>
+                    <button class="ovula-send-button" id="ovulaSend" type="button" aria-label="Send message">
+                      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="ovula-quick-actions" aria-label="Suggested actions">
+                  <button type="button" data-ovula-tools><i class="fa-regular fa-calendar" aria-hidden="true"></i>Cycle &amp; care</button>
+                  <button type="button" data-ovula-prompt="Can you suggest gentle movement that may feel comfortable today?"><i class="fa-solid fa-person-walking" aria-hidden="true"></i>Gentle movement</button>
+                  <button type="button" data-ovula-prompt="Can you suggest nourishing meal ideas for how I'm feeling today?"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i>Nourishing ideas</button>
+                  <button type="button" data-ovula-prompt="I could use a little mood support."><i class="fa-regular fa-heart" aria-hidden="true"></i>Mood support</button>
+                </div>
+              </div>
+
+              <div class="ovula-feature-grid" aria-label="Explore wellness features">
+                <button class="ovula-feature-card" type="button" data-ovula-tools>
+                  <span class="ovula-feature-icon"><i class="fa-solid fa-droplet" aria-hidden="true"></i></span>
+                  <span class="ovula-feature-copy"><strong>Cycle Tracking</strong><small>Understand your body<br>at every stage</small></span>
+                  <span class="ovula-feature-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button class="ovula-feature-card" type="button" data-ovula-prompt="Can you suggest a gentle workout based on how I'm feeling today?">
+                  <span class="ovula-feature-icon"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></span>
+                  <span class="ovula-feature-copy"><strong>Fitness for You</strong><small>Workouts designed<br>for your goals</small></span>
+                  <span class="ovula-feature-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button class="ovula-feature-card" type="button" data-ovula-prompt="Can you share nourishing meal ideas that may support my energy today?">
+                  <span class="ovula-feature-icon"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i></span>
+                  <span class="ovula-feature-copy"><strong>Nutrition Guidance</strong><small>Personalised meal<br>suggestions</small></span>
+                  <span class="ovula-feature-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+                <button class="ovula-feature-card" type="button" data-ovula-prompt="I could use a little mood support.">
+                  <span class="ovula-feature-icon"><i class="fa-solid fa-spa" aria-hidden="true"></i></span>
+                  <span class="ovula-feature-copy"><strong>Mental Well-being</strong><small>Feel calmer, stronger<br>every day</small></span>
+                  <span class="ovula-feature-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                </button>
+              </div>
+            </section>
+
+            <dialog class="ovula-tools-dialog" id="ovulaToolsDialog" aria-labelledby="ovula-tools-title">
+              <div class="ovula-tools-header">
+                <h2 id="ovula-tools-title">Cycle &amp; everyday care</h2>
+                <button class="ovula-tools-close" type="button" aria-label="Close cycle and care panel" data-ovula-tools-close>
+                  <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+              </div>
+              <section class="ovula-details" aria-label="Cycle and daily wellness">
+              <div class="ovula-details-grid">
+                <article class="ovula-panel" id="ovula-cycle">
+                  <div class="ovula-panel-heading">
+                    <span class="ovula-panel-icon"><i class="fa-regular fa-calendar" aria-hidden="true"></i></span>
+                    <div><h2>Cycle tracking</h2><p>Choose your current phase for optional, cycle-aware guidance.</p></div>
+                  </div>
+                  <label class="ovula-field-label" for="phaseSelect">Current cycle phase</label>
+                  <select id="phaseSelect">
+                    <option value="menstrual">Menstrual</option>
+                    <option value="follicular">Follicular</option>
+                    <option value="ovulatory">Ovulatory</option>
+                    <option value="luteal">Luteal</option>
+                  </select>
+                  <p id="phaseTip" class="ovula-phase-tip" aria-live="polite"></p>
+                </article>
+
+                <article class="ovula-panel" id="ovula-wellness">
+                  <div class="ovula-panel-heading">
+                    <span class="ovula-panel-icon"><i class="fa-regular fa-heart" aria-hidden="true"></i></span>
+                    <div><h2>Daily care</h2><p>Small, optional ways to support your comfort today.</p></div>
+                  </div>
+                  <h3>Cramp relief kit</h3>
+                  <div class="ovula-kit-grid">
+                    <div><i class="fa-solid fa-temperature-half" aria-hidden="true"></i><span>Heat pad on lower belly, 15-20 min</span></div>
+                    <div><i class="fa-solid fa-person-yoga" aria-hidden="true"></i><span>Gentle child's pose and cat-cow stretch</span></div>
+                    <div><i class="fa-solid fa-glass-water" aria-hidden="true"></i><span>Warm water or herbal tea, sipped slowly</span></div>
+                    <div><i class="fa-solid fa-bed" aria-hidden="true"></i><span>Rest on your side with knees tucked</span></div>
+                  </div>
+                  <h3 class="ovula-checkin-title">Today's hygiene and care check-in</h3>
+                  <p>Tap the items you've completed today.</p>
+                  <div id="ovulaChecklist"></div>
+                </article>
+              </div>
+
+              <section class="ovula-assistant-panel" id="ovula-chat" aria-labelledby="ovula-chat-title">
+                <div class="ovula-assistant-orb">
+                  <div class="orb" id="orbO" aria-hidden="true">
+                    <div class="orb-face"><svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M80,8C40,8 18,42 20,92c1,34 10,58 20,74v-64c0-48 16-72 40-72s40,24 40,72v64c10-16 19-40 20-74C142,42 120,8 80,8Z" fill="#1a181c"/>
+                      <path d="M10,200 Q80,148 150,200 L150,225 L10,225 Z" fill="var(--accent)"/>
+                      <ellipse cx="80" cy="100" rx="44" ry="52" fill="#E8BE9C"/>
+                      <ellipse cx="42" cy="108" rx="7" ry="10" fill="#E4B594"/>
+                      <ellipse cx="118" cy="108" rx="7" ry="10" fill="#E4B594"/>
+                      <path d="M36,80C42,50 60,38 80,38S118,50 124,80C108,60 94,55 80,57S52,60 36,80Z" fill="#221f26"/>
+                      <path class="brow l" d="M50,80Q58,74 68,78" stroke="#2b2730" stroke-width="3" fill="none" stroke-linecap="round"/>
+                      <path class="brow r" d="M92,78Q102,74 110,80" stroke="#2b2730" stroke-width="3" fill="none" stroke-linecap="round"/>
+                      <g class="eye l"><path d="M50,96Q60,87 70,96Q60,105 50,96Z" fill="#fff"/><circle cx="60" cy="96" r="5.6" fill="#4a3222"/><circle cx="61.6" cy="93.8" r="1.7" fill="#fff"/><path d="M50,96Q60,86 70,96" stroke="#241f26" stroke-width="1.7" fill="none" stroke-linecap="round"/></g>
+                      <g class="eye r"><path d="M90,96Q100,87 110,96Q100,105 90,96Z" fill="#fff"/><circle cx="100" cy="96" r="5.6" fill="#4a3222"/><circle cx="101.6" cy="93.8" r="1.7" fill="#fff"/><path d="M90,96Q100,86 110,96" stroke="#241f26" stroke-width="1.7" fill="none" stroke-linecap="round"/></g>
+                      <path d="M80,96Q76,110 80,115Q84,112 82,109" stroke="#c99a78" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".5"/>
+                      <ellipse cx="52" cy="118" rx="8" ry="5" fill="#e39a8a" opacity=".3"/>
+                      <ellipse cx="108" cy="118" rx="8" ry="5" fill="#e39a8a" opacity=".3"/>
+                      <path class="mouth mouth-closed" d="M64,132Q80,137 96,132Q80,142 64,132Z" fill="#c76c81"/>
+                      <ellipse class="mouth mouth-open" cx="80" cy="136" rx="14" ry="8" fill="#8b3a4a" opacity="0"/>
+                    </svg></div>
+                    <div class="wave" id="orbOWave" aria-hidden="true">👋</div>
+                  </div>
+                  <div class="voicebar"><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="orb-status" id="orbOStatus" role="status">Ready</p></div>
+                </div>
+                <div>
+                  <h2 id="ovula-chat-title">Talk to OVULA</h2>
+                  <p>Ask about cramps, energy, or hygiene for general support.</p>
+                  <p class="ovula-medical-note">OVULA offers general self-care information. It does not diagnose conditions or replace a clinician. Seek medical care for severe or unusual symptoms.</p>
+                </div>
+                </section>
+                </dialog>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUSINESS -->
+    <section id="business" class="view">
+      <div class="section-banner"><span>06</span><strong>GROW LOCAL</strong><em>FOR BUSINESS</em></div>
+      <p class="eyebrow">For gyms &amp; cafés</p>
+      <h1 class="title">Run a local campaign</h1>
+      <p class="sub">Get in front of nearby VYORA users with offers, trials, and events.</p>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3 style="margin-top:0;">New campaign</h3>
+          <div class="field"><label>Business name</label><input id="cName" placeholder="e.g. Iron Loft Gym"/></div>
+          <div class="field"><label>Offer</label><input id="cOffer" placeholder="e.g. 7-day free trial"/></div>
+          <div class="field"><label>Runs until</label><input id="cDate" type="date"/></div>
+          <button class="btn" id="cAdd">Launch campaign</button>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Live campaigns</h3>
+          <div id="campList"><p style="font-size:13.5px;">No campaigns yet — launch one to see it here.</p></div>
+          <p style="margin-top:14px;font-size:12.5px;">Views 0 · Clicks 0 · Redemptions 0 (demo counters)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HEALTH JOURNEY -->
+    <section id="health" class="view">
+      <div class="section-banner"><span>07</span><strong>TRACK THE JOURNEY</strong><em>HEALTH JOURNEY</em></div>
+      <p class="eyebrow">Health Journey · Opt-in</p>
+      <h1 class="title">Medication &amp; vitals tracking</h1>
+      <p class="sub">For anyone managing diabetes, blood pressure, or another ongoing condition — a companion layer around your care, never a replacement for your doctor.</p>
+
+      <div class="card" style="margin-bottom:14px;">
+        <h3 style="margin-top:0;">Your conditions</h3>
+        <p style="margin-top:0;">Tap any that apply — this tunes your diet and workout plans automatically.</p>
+        <div class="filter-row" id="condRow">
+          <button data-c="diabetes">Diabetes</button>
+          <button data-c="bp">Blood pressure</button>
+          <button data-c="thyroid">Thyroid</button>
+          <button data-c="none" class="active">None of these</button>
+        </div>
+        <p id="condNote" style="margin-top:10px;font-size:13px;"></p>
+      </div>
+
+      <div class="grid cols-2">
+        <div class="card">
+          <h3 style="margin-top:0;">Medication reminders</h3>
+          <div class="field"><label>Medication name</label><input id="medName" placeholder="e.g. Metformin"/></div>
+          <div class="field"><label>Daily reminder time</label><input id="medTime" type="time"/></div>
+          <div class="field"><label>Delivery channel</label><select id="medChannel" style="width:100%;"><option value="email">Email</option><option value="sms">SMS / text message</option><option value="browser">This device (browser reminder)</option></select></div>
+          <div class="field" id="medEmailField"><label>Email address</label><input id="medEmail" type="email" autocomplete="email" placeholder="you@example.com"/></div>
+          <div class="field" id="medPhoneField" style="display:none"><label>Phone number (international format)</label><input id="medPhone" type="tel" autocomplete="tel" placeholder="+919876543210"/></div>
+          <div class="field"><label>Timezone</label><input id="medTimezone" value="Asia/Kolkata" placeholder="Asia/Kolkata"/></div>
+          <div class="field"><label><input id="medConsent" type="checkbox"/> I consent to VYORA sending this reminder to the destination I entered. I understand email/SMS may expose message previews on shared devices.</label></div>
+          <button class="btn" id="medAdd">Add reminder</button>
+          <p class="bottom-note" id="medStatus" aria-live="polite">Email/SMS delivery requires your deployed backend and provider credentials. Browser reminders only work while this site is open and permission is granted.</p>
+          <div id="medList" style="margin-top:12px;"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Log vitals</h3>
+          <div class="field"><label>Blood pressure (e.g. 120/80)</label><input id="vBP" placeholder="120/80"/></div>
+          <div class="field"><label>Blood sugar (mg/dL)</label><input id="vSugar" type="number" placeholder="e.g. 110"/></div>
+          <button class="btn ghost" id="vAdd">Log today's reading</button>
+          <div id="vitalsList" style="margin-top:12px;"></div>
+        </div>
+      </div>
+      <div class="card" style="margin:14px 0;">
+        <h3 style="margin-top:0;">Wearable &amp; health data connections</h3>
+        <p>VYORA can be extended to sync activity data with user consent. A browser cannot directly read Apple HealthKit; Apple Health requires an iOS app/authorized bridge. For Android, evaluate Health Connect and current Google health APIs rather than assuming legacy Google Fit access will work.</p>
+        <p id="integrationStatus" class="bottom-note">Checking backend and notification configuration…</p>
+      </div>
+      <p class="bottom-note">This is a reminder and tracking companion, not a medical device. VYORA never adjusts medication or overrides your doctor's instructions — for anything urgent, severe, or unusual, please contact your doctor or emergency services directly.</p>
+    </section>
+
+    <!-- VYORA PRO -->
+        <section id="pro" class="view">
+<div class="vyora-pro-app">
+    <!-- Top Bar -->
+    <header class="pro-header">
+      <div class="header-left">
+        <div class="pro-badge">
+          <i class="fas fa-crown"></i>
+          <span>VYORA PRO</span>
+        </div>
+        <h1>Your Personal Elite Coaching Hub</h1>
+      </div>
+      <div class="header-right">
+        <div class="user-chip">
+          <div class="avatar">P</div>
+          <span>Priya • Pro</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="pro-layout">
+      <!-- Left Navigation Tabs -->
+      <nav class="pro-sidebar">
+        <button class="nav-item active" data-tab="dashboard">
+          <i class="fas fa-th-large"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="trainer">
+          <i class="fas fa-user-tie"></i>
+          <span>1:1 Trainer</span>
+        </button>
+        <button class="nav-item" data-tab="diet">
+          <i class="fas fa-utensils"></i>
+          <span>Diet & Nutrition</span>
+        </button>
+        <button class="nav-item" data-tab="workout">
+          <i class="fas fa-dumbbell"></i>
+          <span>Workouts</span>
+        </button>
+        <button class="nav-item" data-tab="classes">
+          <i class="fas fa-spa"></i>
+          <span>Yoga • Zumba • Aerobics</span>
+        </button>
+        <button class="nav-item" data-tab="trackers">
+          <i class="fas fa-chart-line"></i>
+          <span>Live Trackers</span>
+        </button>
+        <button class="nav-item" data-tab="womens">
+          <i class="fas fa-venus"></i>
+          <span>Women's Health</span>
+        </button>
+        <button class="nav-item" data-tab="webinars">
+          <i class="fas fa-video"></i>
+          <span>Live Webinars</span>
+        </button>
+        <button class="nav-item" data-tab="reminders">
+          <i class="fas fa-bell"></i>
+          <span>Reminders & Push</span>
+        </button>
+      </nav>
+
+      <!-- Content Area -->
+      <div class="pro-content">
+        <!-- ==================== DASHBOARD ==================== -->
+        <section id="tab-dashboard" class="tab-panel active">
+          <div class="welcome-banner">
+            <div class="welcome-text">
+              <h2>Welcome back, Priya 👋</h2>
+              <p>Your dedicated coach <strong>Ananya Sharma</strong> has prepared today's plan. Let's crush it.</p>
+            </div>
+            <button class="btn-primary" onclick="switchTab('trainer')">
+              <i class="fas fa-comments"></i> Message Coach
+            </button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon water"><i class="fas fa-tint"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Water</span>
+                <span class="stat-value" id="water-stat">1.8 / 3.0 L</span>
+                <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon steps"><i class="fas fa-shoe-prints"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Steps</span>
+                <span class="stat-value" id="steps-stat">7,420 / 10,000</span>
+                <div class="progress-bar"><div class="progress-fill" style="width:74%"></div></div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon cal"><i class="fas fa-fire-alt"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Calories</span>
+                <span class="stat-value" id="cal-stat">1,450 / 1,800</span>
+                <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon sleep"><i class="fas fa-moon"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Sleep</span>
+                <span class="stat-value">6h 45m</span>
+                <div class="progress-bar"><div class="progress-fill" style="width:68%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <h3><i class="fas fa-calendar-check"></i> Today's Schedule</h3>
+              <ul class="schedule-list">
+                <li>
+                  <span class="time">07:00</span>
+                  <span class="task">Morning Yoga Flow (30 min)</span>
+                  <span class="tag live">Live</span>
+                </li>
+                <li>
+                  <span class="time">09:30</span>
+                  <span class="task">Protein Smoothie + Eggs</span>
+                  <span class="tag diet">Diet</span>
+                </li>
+                <li>
+                  <span class="time">13:00</span>
+                  <span class="task">1:1 Call with Coach Ananya</span>
+                  <span class="tag trainer">Trainer</span>
+                </li>
+                <li>
+                  <span class="time">18:30</span>
+                  <span class="task">HIIT + Zumba Combo</span>
+                  <span class="tag workout">Workout</span>
+                </li>
+                <li>
+                  <span class="time">21:00</span>
+                  <span class="task">Cycle Log & Reflection</span>
+                  <span class="tag women">Women's</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3><i class="fas fa-bullseye"></i> Weekly Goals</h3>
+              <div class="goal-item">
+                <div class="goal-header">
+                  <span>Workout Consistency</span>
+                  <span>5/6</span>
+                </div>
+                <div class="progress-bar thick"><div class="progress-fill" style="width:83%"></div></div>
+              </div>
+              <div class="goal-item">
+                <div class="goal-header">
+                  <span>Water Intake Avg</span>
+                  <span>2.4 L</span>
+                </div>
+                <div class="progress-bar thick"><div class="progress-fill" style="width:80%"></div></div>
+              </div>
+              <div class="goal-item">
+                <div class="goal-header">
+                  <span>Protein Target</span>
+                  <span>92 g</span>
+                </div>
+                <div class="progress-bar thick"><div class="progress-fill" style="width:92%"></div></div>
+              </div>
+              <div class="goal-item">
+                <div class="goal-header">
+                  <span>Cycle Tracking</span>
+                  <span>On track</span>
+                </div>
+                <div class="progress-bar thick"><div class="progress-fill green" style="width:100%"></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 1:1 TRAINER ==================== -->
+        <section id="tab-trainer" class="tab-panel">
+          <div class="section-header">
+            <h2><i class="fas fa-user-tie"></i> Your Dedicated Personal Trainer</h2>
+            <button class="btn-outline" id="book-session-btn">
+              <i class="fas fa-calendar-plus"></i> Book Live Session
+            </button>
+          </div>
+
+          <div class="trainer-hero">
+            <div class="trainer-avatar-large">
+              <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=200&h=200&fit=crop&crop=face" alt="Coach Ananya" />
+              <span class="online-dot"></span>
+            </div>
+            <div class="trainer-info">
+              <h3>Ananya Sharma</h3>
+              <p class="title">Certified Strength & Conditioning Coach • 8+ years</p>
+              <div class="trainer-tags">
+                <span>HIIT Specialist</span>
+                <span>Women's Fitness</span>
+                <span>Nutrition</span>
+                <span>Yoga Alliance RYT-200</span>
+              </div>
+              <p class="bio">Ananya has guided 400+ women through body transformations with a holistic approach that combines strength training, mindful movement and cycle-aware programming.</p>
+              <div class="trainer-actions">
+                <button class="btn-primary"><i class="fas fa-video"></i> Start Video Call</button>
+                <button class="btn-ghost"><i class="fas fa-comment-dots"></i> Chat</button>
+                <button class="btn-ghost"><i class="fas fa-phone"></i> Voice Call</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <h3>Upcoming Sessions</h3>
+              <div class="session-card">
+                <div class="session-date">
+                  <span class="day">TODAY</span>
+                  <span class="time">13:00 – 13:45</span>
+                </div>
+                <div class="session-detail">
+                  <strong>Form Check + Next Week Plan</strong>
+                  <p>Review deadlift technique & set progressive overload</p>
+                </div>
+                <button class="btn-sm">Join</button>
+              </div>
+              <div class="session-card">
+                <div class="session-date">
+                  <span class="day">SAT</span>
+                  <span class="time">10:00 – 10:30</span>
+                </div>
+                <div class="session-detail">
+                  <strong>Weekly Check-in</strong>
+                  <p>Progress photos, measurements & mindset</p>
+                </div>
+                <button class="btn-sm outline">Reschedule</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Coach Notes for You</h3>
+              <div class="note-item">
+                <span class="note-date">28 Oct</span>
+                <p>“Great job hitting protein target 5 days this week. Let’s increase water to 3.2 L as we start the new hypertrophy block.”</p>
+              </div>
+              <div class="note-item">
+                <span class="note-date">25 Oct</span>
+                <p>“Your squat depth has improved a lot. Keep the tempo 3-1-1 as discussed.”</p>
+              </div>
+              <div class="note-item">
+                <span class="note-date">22 Oct</span>
+                <p>“Cycle day 3 – keep intensity moderate and focus on recovery walks.”</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== DIET ==================== -->
+        <section id="tab-diet" class="tab-panel">
+          <div class="section-header">
+            <h2><i class="fas fa-utensils"></i> Personalised Diet Plan</h2>
+            <div class="header-actions">
+              <button class="btn-outline" id="log-meal-btn"><i class="fas fa-plus"></i> Log Meal</button>
+              <button class="btn-ghost"><i class="fas fa-sync"></i> Regenerate Plan</button>
+            </div>
+          </div>
+
+          <div class="macros-row">
+            <div class="macro-card">
+              <span class="macro-label">Calories</span>
+              <span class="macro-value">1,450 <small>/ 1,800</small></span>
+              <div class="ring" data-percent="80"></div>
+            </div>
+            <div class="macro-card">
+              <span class="macro-label">Protein</span>
+              <span class="macro-value">92 <small>g</small></span>
+              <div class="ring" data-percent="92"></div>
+            </div>
+            <div class="macro-card">
+              <span class="macro-label">Carbs</span>
+              <span class="macro-value">148 <small>g</small></span>
+              <div class="ring" data-percent="74"></div>
+            </div>
+            <div class="macro-card">
+              <span class="macro-label">Fats</span>
+              <span class="macro-value">48 <small>g</small></span>
+              <div class="ring" data-percent="68"></div>
+            </div>
+          </div>
+
+          <div class="meal-timeline">
+            <div class="meal-card completed">
+              <div class="meal-time">07:30</div>
+              <div class="meal-content">
+                <h4>Breakfast • Protein Smoothie Bowl</h4>
+                <p>Greek yogurt, berries, whey, chia seeds, almond butter</p>
+                <div class="meal-macros">420 kcal • 38g P • 32g C • 14g F</div>
+              </div>
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="meal-card">
+              <div class="meal-time">13:00</div>
+              <div class="meal-content">
+                <h4>Lunch • Grilled Chicken + Quinoa</h4>
+                <p>150g chicken breast, 80g quinoa, roasted veggies, olive oil</p>
+                <div class="meal-macros">510 kcal • 48g P • 42g C • 16g F</div>
+              </div>
+              <button class="btn-sm">Log</button>
+            </div>
+            <div class="meal-card">
+              <div class="meal-time">16:30</div>
+              <div class="meal-content">
+                <h4>Snack • Cottage Cheese + Apple</h4>
+                <p>150g low-fat paneer, 1 apple, cinnamon</p>
+                <div class="meal-macros">220 kcal • 22g P • 24g C • 4g F</div>
+              </div>
+              <button class="btn-sm">Log</button>
+            </div>
+            <div class="meal-card">
+              <div class="meal-time">20:00</div>
+              <div class="meal-content">
+                <h4>Dinner • Paneer Tikka + Salad</h4>
+                <p>120g paneer, mixed greens, cucumber, yogurt dip</p>
+                <div class="meal-macros">380 kcal • 28g P • 18g C • 20g F</div>
+              </div>
+              <button class="btn-sm">Log</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== WORKOUT ==================== -->
+        <section id="tab-workout" class="tab-panel">
+          <div class="section-header">
+            <h2><i class="fas fa-dumbbell"></i> Personalised Workouts</h2>
+            <button class="btn-primary"><i class="fas fa-play"></i> Start Today's Session</button>
+          </div>
+
+          <div class="workout-hero-card">
+            <div class="workout-badge">TODAY • UPPER BODY + CORE</div>
+            <h3>Hypertrophy Block — Week 3 Day 2</h3>
+            <p>45 minutes • Intermediate • Equipment: Dumbbells + Resistance Band</p>
+            <div class="workout-meta">
+              <span><i class="fas fa-fire"></i> ~320 kcal</span>
+              <span><i class="fas fa-clock"></i> 45 min</span>
+              <span><i class="fas fa-signal"></i> Intermediate</span>
+            </div>
+          </div>
+
+          <div class="exercise-list">
+            <div class="exercise-item">
+              <div class="ex-num">01</div>
+              <div class="ex-info">
+                <h4>Dumbbell Bench Press</h4>
+                <p>4 sets × 10-12 reps • Rest 90s</p>
+              </div>
+              <button class="btn-sm">Demo</button>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-num">02</div>
+              <div class="ex-info">
+                <h4>Single-Arm Row</h4>
+                <p>3 sets × 12 reps each • Rest 60s</p>
+              </div>
+              <button class="btn-sm">Demo</button>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-num">03</div>
+              <div class="ex-info">
+                <h4>Arnold Press</h4>
+                <p>3 sets × 10-12 reps • Rest 75s</p>
+              </div>
+              <button class="btn-sm">Demo</button>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-num">04</div>
+              <div class="ex-info">
+                <h4>Face Pulls (Band)</h4>
+                <p>3 sets × 15 reps • Rest 45s</p>
+              </div>
+              <button class="btn-sm">Demo</button>
+            </div>
+            <div class="exercise-item">
+              <div class="ex-num">05</div>
+              <div class="ex-info">
+                <h4>Plank + Side Plank Circuit</h4>
+                <p>3 rounds • 40s each • Rest 30s</p>
+              </div>
+              <button class="btn-sm">Demo</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== CLASSES (Yoga / Zumba / Aerobics) ==================== -->
+        <section id="tab-classes" class="tab-panel">
+          <div class="section-header">
+            <h2><i class="fas fa-spa"></i> Premium Classes</h2>
+            <div class="filter-chips">
+              <button class="chip active">All</button>
+              <button class="chip">Yoga</button>
+              <button class="chip">Zumba</button>
+              <button class="chip">Aerobics</button>
+              <button class="chip">Live</button>
+            </div>
+          </div>
+
+          <div class="classes-grid">
+            <div class="class-card live">
+              <div class="class-thumb yoga">
+                <span class="live-badge"><i class="fas fa-circle"></i> LIVE NOW</span>
+              </div>
+              <div class="class-body">
+                <h4>Sunrise Vinyasa Flow</h4>
+                <p>with Coach Meera • 40 min</p>
+                <div class="class-meta">
+                  <span>Beginner–Intermediate</span>
+                  <button class="btn-sm primary">Join Live</button>
+                </div>
+              </div>
+            </div>
+            <div class="class-card">
+              <div class="class-thumb zumba">
+                <span class="time-badge">TODAY 18:00</span>
+              </div>
+              <div class="class-body">
+                <h4>Zumba Party – Latin Hits</h4>
+                <p>with Coach Riya • 45 min</p>
+                <div class="class-meta">
+                  <span>All Levels</span>
+                  <button class="btn-sm">Remind Me</button>
+                </div>
+              </div>
+            </div>
+            <div class="class-card">
+              <div class="class-thumb aerobics">
+                <span class="time-badge">TOM 07:30</span>
+              </div>
+              <div class="class-body">
+                <h4>Power Aerobics HIIT</h4>
+                <p>with Coach Ananya • 35 min</p>
+                <div class="class-meta">
+                  <span>Intermediate</span>
+                  <button class="btn-sm">Remind Me</button>
+                </div>
+              </div>
+            </div>
+            <div class="class-card">
+              <div class="class-thumb yoga">
+                <span class="time-badge">FRI 20:00</span>
+              </div>
+              <div class="class-body">
+                <h4>Yin Yoga for Cycle Relief</h4>
+                <p>with Coach Meera • 50 min</p>
+                <div class="class-meta">
+                  <span>All Levels • Women's Focus</span>
+                  <button class="btn-sm">Remind Me</button>
+                </div>
+              </div>
+            </div>
+            <div class="class-card">
+              <div class="class-thumb zumba">
+                <span class="time-badge">SAT 09:00</span>
+              </div>
+              <div class="class-body">
+                <h4>Bollywood Zumba Special</h4>
+                <p>with Coach Riya • 50 min</p>
+                <div class="class-meta">
+                  <span>All Levels</span>
+                  <button class="btn-sm">Remind Me</button>
+                </div>
+              </div>
+            </div>
+            <div class="class-card">
+              <div class="class-thumb yoga">
+                <span class="time-badge">ON DEMAND</span>
+              </div>
+              <div class="class-body">
+                <h4>Deep Stretch & Mobility</h4>
+                <p>with Coach Ananya • 25 min</p>
+                <div class="class-meta">
+                  <span>Recovery</span>
+                  <button class="btn-sm">Watch</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== LIVE TRACKERS ==================== -->
+        <section id="tab-trackers" class="tab-panel">
+          <div class="section-header">
+            <h2><i class="fas fa-chart-line"></i> Live Health Trackers</h2>
+            <button class="btn-outline" id="sync-wearable"><i class="fas fa-sync-alt"></i> Sync Wearable</button>
+          </div>
+
+          <div class="tracker-grid">
+            <!-- Water -->
+            <div class="tracker-card">
+              <div class="tracker-header">
+                <h3><i class="fas fa-tint"></i> Water Intake</h3>
+                <span class="tracker-value">1.8 L <small>/ 3.0 L</small></span>
+              </div>
+              <div class="water-glasses">
+                <div class="glass filled"></div>
+                <div class="glass filled"></div>
+                <div class="glass filled"></div>
+                <div class="glass filled"></div>
+                <div class="glass filled"></div>
+                <div class="glass filled"></div>
+                <div class="glass"></div>
+                <div class="glass"></div>
+                <div class="glass"></div>
+                <div class="glass"></div>
+              </div>
+              <div class="tracker-actions">
+                <button class="btn-sm" onclick="addWater(0.25)">+250 ml</button>
+                <button class="btn-sm" onclick="addWater(0.5)">+500 ml</button>
+              </div>
+            </div>
+
+            <!-- Steps -->
+            <div class="tracker-card">
+              <div class="tracker-header">
+                <h3><i class="fas fa-shoe-prints"></i> Steps</h3>
+                <span class="tracker-value">7,420 <small>/ 10,000</small></span>
+              </div>
+              <div class="steps-visual">
+                <div class="steps-ring">
+                  <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="42" class="ring-bg"></circle>
+                    <circle cx="50" cy="50" r="42" class="ring-progress" style="stroke-dashoffset: 68"></circle>
+                  </svg>
+                  <div class="steps-percent">74%</div>
+                </div>
+              </div>
+              <p class="tracker-note">~3.8 km walked today</p>
+            </div>
+
+            <!-- Calories -->
+            <div class="tracker-card">
+              <div class="tracker-header">
+                <h3><i class="fas fa-fire-alt"></i> Calories</h3>
+                <span class="tracker-value">1,450 <small>/ 1,800</small></span>
+              </div>
+              <div class="cal-breakdown">
+                <div class="cal-item">
+                  <span>Burned</span>
+                  <strong>420</strong>
+                </div>
+                <div class="cal-item">
+                  <span>Consumed</span>
+                  <strong>1,450</strong>
+                </div>
+                <div class="cal-item">
+                  <span>Remaining</span>
+                  <strong>350</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sleep -->
+            <div class="tracker-card">
+              <div class="tracker-header">
+                <h3><i class="fas fa-moon"></i> Sleep Quality</h3>
+                <span class="tracker-value">6h 45m</span>
+              </div>
+              <div class="sleep-bars">
+                <div class="sleep-bar" style="height:40%"><span>Deep</span></div>
+                <div class="sleep-bar" style="height:55%"><span>Light</span></div>
+                <div class="sleep-bar" style="height:25%"><span>REM</span></div>
+                <div class="sleep-bar" style="height:15%"><span>Awake</span></div>
+              </div>
+              <p class="tracker-note">Score: 72 / 100 — Aim for earlier bedtime</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== WOMEN'S HEALTH ==================== -->
+        <section id="tab-womens" class="tab-panel">
+          <div class="section-header">
+            <h2><i class="fas fa-venus"></i> Women's Health Companion</h2>
+            <span class="privacy-badge"><i class="fas fa-lock"></i> Private & Encrypted</span>
+          </div>
+
+          <div class="womens-hero">
+            <div class="cycle-card">
+              <h3>Current Cycle Day</h3>
+              <div class="cycle-day">Day 12</div>
+              <p class="phase">Follicular Phase • Energy Rising</p>
+              <div class="cycle-progress">
+                <div class="cycle-fill" style="width:43%"></div>
+              </div>
+              <p class="next-period">Predicted next period: 16 Nov</p>
+            </div>
+            <div class="advice-card">
+              <h3><i class="fas fa-heart"></i> Today's Guidance</h3>
+              <ul>
+                <li>Higher estrogen → great day for strength training & HIIT</li>
+                <li>Focus on complex carbs for sustained energy</li>
+                <li>Stay hydrated — aim for 3+ litres</li>
+                <li>Good window for challenging progressive overload</li>
+              </ul>
+              <button class="btn-outline btn-sm">Talk to Women's Health Coach</button>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <h3>Log Symptoms & Mood</h3>
+              <div class="symptom-grid">
+                <button class="symptom-btn">Cramps</button>
+                <button class="symptom-btn">Bloating</button>
+                <button class="symptom-btn">Headache</button>
+                <button class="symptom-btn">Fatigue</button>
+                <button class="symptom-btn">Mood Swings</button>
+                <button class="symptom-btn">Acne</button>
+                <button class="symptom-btn active">Energetic</button>
+                <button class="symptom-btn">Cravings</button>
+              </div>
+              <textarea placeholder="Any notes for your coach or doctor..."></textarea>
+              <button class="btn-primary full">Save Today's Log</button>
+            </div>
+            <div class="card">
+              <h3>Personalised Insights</h3>
+              <div class="insight-item">
+                <i class="fas fa-lightbulb"></i>
+                <div>
+                  <strong>Training Adjustment</strong>
+                  <p>Your coach has reduced volume by 15% for the next 3 days based on your cycle phase.</p>
+                </div>
+              </div>
+              <div class="insight-item">
+                <i class="fas fa-utensils"></i>
+                <div>
+                  <strong>Nutrition Tip</strong>
+                  <p>Increase iron-rich foods (spinach, lentils) this week as you approach ovulation.</p>
+                </div>
+              </div>
+              <div class="insight-item">
+                <i class="fas fa-moon"></i>
+                <div>
+                  <strong>Recovery Focus</strong>
+                  <p>Prioritise sleep this week. Aim for 7.5+ hours for optimal hormone balance.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== WEBINARS ==================== -->
+        <section id="tab-webinars" class="tab-panel">
+          <div class="section-header">
+            <h2><i class="fas fa-video"></i> Free Live Webinars by Trainers</h2>
+            <span class="free-badge">Included with Pro</span>
+          </div>
+
+          <div class="webinar-list">
+            <div class="webinar-card upcoming">
+              <div class="webinar-date">
+                <span class="month">NOV</span>
+                <span class="day">02</span>
+              </div>
+              <div class="webinar-info">
+                <h4>Building Muscle as a Woman — Myths vs Science</h4>
+                <p>with Coach Ananya Sharma • 60 min</p>
+                <div class="webinar-meta">
+                  <span><i class="fas fa-users"></i> 214 registered</span>
+                  <span><i class="fas fa-clock"></i> 7:00 PM IST</span>
+                </div>
+              </div>
+              <button class="btn-primary">Register Free</button>
+            </div>
+            <div class="webinar-card upcoming">
+              <div class="webinar-date">
+                <span class="month">NOV</span>
+                <span class="day">08</span>
+              </div>
+              <div class="webinar-info">
+                <h4>Cycle-Syncing Your Workouts & Nutrition</h4>
+                <p>with Coach Meera + Guest Gynaecologist • 75 min</p>
+                <div class="webinar-meta">
+                  <span><i class="fas fa-users"></i> 389 registered</span>
+                  <span><i class="fas fa-clock"></i> 6:30 PM IST</span>
+                </div>
+              </div>
+              <button class="btn-primary">Register Free</button>
+            </div>
+            <div class="webinar-card">
+              <div class="webinar-date past">
+                <span class="month">OCT</span>
+                <span class="day">22</span>
+              </div>
+              <div class="webinar-info">
+                <h4>Home Gym Essentials under ₹15,000</h4>
+                <p>with Coach Riya • 45 min</p>
+                <div class="webinar-meta">
+                  <span><i class="fas fa-play-circle"></i> Recording available</span>
+                </div>
+              </div>
+              <button class="btn-outline">Watch Replay</button>
+            </div>
+            <div class="webinar-card">
+              <div class="webinar-date past">
+                <span class="month">OCT</span>
+                <span class="day">15</span>
+              </div>
+              <div class="webinar-info">
+                <h4>Mindful Eating & Breaking Cravings</h4>
+                <p>with Nutritionist Kavya • 50 min</p>
+                <div class="webinar-meta">
+                  <span><i class="fas fa-play-circle"></i> Recording available</span>
+                </div>
+              </div>
+              <button class="btn-outline">Watch Replay</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== REMINDERS ==================== -->
+        <section id="tab-reminders" class="tab-panel tab-reminders-fit">
+          <div class="section-header rem-header">
+            <h2><i class="fas fa-bell"></i> Reminders &amp; Push</h2>
+            <button class="btn-primary btn-sm" id="add-reminder-btn"><i class="fas fa-plus"></i> Add</button>
+          </div>
+
+          <div class="reminders-grid">
+            <div class="reminder-card active">
+              <div class="rem-icon water"><i class="fas fa-tint"></i></div>
+              <div class="rem-info">
+                <h4>Water</h4>
+                <p>Every 90 min · 8 AM–9 PM</p>
+              </div>
+              <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+            </div>
+            <div class="reminder-card active">
+              <div class="rem-icon meal"><i class="fas fa-utensils"></i></div>
+              <div class="rem-info">
+                <h4>Meals</h4>
+                <p>Before each meal</p>
+              </div>
+              <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+            </div>
+            <div class="reminder-card active">
+              <div class="rem-icon workout"><i class="fas fa-dumbbell"></i></div>
+              <div class="rem-info">
+                <h4>Workout</h4>
+                <p>Daily · 6:30 PM</p>
+              </div>
+              <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+            </div>
+            <div class="reminder-card">
+              <div class="rem-icon sleep"><i class="fas fa-moon"></i></div>
+              <div class="rem-info">
+                <h4>Wind Down</h4>
+                <p>9:30 PM · Screens off</p>
+              </div>
+              <label class="switch"><input type="checkbox" /><span class="slider"></span></label>
+            </div>
+            <div class="reminder-card active">
+              <div class="rem-icon cycle"><i class="fas fa-venus"></i></div>
+              <div class="rem-info">
+                <h4>Cycle</h4>
+                <p>Nightly · 9:00 PM</p>
+              </div>
+              <label class="switch"><input type="checkbox" checked /><span class="slider"></span></label>
+            </div>
+            <div class="reminder-card">
+              <div class="rem-icon steps"><i class="fas fa-shoe-prints"></i></div>
+              <div class="rem-info">
+                <h4>Steps</h4>
+                <p>Under 6k by 4 PM</p>
+              </div>
+              <label class="switch"><input type="checkbox" /><span class="slider"></span></label>
+            </div>
+          </div>
+
+          <div class="card push-settings push-settings-compact">
+            <h3>Push preferences</h3>
+            <div class="pref-row"><span>Coach &amp; sessions</span><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+            <div class="pref-row"><span>Live classes</span><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+            <div class="pref-row"><span>Webinars</span><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+            <div class="pref-row"><span>Daily summary</span><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+            <div class="pref-row"><span>Health insights</span><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Book Session -->
+  <div class="modal-overlay" id="book-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Book 1:1 Live Session</h3>
+        <button class="modal-close" id="close-book">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label>Preferred Date</label>
+        <input type="date" id="session-date" />
+        <label>Preferred Time</label>
+        <select id="session-time">
+          <option>09:00 AM</option>
+          <option>11:00 AM</option>
+          <option selected>01:00 PM</option>
+          <option>04:00 PM</option>
+          <option>06:30 PM</option>
+          <option>08:00 PM</option>
+        </select>
+        <label>Session Focus</label>
+        <select>
+          <option>Form Check</option>
+          <option>Program Review</option>
+          <option>Nutrition Discussion</option>
+          <option>Mindset / Motivation</option>
+          <option>Women's Health Query</option>
+        </select>
+        <label>Notes for Coach (optional)</label>
+        <textarea placeholder="Anything specific you'd like to cover..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="cancel-book">Cancel</button>
+        <button class="btn-primary">Confirm Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+    </section>
+
+  </main>
+</div>
+
+<nav class="mobile-bar" id="mobileBar" aria-label="Mobile navigation"></nav>
+
+
+<script src="assets/orb/orb.js"></script>
+<script src="js/api.js"></script>
+<script src="js/core.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/copilot.js"></script>
+<script src="js/workout.js"></script>
+<script src="js/diet.js"></script>
+<script src="js/training.js"></script>
+<script src="js/pace.js"></script>
+<script src="js/locator.js"></script>
+<script src="js/community.js"></script>
+<script src="js/ovula.js"></script>
+<script src="js/planner.js"></script>
+<script src="js/business.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/health.js"></script>
+<script src="js/account.js"></script>
+<script src="js/vyora-pro.js"></script>
+<script src="js/notifications.js"></script>
+<script>
+document.getElementById('heroGuestBtn')?.addEventListener('click', function () {
+  var card = document.getElementById('profileCard');
+  if (!card) return;
+  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(function () { document.getElementById('pHeight')?.focus({ preventScroll: true }); }, 450);
+});
+document.querySelector('.hero-auth-login')?.addEventListener('click', function (e) { e.preventDefault(); });
+</script>
+<script src="js/interactions.js"></script>
+<script type="module" src="js/CrystalizedBall.js"></script>
+</html>

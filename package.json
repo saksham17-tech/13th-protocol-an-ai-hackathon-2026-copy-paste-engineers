@@ -1,0 +1,36 @@
+{
+  "name": "vyora-fullstack",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:backend": "node --watch backend/src/server.js",
+    "dev:frontend": "vite",
+    "build": "vite build",
+    "start": "node backend/src/server.js",
+    "db:init": "node backend/src/db-init.js",
+    "test": "node --test backend/test/*.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^6.10.0",
+    "ogl": "^1.0.11",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "twilio": "^5.4.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.5"
+  }
+}
