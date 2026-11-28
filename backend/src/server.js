@@ -20,6 +20,10 @@ const root = path.resolve(__dirname, '../../');
 export const app = express();
 const PORT = Number(process.env.PORT || 3000);
 
+if (process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
+
 app.disable('x-powered-by');
 app.use(requestContext);
 app.use(helmet({

@@ -9,7 +9,8 @@ CREATE TABLE IF NOT EXISTS users (
  is_guest INTEGER NOT NULL DEFAULT 1,
  email_verified INTEGER NOT NULL DEFAULT 0,
  phone TEXT,
- phone_verified INTEGER NOT NULL DEFAULT 0
+ phone_verified INTEGER NOT NULL DEFAULT 0,
+ role TEXT NOT NULL DEFAULT 'user'
 );
 CREATE TABLE IF NOT EXISTS profiles (
  user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, profile_json TEXT NOT NULL DEFAULT '{}', updated_at TEXT NOT NULL
@@ -261,3 +262,21 @@ CREATE TABLE IF NOT EXISTS feature_flags (
   description TEXT NOT NULL DEFAULT '',
   updated_at TEXT NOT NULL
 );
+
+-- ===== Indian Food Intelligence (additive) =====
+CREATE TABLE IF NOT EXISTS food_log_entries (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  log_date TEXT NOT NULL,
+  meal_type TEXT NOT NULL,
+  food_id TEXT,
+  name TEXT NOT NULL,
+  grams REAL NOT NULL,
+  kcal REAL NOT NULL,
+  protein_g REAL NOT NULL,
+  carb_g REAL NOT NULL,
+  fat_g REAL NOT NULL,
+  source TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_food_log_user_date ON food_log_entries(user_id, log_date);

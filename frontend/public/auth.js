@@ -85,10 +85,15 @@ function setRole(role) {
 
   roleDescription.textContent = content.description;
   submitLabel.textContent = content.button;
-  panelHeading.innerHTML = content.heading;
+  while (panelHeading.firstChild) panelHeading.removeChild(panelHeading.firstChild);
+  {
+    const range = document.createRange();
+    range.selectNodeContents(panelHeading);
+    panelHeading.appendChild(range.createContextualFragment(content.heading));
+  }
   panelDescription.textContent = content.panelDescription;
 
-  featureList.innerHTML = "";
+  while (featureList.firstChild) featureList.removeChild(featureList.firstChild);
   content.features.forEach((feature) => {
     const item = document.createElement("div");
     item.className = "feature-item";

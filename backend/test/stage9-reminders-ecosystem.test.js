@@ -12,6 +12,7 @@ process.env.VYORA_NO_CRON = '1';
 process.env.DATABASE_PATH = './database/test_stage9.sqlite';
 
 const { app } = await import('../src/server.js');
+const { db } = await import('../src/db.js');
 const { isWithinQuietHours, computeNextOccurrenceIso } = await import('../src/services/reminderScheduler.js');
 import http from 'node:http';
 import fs from 'node:fs';
@@ -149,6 +150,10 @@ test('Stage 9: OVULA /api/ovula/cycle consent gate, red-flag alert, export, and 
 test('Stage 9: Community duplicate comment returns 409 (not 500), reports & moderation queue work', async () => {
   const guest = await api('/api/session/guest', { method: 'POST', body: { displayName: 'Dev' } });
   const token = guest.data.token;
+  {
+    const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString());
+    db.prepare("UPDATE users SET role = 'admin' WHERE id = ?").run(payload.sub);
+  }
 
   const post = await api('/api/community/posts', {
     method: 'POST',

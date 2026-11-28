@@ -16,6 +16,7 @@ for (const suffix of ['', '-wal', '-shm']) {
 }
 
 const { app } = await import('../src/server.js');
+const { db } = await import('../src/db.js');
 
 let server;
 let baseUrl;
@@ -51,6 +52,10 @@ async function api(urlPath, { method = 'GET', token, body } = {}) {
 test('Stage 13: Feature flags toggle, partner verification/suspension, AI report moderation, and least-privilege admin overview', async () => {
   const u = await api('/api/session/guest', { method: 'POST', body: { displayName: 'Ops Moderator' } });
   const token = u.data.token;
+  {
+    const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString());
+    db.prepare("UPDATE users SET role = 'admin' WHERE id = ?").run(payload.sub);
+  }
 
   // 1. Read default feature flags (wearable_bridges defaults to false per PRD Section 16)
   const flagsRes = await api('/api/feature-flags', { token });

@@ -357,3 +357,155 @@
 body:has(#training.view.active) .stage {
   overflow: hidden !important;
 }
+
+/* ---- Pace feature enhancements (.pace- prefix) ---- */
+.pace-tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+.pace-sim-label {
+  margin: 8px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pace-rec-msg {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--lime, #c8f542);
+  min-height: 1.2em;
+}
+.pace-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+.pace-notes {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid var(--line, #242833);
+  background: #0b0c10;
+  color: var(--text, #f3f4f6);
+  padding: 10px;
+  font: inherit;
+  margin-bottom: 10px;
+}
+.pace-seg-form {
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.pace-seg-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line, #242833);
+}
+.pace-seg-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+}
+.pace-input {
+  border: 1px solid var(--line, #242833);
+  border-radius: 8px;
+  background: #0b0c10;
+  color: var(--text, #f3f4f6);
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 13px;
+  max-width: 100%;
+}
+.pace-lead-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line, #242833);
+}
+.pace-lead-row span { flex: 1; }
+.pace-join-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.pace-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(200, 245, 66, 0.15);
+  color: var(--lime, #c8f542);
+  font-size: 12px;
+  font-weight: 600;
+}
+.pace-complete {
+  outline: 1px solid var(--lime, #c8f542);
+}
+.pace-goal-edit {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+}
+.pace-composer-extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 8px 0;
+}
+.pace-counter { font-size: 12px; }
+.pace-post {
+  border: 1px solid var(--line, #242833);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: var(--panel, #12141a);
+}
+.pace-units-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0;
+}
+.pace-life-stats {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line, #242833);
+}
+.pace-app button:focus-visible,
+.pace-app input:focus-visible,
+.pace-app textarea:focus-visible,
+.pace-app select:focus-visible {
+  outline: 2px solid var(--lime, #c8f542);
+  outline-offset: 2px;
+}
+@media (max-width: 375px) {
+  .pace-detail-grid { grid-template-columns: 1fr; }
+  .pace-seg-row { flex-direction: column; }
+}
+
+.pace-page-title {
+  display: none; /* available for a11y / future chrome; nav labels remain primary */
+}
+.pace-sample-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted, #9aa3b2);
+  vertical-align: middle;
+}

@@ -1,0 +1,3544 @@
+[
+  {
+    "id": "roti",
+    "name": "Roti",
+    "aliases": [
+      "chapati",
+      "phulka",
+      "roti chapati"
+    ],
+    "category": "bread",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 roti",
+    "portion_g": 30,
+    "kcal_per_100g": 297,
+    "protein_g_per_100g": 9.5,
+    "carb_g_per_100g": 55,
+    "fat_g_per_100g": 3.7,
+    "fibre_g_per_100g": 4.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "phulka",
+      "paratha",
+      "multigrain-roti"
+    ]
+  },
+  {
+    "id": "phulka",
+    "name": "Phulka",
+    "aliases": [
+      "soft roti"
+    ],
+    "category": "bread",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 phulka",
+    "portion_g": 25,
+    "kcal_per_100g": 280,
+    "protein_g_per_100g": 9,
+    "carb_g_per_100g": 56,
+    "fat_g_per_100g": 2.5,
+    "fibre_g_per_100g": 4,
+    "budget_tier": 1,
+    "substitutes": [
+      "roti",
+      "paratha"
+    ]
+  },
+  {
+    "id": "paratha",
+    "name": "Paratha",
+    "aliases": [
+      "plain paratha",
+      "aloo paratha"
+    ],
+    "category": "bread",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 paratha",
+    "portion_g": 60,
+    "kcal_per_100g": 320,
+    "protein_g_per_100g": 7,
+    "carb_g_per_100g": 42,
+    "fat_g_per_100g": 14,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 1,
+    "substitutes": [
+      "roti",
+      "phulka"
+    ]
+  },
+  {
+    "id": "multigrain-roti",
+    "name": "Multigrain Roti",
+    "aliases": [
+      "mixed grain roti"
+    ],
+    "category": "bread",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 roti",
+    "portion_g": 35,
+    "kcal_per_100g": 280,
+    "protein_g_per_100g": 10,
+    "carb_g_per_100g": 50,
+    "fat_g_per_100g": 4,
+    "fibre_g_per_100g": 6,
+    "budget_tier": 2,
+    "substitutes": [
+      "roti"
+    ]
+  },
+  {
+    "id": "dosa",
+    "name": "Dosa",
+    "aliases": [
+      "plain dosa",
+      "sada dosa"
+    ],
+    "category": "bread",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "1 dosa",
+    "portion_g": 80,
+    "kcal_per_100g": 168,
+    "protein_g_per_100g": 4.2,
+    "carb_g_per_100g": 28,
+    "fat_g_per_100g": 4.5,
+    "fibre_g_per_100g": 1.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "idli",
+      "uttapam"
+    ]
+  },
+  {
+    "id": "masala-dosa",
+    "name": "Masala Dosa",
+    "aliases": [
+      "masala dosa"
+    ],
+    "category": "meal",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "1 dosa",
+    "portion_g": 150,
+    "kcal_per_100g": 180,
+    "protein_g_per_100g": 4,
+    "carb_g_per_100g": 30,
+    "fat_g_per_100g": 5,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 1,
+    "substitutes": [
+      "dosa",
+      "idli"
+    ]
+  },
+  {
+    "id": "idli",
+    "name": "Idli",
+    "aliases": [
+      "idly",
+      "steamed idli"
+    ],
+    "category": "bread",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "2 idlis",
+    "portion_g": 80,
+    "kcal_per_100g": 140,
+    "protein_g_per_100g": 4.5,
+    "carb_g_per_100g": 28,
+    "fat_g_per_100g": 0.8,
+    "fibre_g_per_100g": 1.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "dosa",
+      "uttapam"
+    ]
+  },
+  {
+    "id": "uttapam",
+    "name": "Uttapam",
+    "aliases": [
+      "oothappam"
+    ],
+    "category": "bread",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "1 uttapam",
+    "portion_g": 100,
+    "kcal_per_100g": 160,
+    "protein_g_per_100g": 4.5,
+    "carb_g_per_100g": 26,
+    "fat_g_per_100g": 4,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 1,
+    "substitutes": [
+      "dosa",
+      "idli"
+    ]
+  },
+  {
+    "id": "poha",
+    "name": "Poha",
+    "aliases": [
+      "poha breakfast",
+      "flattened rice"
+    ],
+    "category": "breakfast",
+    "region": "west",
+    "diet": "veg",
+    "portion_name": "1 bowl",
+    "portion_g": 150,
+    "kcal_per_100g": 110,
+    "protein_g_per_100g": 2.5,
+    "carb_g_per_100g": 22,
+    "fat_g_per_100g": 2,
+    "fibre_g_per_100g": 1.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "upma",
+      "oats"
+    ]
+  },
+  {
+    "id": "upma",
+    "name": "Upma",
+    "aliases": [
+      "rava upma",
+      "sooji upma"
+    ],
+    "category": "breakfast",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "1 bowl",
+    "portion_g": 150,
+    "kcal_per_100g": 120,
+    "protein_g_per_100g": 3,
+    "carb_g_per_100g": 20,
+    "fat_g_per_100g": 3.5,
+    "fibre_g_per_100g": 1.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "poha",
+      "oats"
+    ]
+  },
+  {
+    "id": "toor-dal",
+    "name": "Toor Dal",
+    "aliases": [
+      "arhar dal",
+      "tuvar dal",
+      "pigeon pea dal"
+    ],
+    "category": "dal",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 105,
+    "protein_g_per_100g": 7,
+    "carb_g_per_100g": 15,
+    "fat_g_per_100g": 1.5,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 1,
+    "substitutes": [
+      "moong-dal",
+      "masoor-dal"
+    ]
+  },
+  {
+    "id": "moong-dal",
+    "name": "Moong Dal",
+    "aliases": [
+      "green gram dal",
+      "yellow moong"
+    ],
+    "category": "dal",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 100,
+    "protein_g_per_100g": 7.5,
+    "carb_g_per_100g": 14,
+    "fat_g_per_100g": 1,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 1,
+    "substitutes": [
+      "toor-dal",
+      "masoor-dal"
+    ]
+  },
+  {
+    "id": "masoor-dal",
+    "name": "Masoor Dal",
+    "aliases": [
+      "red lentil",
+      "masoor"
+    ],
+    "category": "dal",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 110,
+    "protein_g_per_100g": 8,
+    "carb_g_per_100g": 15,
+    "fat_g_per_100g": 1.2,
+    "fibre_g_per_100g": 3.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "moong-dal",
+      "toor-dal"
+    ]
+  },
+  {
+    "id": "chana-dal",
+    "name": "Chana Dal",
+    "aliases": [
+      "bengal gram dal"
+    ],
+    "category": "dal",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 120,
+    "protein_g_per_100g": 8,
+    "carb_g_per_100g": 16,
+    "fat_g_per_100g": 2,
+    "fibre_g_per_100g": 4,
+    "budget_tier": 1,
+    "substitutes": [
+      "toor-dal"
+    ]
+  },
+  {
+    "id": "rajma",
+    "name": "Rajma",
+    "aliases": [
+      "kidney beans",
+      "rajma curry"
+    ],
+    "category": "dal",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 130,
+    "protein_g_per_100g": 8.5,
+    "carb_g_per_100g": 18,
+    "fat_g_per_100g": 2.5,
+    "fibre_g_per_100g": 5,
+    "budget_tier": 1,
+    "substitutes": [
+      "chole",
+      "chana-dal"
+    ]
+  },
+  {
+    "id": "chole",
+    "name": "Chole",
+    "aliases": [
+      "chana masala",
+      "chickpea curry"
+    ],
+    "category": "dal",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 140,
+    "protein_g_per_100g": 7.5,
+    "carb_g_per_100g": 18,
+    "fat_g_per_100g": 4,
+    "fibre_g_per_100g": 5,
+    "budget_tier": 1,
+    "substitutes": [
+      "rajma"
+    ]
+  },
+  {
+    "id": "paneer-sabzi",
+    "name": "Paneer Sabzi",
+    "aliases": [
+      "paneer curry",
+      "panir sabzi",
+      "paneer"
+    ],
+    "category": "curry",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 120,
+    "kcal_per_100g": 180,
+    "protein_g_per_100g": 12,
+    "carb_g_per_100g": 6,
+    "fat_g_per_100g": 12,
+    "fibre_g_per_100g": 1,
+    "budget_tier": 2,
+    "substitutes": [
+      "palak-paneer",
+      "tofu-sabzi"
+    ]
+  },
+  {
+    "id": "palak-paneer",
+    "name": "Palak Paneer",
+    "aliases": [
+      "spinach paneer"
+    ],
+    "category": "curry",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 130,
+    "kcal_per_100g": 160,
+    "protein_g_per_100g": 10,
+    "carb_g_per_100g": 6,
+    "fat_g_per_100g": 11,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 2,
+    "substitutes": [
+      "paneer-sabzi"
+    ]
+  },
+  {
+    "id": "tofu-sabzi",
+    "name": "Tofu Sabzi",
+    "aliases": [
+      "tofu curry"
+    ],
+    "category": "curry",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 120,
+    "kcal_per_100g": 120,
+    "protein_g_per_100g": 10,
+    "carb_g_per_100g": 5,
+    "fat_g_per_100g": 7,
+    "fibre_g_per_100g": 1.5,
+    "budget_tier": 2,
+    "substitutes": [
+      "paneer-sabzi"
+    ]
+  },
+  {
+    "id": "curd",
+    "name": "Curd",
+    "aliases": [
+      "dahi",
+      "yogurt",
+      "plain curd"
+    ],
+    "category": "dairy",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 100,
+    "kcal_per_100g": 60,
+    "protein_g_per_100g": 3.5,
+    "carb_g_per_100g": 4.5,
+    "fat_g_per_100g": 3.5,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 1,
+    "substitutes": [
+      "chaas",
+      "lassi"
+    ]
+  },
+  {
+    "id": "chicken-curry",
+    "name": "Chicken Curry",
+    "aliases": [
+      "murgh curry",
+      "chicken gravy"
+    ],
+    "category": "curry",
+    "region": "pan-india",
+    "diet": "nonveg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 160,
+    "protein_g_per_100g": 18,
+    "carb_g_per_100g": 4,
+    "fat_g_per_100g": 8,
+    "fibre_g_per_100g": 0.5,
+    "budget_tier": 2,
+    "substitutes": [
+      "egg-curry",
+      "fish-curry"
+    ]
+  },
+  {
+    "id": "egg-curry",
+    "name": "Egg Curry",
+    "aliases": [
+      "anda curry"
+    ],
+    "category": "curry",
+    "region": "pan-india",
+    "diet": "egg",
+    "portion_name": "2 eggs curry",
+    "portion_g": 150,
+    "kcal_per_100g": 140,
+    "protein_g_per_100g": 10,
+    "carb_g_per_100g": 4,
+    "fat_g_per_100g": 9,
+    "fibre_g_per_100g": 0.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "chicken-curry"
+    ]
+  },
+  {
+    "id": "fish-curry",
+    "name": "Fish Curry",
+    "aliases": [
+      "machhi curry"
+    ],
+    "category": "curry",
+    "region": "east",
+    "diet": "nonveg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 120,
+    "protein_g_per_100g": 16,
+    "carb_g_per_100g": 3,
+    "fat_g_per_100g": 5,
+    "fibre_g_per_100g": 0.5,
+    "budget_tier": 2,
+    "substitutes": [
+      "chicken-curry"
+    ]
+  },
+  {
+    "id": "rice",
+    "name": "Rice",
+    "aliases": [
+      "steamed rice",
+      "white rice",
+      "chawal"
+    ],
+    "category": "grain",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 130,
+    "protein_g_per_100g": 2.5,
+    "carb_g_per_100g": 28,
+    "fat_g_per_100g": 0.3,
+    "fibre_g_per_100g": 0.4,
+    "budget_tier": 1,
+    "substitutes": [
+      "jeera-rice",
+      "brown-rice"
+    ]
+  },
+  {
+    "id": "jeera-rice",
+    "name": "Jeera Rice",
+    "aliases": [
+      "cumin rice"
+    ],
+    "category": "grain",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 140,
+    "protein_g_per_100g": 2.5,
+    "carb_g_per_100g": 27,
+    "fat_g_per_100g": 2,
+    "fibre_g_per_100g": 0.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "rice"
+    ]
+  },
+  {
+    "id": "biryani",
+    "name": "Biryani",
+    "aliases": [
+      "veg biryani",
+      "chicken biryani"
+    ],
+    "category": "meal",
+    "region": "pan-india",
+    "diet": "nonveg",
+    "portion_name": "1 plate",
+    "portion_g": 250,
+    "kcal_per_100g": 180,
+    "protein_g_per_100g": 8,
+    "carb_g_per_100g": 25,
+    "fat_g_per_100g": 6,
+    "fibre_g_per_100g": 1,
+    "budget_tier": 2,
+    "substitutes": [
+      "jeera-rice"
+    ]
+  },
+  {
+    "id": "veg-biryani",
+    "name": "Veg Biryani",
+    "aliases": [
+      "vegetable biryani"
+    ],
+    "category": "meal",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 plate",
+    "portion_g": 250,
+    "kcal_per_100g": 150,
+    "protein_g_per_100g": 4,
+    "carb_g_per_100g": 26,
+    "fat_g_per_100g": 4,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 2,
+    "substitutes": [
+      "jeera-rice"
+    ]
+  },
+  {
+    "id": "sambar",
+    "name": "Sambar",
+    "aliases": [
+      "sambhar"
+    ],
+    "category": "dal",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 70,
+    "protein_g_per_100g": 3,
+    "carb_g_per_100g": 10,
+    "fat_g_per_100g": 2,
+    "fibre_g_per_100g": 2.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "rasam",
+      "toor-dal"
+    ]
+  },
+  {
+    "id": "rasam",
+    "name": "Rasam",
+    "aliases": [
+      "tomato rasam"
+    ],
+    "category": "soup",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 35,
+    "protein_g_per_100g": 1.5,
+    "carb_g_per_100g": 5,
+    "fat_g_per_100g": 1,
+    "fibre_g_per_100g": 1,
+    "budget_tier": 1,
+    "substitutes": [
+      "sambar"
+    ]
+  },
+  {
+    "id": "khichdi",
+    "name": "Khichdi",
+    "aliases": [
+      "khichri",
+      "dal khichdi"
+    ],
+    "category": "meal",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 plate",
+    "portion_g": 200,
+    "kcal_per_100g": 110,
+    "protein_g_per_100g": 4,
+    "carb_g_per_100g": 20,
+    "fat_g_per_100g": 2,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 1,
+    "substitutes": [
+      "poha",
+      "upma"
+    ]
+  },
+  {
+    "id": "oats",
+    "name": "Oats",
+    "aliases": [
+      "oatmeal",
+      "rolled oats"
+    ],
+    "category": "breakfast",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 bowl",
+    "portion_g": 40,
+    "kcal_per_100g": 380,
+    "protein_g_per_100g": 13,
+    "carb_g_per_100g": 67,
+    "fat_g_per_100g": 7,
+    "fibre_g_per_100g": 10,
+    "budget_tier": 2,
+    "substitutes": [
+      "poha",
+      "upma"
+    ]
+  },
+  {
+    "id": "sprouts",
+    "name": "Sprouts",
+    "aliases": [
+      "moong sprouts",
+      "sprouted moong"
+    ],
+    "category": "salad",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 80,
+    "kcal_per_100g": 50,
+    "protein_g_per_100g": 5,
+    "carb_g_per_100g": 7,
+    "fat_g_per_100g": 0.5,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 1,
+    "substitutes": [
+      "roasted-chana"
+    ]
+  },
+  {
+    "id": "soya-chunks",
+    "name": "Soya Chunks",
+    "aliases": [
+      "soy chunks",
+      "nutrela",
+      "meal maker"
+    ],
+    "category": "protein",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori cooked",
+    "portion_g": 80,
+    "kcal_per_100g": 120,
+    "protein_g_per_100g": 18,
+    "carb_g_per_100g": 8,
+    "fat_g_per_100g": 1.5,
+    "fibre_g_per_100g": 4,
+    "budget_tier": 1,
+    "substitutes": [
+      "paneer-sabzi",
+      "tofu-sabzi"
+    ]
+  },
+  {
+    "id": "besan-chilla",
+    "name": "Besan Chilla",
+    "aliases": [
+      "besan cheela",
+      "gram flour pancake"
+    ],
+    "category": "breakfast",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "2 chillas",
+    "portion_g": 100,
+    "kcal_per_100g": 180,
+    "protein_g_per_100g": 10,
+    "carb_g_per_100g": 20,
+    "fat_g_per_100g": 7,
+    "fibre_g_per_100g": 4,
+    "budget_tier": 1,
+    "substitutes": [
+      "oats",
+      "poha"
+    ]
+  },
+  {
+    "id": "chaas",
+    "name": "Chaas",
+    "aliases": [
+      "buttermilk",
+      "spiced chaas"
+    ],
+    "category": "drink",
+    "region": "west",
+    "diet": "veg",
+    "portion_name": "1 glass",
+    "portion_g": 200,
+    "kcal_per_100g": 25,
+    "protein_g_per_100g": 1.5,
+    "carb_g_per_100g": 3,
+    "fat_g_per_100g": 0.8,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 1,
+    "substitutes": [
+      "curd",
+      "lassi"
+    ]
+  },
+  {
+    "id": "lassi",
+    "name": "Lassi",
+    "aliases": [
+      "sweet lassi",
+      "plain lassi"
+    ],
+    "category": "drink",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 glass",
+    "portion_g": 200,
+    "kcal_per_100g": 70,
+    "protein_g_per_100g": 2.5,
+    "carb_g_per_100g": 10,
+    "fat_g_per_100g": 2.5,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 1,
+    "substitutes": [
+      "chaas",
+      "curd"
+    ]
+  },
+  {
+    "id": "milk",
+    "name": "Milk",
+    "aliases": [
+      "cow milk",
+      "toned milk"
+    ],
+    "category": "dairy",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 glass",
+    "portion_g": 200,
+    "kcal_per_100g": 60,
+    "protein_g_per_100g": 3.2,
+    "carb_g_per_100g": 4.8,
+    "fat_g_per_100g": 3.5,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 1,
+    "substitutes": [
+      "curd"
+    ]
+  },
+  {
+    "id": "banana",
+    "name": "Banana",
+    "aliases": [
+      "kela",
+      "ripe banana"
+    ],
+    "category": "fruit",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 medium",
+    "portion_g": 100,
+    "kcal_per_100g": 89,
+    "protein_g_per_100g": 1.1,
+    "carb_g_per_100g": 23,
+    "fat_g_per_100g": 0.3,
+    "fibre_g_per_100g": 2.6,
+    "budget_tier": 1,
+    "substitutes": []
+  },
+  {
+    "id": "aloo-sabzi",
+    "name": "Aloo Sabzi",
+    "aliases": [
+      "potato sabzi",
+      "aloo ki sabzi"
+    ],
+    "category": "sabzi",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 120,
+    "kcal_per_100g": 110,
+    "protein_g_per_100g": 2,
+    "carb_g_per_100g": 18,
+    "fat_g_per_100g": 4,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 1,
+    "substitutes": [
+      "lauki-sabzi",
+      "gobi-sabzi"
+    ]
+  },
+  {
+    "id": "bhindi-sabzi",
+    "name": "Bhindi Sabzi",
+    "aliases": [
+      "okra sabzi",
+      "lady finger"
+    ],
+    "category": "sabzi",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 100,
+    "kcal_per_100g": 50,
+    "protein_g_per_100g": 2,
+    "carb_g_per_100g": 6,
+    "fat_g_per_100g": 2.5,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 1,
+    "substitutes": [
+      "lauki-sabzi"
+    ]
+  },
+  {
+    "id": "lauki-sabzi",
+    "name": "Lauki Sabzi",
+    "aliases": [
+      "bottle gourd",
+      "ghiya"
+    ],
+    "category": "sabzi",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 120,
+    "kcal_per_100g": 30,
+    "protein_g_per_100g": 1,
+    "carb_g_per_100g": 4,
+    "fat_g_per_100g": 1,
+    "fibre_g_per_100g": 1.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "bhindi-sabzi"
+    ]
+  },
+  {
+    "id": "palak-sabzi",
+    "name": "Palak Sabzi",
+    "aliases": [
+      "spinach sabzi"
+    ],
+    "category": "sabzi",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 100,
+    "kcal_per_100g": 40,
+    "protein_g_per_100g": 3,
+    "carb_g_per_100g": 4,
+    "fat_g_per_100g": 1.5,
+    "fibre_g_per_100g": 2.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "palak-paneer"
+    ]
+  },
+  {
+    "id": "gobi-sabzi",
+    "name": "Gobi Sabzi",
+    "aliases": [
+      "cauliflower sabzi",
+      "gobi"
+    ],
+    "category": "sabzi",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 120,
+    "kcal_per_100g": 55,
+    "protein_g_per_100g": 2.5,
+    "carb_g_per_100g": 6,
+    "fat_g_per_100g": 2.5,
+    "fibre_g_per_100g": 2.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "aloo-sabzi"
+    ]
+  },
+  {
+    "id": "makhana",
+    "name": "Makhana",
+    "aliases": [
+      "fox nuts",
+      "lotus seeds",
+      "roasted makhana"
+    ],
+    "category": "snack",
+    "region": "east",
+    "diet": "veg",
+    "portion_name": "1 handful",
+    "portion_g": 30,
+    "kcal_per_100g": 350,
+    "protein_g_per_100g": 10,
+    "carb_g_per_100g": 70,
+    "fat_g_per_100g": 0.5,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 2,
+    "substitutes": [
+      "roasted-chana",
+      "peanuts"
+    ]
+  },
+  {
+    "id": "roasted-chana",
+    "name": "Roasted Chana",
+    "aliases": [
+      "bhuna chana",
+      "roasted chickpeas"
+    ],
+    "category": "snack",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 handful",
+    "portion_g": 30,
+    "kcal_per_100g": 360,
+    "protein_g_per_100g": 18,
+    "carb_g_per_100g": 55,
+    "fat_g_per_100g": 6,
+    "fibre_g_per_100g": 10,
+    "budget_tier": 1,
+    "substitutes": [
+      "makhana",
+      "peanuts"
+    ]
+  },
+  {
+    "id": "peanuts",
+    "name": "Peanuts",
+    "aliases": [
+      "moongphali",
+      "groundnuts"
+    ],
+    "category": "snack",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 handful",
+    "portion_g": 30,
+    "kcal_per_100g": 560,
+    "protein_g_per_100g": 25,
+    "carb_g_per_100g": 16,
+    "fat_g_per_100g": 49,
+    "fibre_g_per_100g": 8,
+    "budget_tier": 1,
+    "substitutes": [
+      "roasted-chana"
+    ]
+  },
+  {
+    "id": "ghee",
+    "name": "Ghee",
+    "aliases": [
+      "clarified butter"
+    ],
+    "category": "fat",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 tsp",
+    "portion_g": 5,
+    "kcal_per_100g": 900,
+    "protein_g_per_100g": 0,
+    "carb_g_per_100g": 0,
+    "fat_g_per_100g": 100,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 2,
+    "substitutes": []
+  },
+  {
+    "id": "samosa",
+    "name": "Samosa",
+    "aliases": [
+      "aloo samosa"
+    ],
+    "category": "snack",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 piece",
+    "portion_g": 50,
+    "kcal_per_100g": 260,
+    "protein_g_per_100g": 4,
+    "carb_g_per_100g": 30,
+    "fat_g_per_100g": 14,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 1,
+    "substitutes": [
+      "pakora"
+    ]
+  },
+  {
+    "id": "vada-pav",
+    "name": "Vada Pav",
+    "aliases": [
+      "wada pav"
+    ],
+    "category": "snack",
+    "region": "west",
+    "diet": "veg",
+    "portion_name": "1 piece",
+    "portion_g": 120,
+    "kcal_per_100g": 250,
+    "protein_g_per_100g": 5,
+    "carb_g_per_100g": 35,
+    "fat_g_per_100g": 10,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 1,
+    "substitutes": [
+      "samosa"
+    ]
+  },
+  {
+    "id": "pakora",
+    "name": "Pakora",
+    "aliases": [
+      "pakoda",
+      "bhajiya"
+    ],
+    "category": "snack",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "4 pieces",
+    "portion_g": 60,
+    "kcal_per_100g": 280,
+    "protein_g_per_100g": 6,
+    "carb_g_per_100g": 25,
+    "fat_g_per_100g": 18,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 1,
+    "substitutes": [
+      "samosa"
+    ]
+  },
+  {
+    "id": "brown-rice",
+    "name": "Brown Rice",
+    "aliases": [
+      "whole grain rice"
+    ],
+    "category": "grain",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 110,
+    "protein_g_per_100g": 2.5,
+    "carb_g_per_100g": 23,
+    "fat_g_per_100g": 0.9,
+    "fibre_g_per_100g": 1.8,
+    "budget_tier": 2,
+    "substitutes": [
+      "rice"
+    ]
+  },
+  {
+    "id": "quinoa",
+    "name": "Quinoa",
+    "aliases": [
+      "cooked quinoa"
+    ],
+    "category": "grain",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 120,
+    "protein_g_per_100g": 4.5,
+    "carb_g_per_100g": 21,
+    "fat_g_per_100g": 1.9,
+    "fibre_g_per_100g": 2.8,
+    "budget_tier": 3,
+    "substitutes": [
+      "brown-rice"
+    ]
+  },
+  {
+    "id": "thepla",
+    "name": "Thepla",
+    "aliases": [
+      "methi thepla"
+    ],
+    "category": "bread",
+    "region": "west",
+    "diet": "veg",
+    "portion_name": "1 thepla",
+    "portion_g": 40,
+    "kcal_per_100g": 300,
+    "protein_g_per_100g": 8,
+    "carb_g_per_100g": 40,
+    "fat_g_per_100g": 12,
+    "fibre_g_per_100g": 4,
+    "budget_tier": 1,
+    "substitutes": [
+      "paratha",
+      "roti"
+    ]
+  },
+  {
+    "id": "bhakri",
+    "name": "Bhakri",
+    "aliases": [
+      "jowar bhakri",
+      "bajra bhakri"
+    ],
+    "category": "bread",
+    "region": "west",
+    "diet": "veg",
+    "portion_name": "1 bhakri",
+    "portion_g": 50,
+    "kcal_per_100g": 280,
+    "protein_g_per_100g": 7,
+    "carb_g_per_100g": 50,
+    "fat_g_per_100g": 3,
+    "fibre_g_per_100g": 5,
+    "budget_tier": 1,
+    "substitutes": [
+      "roti"
+    ]
+  },
+  {
+    "id": "appam",
+    "name": "Appam",
+    "aliases": [
+      "hoppers"
+    ],
+    "category": "bread",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "2 appams",
+    "portion_g": 100,
+    "kcal_per_100g": 150,
+    "protein_g_per_100g": 3,
+    "carb_g_per_100g": 28,
+    "fat_g_per_100g": 3,
+    "fibre_g_per_100g": 1,
+    "budget_tier": 1,
+    "substitutes": [
+      "dosa",
+      "idli"
+    ]
+  },
+  {
+    "id": "puttu",
+    "name": "Puttu",
+    "aliases": [
+      "rice puttu"
+    ],
+    "category": "breakfast",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "1 serving",
+    "portion_g": 150,
+    "kcal_per_100g": 140,
+    "protein_g_per_100g": 3,
+    "carb_g_per_100g": 30,
+    "fat_g_per_100g": 1,
+    "fibre_g_per_100g": 1.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "idli"
+    ]
+  },
+  {
+    "id": "pesarattu",
+    "name": "Pesarattu",
+    "aliases": [
+      "moong dosa"
+    ],
+    "category": "bread",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "1 piece",
+    "portion_g": 100,
+    "kcal_per_100g": 160,
+    "protein_g_per_100g": 8,
+    "carb_g_per_100g": 22,
+    "fat_g_per_100g": 4,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 1,
+    "substitutes": [
+      "dosa",
+      "besan-chilla"
+    ]
+  },
+  {
+    "id": "medu-vada",
+    "name": "Medu Vada",
+    "aliases": [
+      "ulundu vada"
+    ],
+    "category": "snack",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "2 vadas",
+    "portion_g": 80,
+    "kcal_per_100g": 250,
+    "protein_g_per_100g": 7,
+    "carb_g_per_100g": 25,
+    "fat_g_per_100g": 12,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 1,
+    "substitutes": [
+      "pakora"
+    ]
+  },
+  {
+    "id": "dhokla",
+    "name": "Dhokla",
+    "aliases": [
+      "khaman dhokla"
+    ],
+    "category": "snack",
+    "region": "west",
+    "diet": "veg",
+    "portion_name": "4 pieces",
+    "portion_g": 100,
+    "kcal_per_100g": 150,
+    "protein_g_per_100g": 6,
+    "carb_g_per_100g": 22,
+    "fat_g_per_100g": 4,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 1,
+    "substitutes": [
+      "besan-chilla"
+    ]
+  },
+  {
+    "id": "khandvi",
+    "name": "Khandvi",
+    "aliases": [],
+    "category": "snack",
+    "region": "west",
+    "diet": "veg",
+    "portion_name": "6 pieces",
+    "portion_g": 80,
+    "kcal_per_100g": 140,
+    "protein_g_per_100g": 5,
+    "carb_g_per_100g": 18,
+    "fat_g_per_100g": 5,
+    "fibre_g_per_100g": 1,
+    "budget_tier": 2,
+    "substitutes": [
+      "dhokla"
+    ]
+  },
+  {
+    "id": "misal-pav",
+    "name": "Misal Pav",
+    "aliases": [],
+    "category": "meal",
+    "region": "west",
+    "diet": "veg",
+    "portion_name": "1 plate",
+    "portion_g": 250,
+    "kcal_per_100g": 180,
+    "protein_g_per_100g": 7,
+    "carb_g_per_100g": 25,
+    "fat_g_per_100g": 6,
+    "fibre_g_per_100g": 4,
+    "budget_tier": 1,
+    "substitutes": [
+      "vada-pav"
+    ]
+  },
+  {
+    "id": "pav-bhaji",
+    "name": "Pav Bhaji",
+    "aliases": [],
+    "category": "meal",
+    "region": "west",
+    "diet": "veg",
+    "portion_name": "1 plate",
+    "portion_g": 300,
+    "kcal_per_100g": 160,
+    "protein_g_per_100g": 4,
+    "carb_g_per_100g": 22,
+    "fat_g_per_100g": 6,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 1,
+    "substitutes": [
+      "vada-pav"
+    ]
+  },
+  {
+    "id": "chole-bhature",
+    "name": "Chole Bhature",
+    "aliases": [
+      "chole bhatura"
+    ],
+    "category": "meal",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 plate",
+    "portion_g": 300,
+    "kcal_per_100g": 220,
+    "protein_g_per_100g": 7,
+    "carb_g_per_100g": 30,
+    "fat_g_per_100g": 8,
+    "fibre_g_per_100g": 4,
+    "budget_tier": 2,
+    "substitutes": [
+      "chole"
+    ]
+  },
+  {
+    "id": "dal-makhani",
+    "name": "Dal Makhani",
+    "aliases": [],
+    "category": "dal",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 160,
+    "protein_g_per_100g": 7,
+    "carb_g_per_100g": 14,
+    "fat_g_per_100g": 9,
+    "fibre_g_per_100g": 4,
+    "budget_tier": 2,
+    "substitutes": [
+      "rajma",
+      "toor-dal"
+    ]
+  },
+  {
+    "id": "kadhi",
+    "name": "Kadhi",
+    "aliases": [
+      "punjabi kadhi",
+      "gujarati kadhi"
+    ],
+    "category": "dal",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 80,
+    "protein_g_per_100g": 3,
+    "carb_g_per_100g": 8,
+    "fat_g_per_100g": 4,
+    "fibre_g_per_100g": 1,
+    "budget_tier": 1,
+    "substitutes": [
+      "curd"
+    ]
+  },
+  {
+    "id": "baingan-bharta",
+    "name": "Baingan Bharta",
+    "aliases": [
+      "eggplant mash"
+    ],
+    "category": "sabzi",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 120,
+    "kcal_per_100g": 70,
+    "protein_g_per_100g": 2,
+    "carb_g_per_100g": 8,
+    "fat_g_per_100g": 4,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 1,
+    "substitutes": [
+      "bhindi-sabzi"
+    ]
+  },
+  {
+    "id": "methi-sabzi",
+    "name": "Methi Sabzi",
+    "aliases": [
+      "fenugreek leaves"
+    ],
+    "category": "sabzi",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 100,
+    "kcal_per_100g": 45,
+    "protein_g_per_100g": 3,
+    "carb_g_per_100g": 5,
+    "fat_g_per_100g": 2,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 1,
+    "substitutes": [
+      "palak-sabzi"
+    ]
+  },
+  {
+    "id": "torai-sabzi",
+    "name": "Torai Sabzi",
+    "aliases": [
+      "ridge gourd"
+    ],
+    "category": "sabzi",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 120,
+    "kcal_per_100g": 30,
+    "protein_g_per_100g": 1,
+    "carb_g_per_100g": 4,
+    "fat_g_per_100g": 1,
+    "fibre_g_per_100g": 1.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "lauki-sabzi"
+    ]
+  },
+  {
+    "id": "tinda-sabzi",
+    "name": "Tinda Sabzi",
+    "aliases": [],
+    "category": "sabzi",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 120,
+    "kcal_per_100g": 35,
+    "protein_g_per_100g": 1.5,
+    "carb_g_per_100g": 5,
+    "fat_g_per_100g": 1.5,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 1,
+    "substitutes": [
+      "lauki-sabzi"
+    ]
+  },
+  {
+    "id": "cabbage-sabzi",
+    "name": "Cabbage Sabzi",
+    "aliases": [
+      "patta gobi"
+    ],
+    "category": "sabzi",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 100,
+    "kcal_per_100g": 40,
+    "protein_g_per_100g": 1.5,
+    "carb_g_per_100g": 6,
+    "fat_g_per_100g": 1.5,
+    "fibre_g_per_100g": 2.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "gobi-sabzi"
+    ]
+  },
+  {
+    "id": "carrot-beans",
+    "name": "Carrot Beans Sabzi",
+    "aliases": [],
+    "category": "sabzi",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 100,
+    "kcal_per_100g": 55,
+    "protein_g_per_100g": 2,
+    "carb_g_per_100g": 8,
+    "fat_g_per_100g": 2,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 1,
+    "substitutes": [
+      "gobi-sabzi"
+    ]
+  },
+  {
+    "id": "mixed-veg",
+    "name": "Mixed Vegetable",
+    "aliases": [
+      "mix veg"
+    ],
+    "category": "sabzi",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 120,
+    "kcal_per_100g": 60,
+    "protein_g_per_100g": 2.5,
+    "carb_g_per_100g": 8,
+    "fat_g_per_100g": 2.5,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 1,
+    "substitutes": [
+      "aloo-sabzi"
+    ]
+  },
+  {
+    "id": "mushroom-curry",
+    "name": "Mushroom Curry",
+    "aliases": [],
+    "category": "curry",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 120,
+    "kcal_per_100g": 70,
+    "protein_g_per_100g": 3,
+    "carb_g_per_100g": 6,
+    "fat_g_per_100g": 4,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 2,
+    "substitutes": [
+      "paneer-sabzi"
+    ]
+  },
+  {
+    "id": "malai-kofta",
+    "name": "Malai Kofta",
+    "aliases": [],
+    "category": "curry",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 200,
+    "protein_g_per_100g": 6,
+    "carb_g_per_100g": 12,
+    "fat_g_per_100g": 14,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 3,
+    "substitutes": [
+      "paneer-sabzi"
+    ]
+  },
+  {
+    "id": "shahi-paneer",
+    "name": "Shahi Paneer",
+    "aliases": [],
+    "category": "curry",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 130,
+    "kcal_per_100g": 200,
+    "protein_g_per_100g": 10,
+    "carb_g_per_100g": 8,
+    "fat_g_per_100g": 14,
+    "fibre_g_per_100g": 1,
+    "budget_tier": 3,
+    "substitutes": [
+      "paneer-sabzi",
+      "palak-paneer"
+    ]
+  },
+  {
+    "id": "kadai-paneer",
+    "name": "Kadai Paneer",
+    "aliases": [],
+    "category": "curry",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 130,
+    "kcal_per_100g": 180,
+    "protein_g_per_100g": 11,
+    "carb_g_per_100g": 7,
+    "fat_g_per_100g": 12,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 2,
+    "substitutes": [
+      "paneer-sabzi"
+    ]
+  },
+  {
+    "id": "matar-paneer",
+    "name": "Matar Paneer",
+    "aliases": [
+      "peas paneer"
+    ],
+    "category": "curry",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 130,
+    "kcal_per_100g": 150,
+    "protein_g_per_100g": 9,
+    "carb_g_per_100g": 10,
+    "fat_g_per_100g": 9,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 2,
+    "substitutes": [
+      "paneer-sabzi"
+    ]
+  },
+  {
+    "id": "egg-bhurji",
+    "name": "Egg Bhurji",
+    "aliases": [
+      "anda bhurji",
+      "scrambled eggs"
+    ],
+    "category": "curry",
+    "region": "pan-india",
+    "diet": "egg",
+    "portion_name": "2 eggs",
+    "portion_g": 100,
+    "kcal_per_100g": 160,
+    "protein_g_per_100g": 12,
+    "carb_g_per_100g": 2,
+    "fat_g_per_100g": 12,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 1,
+    "substitutes": [
+      "egg-curry"
+    ]
+  },
+  {
+    "id": "omelette",
+    "name": "Omelette",
+    "aliases": [
+      "egg omelette"
+    ],
+    "category": "breakfast",
+    "region": "pan-india",
+    "diet": "egg",
+    "portion_name": "2 egg omelette",
+    "portion_g": 100,
+    "kcal_per_100g": 170,
+    "protein_g_per_100g": 13,
+    "carb_g_per_100g": 2,
+    "fat_g_per_100g": 13,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 1,
+    "substitutes": [
+      "egg-bhurji"
+    ]
+  },
+  {
+    "id": "boiled-egg",
+    "name": "Boiled Egg",
+    "aliases": [
+      "anda"
+    ],
+    "category": "protein",
+    "region": "pan-india",
+    "diet": "egg",
+    "portion_name": "2 eggs",
+    "portion_g": 100,
+    "kcal_per_100g": 155,
+    "protein_g_per_100g": 13,
+    "carb_g_per_100g": 1.1,
+    "fat_g_per_100g": 11,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 1,
+    "substitutes": [
+      "egg-curry"
+    ]
+  },
+  {
+    "id": "chicken-tikka",
+    "name": "Chicken Tikka",
+    "aliases": [],
+    "category": "protein",
+    "region": "north",
+    "diet": "nonveg",
+    "portion_name": "6 pieces",
+    "portion_g": 120,
+    "kcal_per_100g": 180,
+    "protein_g_per_100g": 25,
+    "carb_g_per_100g": 3,
+    "fat_g_per_100g": 8,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 3,
+    "substitutes": [
+      "chicken-curry"
+    ]
+  },
+  {
+    "id": "tandoori-chicken",
+    "name": "Tandoori Chicken",
+    "aliases": [],
+    "category": "protein",
+    "region": "north",
+    "diet": "nonveg",
+    "portion_name": "2 pieces",
+    "portion_g": 150,
+    "kcal_per_100g": 160,
+    "protein_g_per_100g": 24,
+    "carb_g_per_100g": 2,
+    "fat_g_per_100g": 6,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 3,
+    "substitutes": [
+      "chicken-tikka"
+    ]
+  },
+  {
+    "id": "mutton-curry",
+    "name": "Mutton Curry",
+    "aliases": [
+      "gosht"
+    ],
+    "category": "curry",
+    "region": "pan-india",
+    "diet": "nonveg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 200,
+    "protein_g_per_100g": 18,
+    "carb_g_per_100g": 4,
+    "fat_g_per_100g": 12,
+    "fibre_g_per_100g": 0.5,
+    "budget_tier": 3,
+    "substitutes": [
+      "chicken-curry"
+    ]
+  },
+  {
+    "id": "fish-fry",
+    "name": "Fish Fry",
+    "aliases": [],
+    "category": "protein",
+    "region": "south",
+    "diet": "nonveg",
+    "portion_name": "1 piece",
+    "portion_g": 100,
+    "kcal_per_100g": 180,
+    "protein_g_per_100g": 18,
+    "carb_g_per_100g": 5,
+    "fat_g_per_100g": 10,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 2,
+    "substitutes": [
+      "fish-curry"
+    ]
+  },
+  {
+    "id": "prawn-curry",
+    "name": "Prawn Curry",
+    "aliases": [
+      "jhinga"
+    ],
+    "category": "curry",
+    "region": "east",
+    "diet": "nonveg",
+    "portion_name": "1 katori",
+    "portion_g": 120,
+    "kcal_per_100g": 120,
+    "protein_g_per_100g": 15,
+    "carb_g_per_100g": 4,
+    "fat_g_per_100g": 5,
+    "fibre_g_per_100g": 0.5,
+    "budget_tier": 3,
+    "substitutes": [
+      "fish-curry"
+    ]
+  },
+  {
+    "id": "keema",
+    "name": "Keema",
+    "aliases": [
+      "minced meat"
+    ],
+    "category": "curry",
+    "region": "north",
+    "diet": "nonveg",
+    "portion_name": "1 katori",
+    "portion_g": 120,
+    "kcal_per_100g": 200,
+    "protein_g_per_100g": 18,
+    "carb_g_per_100g": 4,
+    "fat_g_per_100g": 13,
+    "fibre_g_per_100g": 0.5,
+    "budget_tier": 2,
+    "substitutes": [
+      "chicken-curry"
+    ]
+  },
+  {
+    "id": "egg-fried-rice",
+    "name": "Egg Fried Rice",
+    "aliases": [],
+    "category": "meal",
+    "region": "pan-india",
+    "diet": "egg",
+    "portion_name": "1 plate",
+    "portion_g": 250,
+    "kcal_per_100g": 160,
+    "protein_g_per_100g": 6,
+    "carb_g_per_100g": 24,
+    "fat_g_per_100g": 5,
+    "fibre_g_per_100g": 1,
+    "budget_tier": 2,
+    "substitutes": [
+      "rice"
+    ]
+  },
+  {
+    "id": "chicken-fried-rice",
+    "name": "Chicken Fried Rice",
+    "aliases": [],
+    "category": "meal",
+    "region": "pan-india",
+    "diet": "nonveg",
+    "portion_name": "1 plate",
+    "portion_g": 250,
+    "kcal_per_100g": 170,
+    "protein_g_per_100g": 8,
+    "carb_g_per_100g": 23,
+    "fat_g_per_100g": 6,
+    "fibre_g_per_100g": 1,
+    "budget_tier": 2,
+    "substitutes": [
+      "biryani"
+    ]
+  },
+  {
+    "id": "veg-fried-rice",
+    "name": "Veg Fried Rice",
+    "aliases": [],
+    "category": "meal",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 plate",
+    "portion_g": 250,
+    "kcal_per_100g": 140,
+    "protein_g_per_100g": 3.5,
+    "carb_g_per_100g": 25,
+    "fat_g_per_100g": 3.5,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 1,
+    "substitutes": [
+      "jeera-rice"
+    ]
+  },
+  {
+    "id": "lemon-rice",
+    "name": "Lemon Rice",
+    "aliases": [
+      "chitranna"
+    ],
+    "category": "grain",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 145,
+    "protein_g_per_100g": 2.5,
+    "carb_g_per_100g": 27,
+    "fat_g_per_100g": 3,
+    "fibre_g_per_100g": 1,
+    "budget_tier": 1,
+    "substitutes": [
+      "rice"
+    ]
+  },
+  {
+    "id": "curd-rice",
+    "name": "Curd Rice",
+    "aliases": [
+      "thayir sadam"
+    ],
+    "category": "meal",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "1 plate",
+    "portion_g": 200,
+    "kcal_per_100g": 110,
+    "protein_g_per_100g": 3,
+    "carb_g_per_100g": 18,
+    "fat_g_per_100g": 3,
+    "fibre_g_per_100g": 0.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "curd",
+      "rice"
+    ]
+  },
+  {
+    "id": "pongal",
+    "name": "Pongal",
+    "aliases": [
+      "ven pongal"
+    ],
+    "category": "breakfast",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "1 plate",
+    "portion_g": 200,
+    "kcal_per_100g": 130,
+    "protein_g_per_100g": 4,
+    "carb_g_per_100g": 20,
+    "fat_g_per_100g": 4,
+    "fibre_g_per_100g": 1.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "khichdi",
+      "upma"
+    ]
+  },
+  {
+    "id": "ragi-mudde",
+    "name": "Ragi Mudde",
+    "aliases": [
+      "finger millet ball"
+    ],
+    "category": "grain",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "1 ball",
+    "portion_g": 100,
+    "kcal_per_100g": 120,
+    "protein_g_per_100g": 3,
+    "carb_g_per_100g": 24,
+    "fat_g_per_100g": 1,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 1,
+    "substitutes": [
+      "roti"
+    ]
+  },
+  {
+    "id": "jowar-roti",
+    "name": "Jowar Roti",
+    "aliases": [
+      "sorghum roti"
+    ],
+    "category": "bread",
+    "region": "west",
+    "diet": "veg",
+    "portion_name": "1 roti",
+    "portion_g": 40,
+    "kcal_per_100g": 270,
+    "protein_g_per_100g": 8,
+    "carb_g_per_100g": 55,
+    "fat_g_per_100g": 2,
+    "fibre_g_per_100g": 6,
+    "budget_tier": 1,
+    "substitutes": [
+      "bhakri",
+      "roti"
+    ]
+  },
+  {
+    "id": "bajra-roti",
+    "name": "Bajra Roti",
+    "aliases": [
+      "pearl millet roti"
+    ],
+    "category": "bread",
+    "region": "west",
+    "diet": "veg",
+    "portion_name": "1 roti",
+    "portion_g": 40,
+    "kcal_per_100g": 280,
+    "protein_g_per_100g": 9,
+    "carb_g_per_100g": 52,
+    "fat_g_per_100g": 3,
+    "fibre_g_per_100g": 7,
+    "budget_tier": 1,
+    "substitutes": [
+      "bhakri"
+    ]
+  },
+  {
+    "id": "corn-roti",
+    "name": "Corn Roti",
+    "aliases": [
+      "makki roti"
+    ],
+    "category": "bread",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 roti",
+    "portion_g": 50,
+    "kcal_per_100g": 290,
+    "protein_g_per_100g": 6,
+    "carb_g_per_100g": 55,
+    "fat_g_per_100g": 3,
+    "fibre_g_per_100g": 4,
+    "budget_tier": 1,
+    "substitutes": [
+      "roti"
+    ]
+  },
+  {
+    "id": "missi-roti",
+    "name": "Missi Roti",
+    "aliases": [],
+    "category": "bread",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 roti",
+    "portion_g": 40,
+    "kcal_per_100g": 300,
+    "protein_g_per_100g": 10,
+    "carb_g_per_100g": 48,
+    "fat_g_per_100g": 5,
+    "fibre_g_per_100g": 5,
+    "budget_tier": 1,
+    "substitutes": [
+      "roti"
+    ]
+  },
+  {
+    "id": "naan",
+    "name": "Naan",
+    "aliases": [
+      "butter naan",
+      "tandoori naan"
+    ],
+    "category": "bread",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 naan",
+    "portion_g": 80,
+    "kcal_per_100g": 310,
+    "protein_g_per_100g": 9,
+    "carb_g_per_100g": 50,
+    "fat_g_per_100g": 8,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 2,
+    "substitutes": [
+      "roti",
+      "paratha"
+    ]
+  },
+  {
+    "id": "kulcha",
+    "name": "Kulcha",
+    "aliases": [],
+    "category": "bread",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 kulcha",
+    "portion_g": 70,
+    "kcal_per_100g": 300,
+    "protein_g_per_100g": 8,
+    "carb_g_per_100g": 48,
+    "fat_g_per_100g": 8,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 2,
+    "substitutes": [
+      "naan"
+    ]
+  },
+  {
+    "id": "puri",
+    "name": "Puri",
+    "aliases": [
+      "poori"
+    ],
+    "category": "bread",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "3 puris",
+    "portion_g": 60,
+    "kcal_per_100g": 350,
+    "protein_g_per_100g": 6,
+    "carb_g_per_100g": 40,
+    "fat_g_per_100g": 18,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 1,
+    "substitutes": [
+      "paratha"
+    ]
+  },
+  {
+    "id": "bhatura",
+    "name": "Bhatura",
+    "aliases": [],
+    "category": "bread",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 bhatura",
+    "portion_g": 80,
+    "kcal_per_100g": 320,
+    "protein_g_per_100g": 7,
+    "carb_g_per_100g": 42,
+    "fat_g_per_100g": 14,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 2,
+    "substitutes": [
+      "puri"
+    ]
+  },
+  {
+    "id": "dal-tadka",
+    "name": "Dal Tadka",
+    "aliases": [],
+    "category": "dal",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 115,
+    "protein_g_per_100g": 7,
+    "carb_g_per_100g": 15,
+    "fat_g_per_100g": 3,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 1,
+    "substitutes": [
+      "toor-dal"
+    ]
+  },
+  {
+    "id": "dal-fry",
+    "name": "Dal Fry",
+    "aliases": [],
+    "category": "dal",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 150,
+    "kcal_per_100g": 120,
+    "protein_g_per_100g": 7,
+    "carb_g_per_100g": 15,
+    "fat_g_per_100g": 3.5,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 1,
+    "substitutes": [
+      "toor-dal"
+    ]
+  },
+  {
+    "id": "sambar-rice",
+    "name": "Sambar Rice",
+    "aliases": [],
+    "category": "meal",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "1 plate",
+    "portion_g": 250,
+    "kcal_per_100g": 120,
+    "protein_g_per_100g": 4,
+    "carb_g_per_100g": 22,
+    "fat_g_per_100g": 2.5,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 1,
+    "substitutes": [
+      "sambar",
+      "rice"
+    ]
+  },
+  {
+    "id": "rasam-rice",
+    "name": "Rasam Rice",
+    "aliases": [],
+    "category": "meal",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "1 plate",
+    "portion_g": 250,
+    "kcal_per_100g": 100,
+    "protein_g_per_100g": 3,
+    "carb_g_per_100g": 20,
+    "fat_g_per_100g": 1.5,
+    "fibre_g_per_100g": 1.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "rasam",
+      "rice"
+    ]
+  },
+  {
+    "id": "coconut-chutney",
+    "name": "Coconut Chutney",
+    "aliases": [],
+    "category": "condiment",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "2 tbsp",
+    "portion_g": 30,
+    "kcal_per_100g": 150,
+    "protein_g_per_100g": 2,
+    "carb_g_per_100g": 6,
+    "fat_g_per_100g": 13,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 1,
+    "substitutes": []
+  },
+  {
+    "id": "mint-chutney",
+    "name": "Mint Chutney",
+    "aliases": [
+      "pudina"
+    ],
+    "category": "condiment",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "2 tbsp",
+    "portion_g": 20,
+    "kcal_per_100g": 40,
+    "protein_g_per_100g": 1,
+    "carb_g_per_100g": 5,
+    "fat_g_per_100g": 1.5,
+    "fibre_g_per_100g": 1,
+    "budget_tier": 1,
+    "substitutes": []
+  },
+  {
+    "id": "tomato-chutney",
+    "name": "Tomato Chutney",
+    "aliases": [],
+    "category": "condiment",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "2 tbsp",
+    "portion_g": 30,
+    "kcal_per_100g": 50,
+    "protein_g_per_100g": 1,
+    "carb_g_per_100g": 8,
+    "fat_g_per_100g": 1.5,
+    "fibre_g_per_100g": 1.5,
+    "budget_tier": 1,
+    "substitutes": []
+  },
+  {
+    "id": "pickle",
+    "name": "Indian Pickle",
+    "aliases": [
+      "achar"
+    ],
+    "category": "condiment",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 tsp",
+    "portion_g": 10,
+    "kcal_per_100g": 150,
+    "protein_g_per_100g": 1,
+    "carb_g_per_100g": 10,
+    "fat_g_per_100g": 12,
+    "fibre_g_per_100g": 1,
+    "budget_tier": 1,
+    "substitutes": []
+  },
+  {
+    "id": "papad",
+    "name": "Papad",
+    "aliases": [
+      "papadum"
+    ],
+    "category": "snack",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 papad",
+    "portion_g": 10,
+    "kcal_per_100g": 370,
+    "protein_g_per_100g": 15,
+    "carb_g_per_100g": 55,
+    "fat_g_per_100g": 10,
+    "fibre_g_per_100g": 5,
+    "budget_tier": 1,
+    "substitutes": []
+  },
+  {
+    "id": "raita",
+    "name": "Raita",
+    "aliases": [
+      "cucumber raita"
+    ],
+    "category": "dairy",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 100,
+    "kcal_per_100g": 50,
+    "protein_g_per_100g": 2.5,
+    "carb_g_per_100g": 5,
+    "fat_g_per_100g": 2.5,
+    "fibre_g_per_100g": 0.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "curd"
+    ]
+  },
+  {
+    "id": "paneer-tikka",
+    "name": "Paneer Tikka",
+    "aliases": [],
+    "category": "protein",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "6 pieces",
+    "portion_g": 120,
+    "kcal_per_100g": 200,
+    "protein_g_per_100g": 14,
+    "carb_g_per_100g": 6,
+    "fat_g_per_100g": 14,
+    "fibre_g_per_100g": 1,
+    "budget_tier": 2,
+    "substitutes": [
+      "paneer-sabzi"
+    ]
+  },
+  {
+    "id": "soya-chaap",
+    "name": "Soya Chaap",
+    "aliases": [],
+    "category": "protein",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "4 pieces",
+    "portion_g": 100,
+    "kcal_per_100g": 180,
+    "protein_g_per_100g": 16,
+    "carb_g_per_100g": 10,
+    "fat_g_per_100g": 8,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 2,
+    "substitutes": [
+      "soya-chunks"
+    ]
+  },
+  {
+    "id": "seitan",
+    "name": "Seitan",
+    "aliases": [
+      "wheat gluten"
+    ],
+    "category": "protein",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "100g",
+    "portion_g": 100,
+    "kcal_per_100g": 140,
+    "protein_g_per_100g": 25,
+    "carb_g_per_100g": 5,
+    "fat_g_per_100g": 2,
+    "fibre_g_per_100g": 1,
+    "budget_tier": 3,
+    "substitutes": [
+      "soya-chunks"
+    ]
+  },
+  {
+    "id": "greek-yogurt",
+    "name": "Greek Yogurt",
+    "aliases": [
+      "hung curd"
+    ],
+    "category": "dairy",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 katori",
+    "portion_g": 100,
+    "kcal_per_100g": 80,
+    "protein_g_per_100g": 8,
+    "carb_g_per_100g": 4,
+    "fat_g_per_100g": 3,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 2,
+    "substitutes": [
+      "curd"
+    ]
+  },
+  {
+    "id": "paneer",
+    "name": "Paneer",
+    "aliases": [
+      "cottage cheese",
+      "panir"
+    ],
+    "category": "protein",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "50g",
+    "portion_g": 50,
+    "kcal_per_100g": 265,
+    "protein_g_per_100g": 18,
+    "carb_g_per_100g": 3,
+    "fat_g_per_100g": 20,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 2,
+    "substitutes": [
+      "paneer-sabzi"
+    ]
+  },
+  {
+    "id": "tofu",
+    "name": "Tofu",
+    "aliases": [],
+    "category": "protein",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "50g",
+    "portion_g": 50,
+    "kcal_per_100g": 80,
+    "protein_g_per_100g": 8,
+    "carb_g_per_100g": 2,
+    "fat_g_per_100g": 4.5,
+    "fibre_g_per_100g": 1,
+    "budget_tier": 2,
+    "substitutes": [
+      "paneer"
+    ]
+  },
+  {
+    "id": "whey-shake",
+    "name": "Whey Protein Shake",
+    "aliases": [
+      "protein shake"
+    ],
+    "category": "drink",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 scoop with water",
+    "portion_g": 30,
+    "kcal_per_100g": 380,
+    "protein_g_per_100g": 75,
+    "carb_g_per_100g": 10,
+    "fat_g_per_100g": 3,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 3,
+    "substitutes": [
+      "milk"
+    ]
+  },
+  {
+    "id": "almonds",
+    "name": "Almonds",
+    "aliases": [
+      "badam"
+    ],
+    "category": "snack",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "10 almonds",
+    "portion_g": 15,
+    "kcal_per_100g": 580,
+    "protein_g_per_100g": 21,
+    "carb_g_per_100g": 20,
+    "fat_g_per_100g": 50,
+    "fibre_g_per_100g": 12,
+    "budget_tier": 2,
+    "substitutes": [
+      "peanuts"
+    ]
+  },
+  {
+    "id": "walnuts",
+    "name": "Walnuts",
+    "aliases": [
+      "akhrot"
+    ],
+    "category": "snack",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "4 halves",
+    "portion_g": 15,
+    "kcal_per_100g": 650,
+    "protein_g_per_100g": 15,
+    "carb_g_per_100g": 14,
+    "fat_g_per_100g": 65,
+    "fibre_g_per_100g": 7,
+    "budget_tier": 3,
+    "substitutes": [
+      "almonds"
+    ]
+  },
+  {
+    "id": "cashews",
+    "name": "Cashews",
+    "aliases": [
+      "kaju"
+    ],
+    "category": "snack",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "8 cashews",
+    "portion_g": 15,
+    "kcal_per_100g": 550,
+    "protein_g_per_100g": 18,
+    "carb_g_per_100g": 30,
+    "fat_g_per_100g": 44,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 2,
+    "substitutes": [
+      "almonds"
+    ]
+  },
+  {
+    "id": "raisins",
+    "name": "Raisins",
+    "aliases": [
+      "kishmish"
+    ],
+    "category": "snack",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 tbsp",
+    "portion_g": 15,
+    "kcal_per_100g": 300,
+    "protein_g_per_100g": 3,
+    "carb_g_per_100g": 79,
+    "fat_g_per_100g": 0.5,
+    "fibre_g_per_100g": 4,
+    "budget_tier": 1,
+    "substitutes": [
+      "banana"
+    ]
+  },
+  {
+    "id": "dates",
+    "name": "Dates",
+    "aliases": [
+      "khajoor"
+    ],
+    "category": "fruit",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "3 dates",
+    "portion_g": 30,
+    "kcal_per_100g": 280,
+    "protein_g_per_100g": 2,
+    "carb_g_per_100g": 75,
+    "fat_g_per_100g": 0.5,
+    "fibre_g_per_100g": 7,
+    "budget_tier": 1,
+    "substitutes": [
+      "banana"
+    ]
+  },
+  {
+    "id": "apple",
+    "name": "Apple",
+    "aliases": [
+      "seb"
+    ],
+    "category": "fruit",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 medium",
+    "portion_g": 150,
+    "kcal_per_100g": 52,
+    "protein_g_per_100g": 0.3,
+    "carb_g_per_100g": 14,
+    "fat_g_per_100g": 0.2,
+    "fibre_g_per_100g": 2.4,
+    "budget_tier": 1,
+    "substitutes": [
+      "banana"
+    ]
+  },
+  {
+    "id": "orange",
+    "name": "Orange",
+    "aliases": [
+      "santra"
+    ],
+    "category": "fruit",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 medium",
+    "portion_g": 130,
+    "kcal_per_100g": 47,
+    "protein_g_per_100g": 0.9,
+    "carb_g_per_100g": 12,
+    "fat_g_per_100g": 0.1,
+    "fibre_g_per_100g": 2.4,
+    "budget_tier": 1,
+    "substitutes": [
+      "banana"
+    ]
+  },
+  {
+    "id": "guava",
+    "name": "Guava",
+    "aliases": [
+      "amrud"
+    ],
+    "category": "fruit",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 medium",
+    "portion_g": 100,
+    "kcal_per_100g": 68,
+    "protein_g_per_100g": 2.6,
+    "carb_g_per_100g": 14,
+    "fat_g_per_100g": 1,
+    "fibre_g_per_100g": 5,
+    "budget_tier": 1,
+    "substitutes": [
+      "apple"
+    ]
+  },
+  {
+    "id": "papaya",
+    "name": "Papaya",
+    "aliases": [],
+    "category": "fruit",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 cup",
+    "portion_g": 140,
+    "kcal_per_100g": 43,
+    "protein_g_per_100g": 0.5,
+    "carb_g_per_100g": 11,
+    "fat_g_per_100g": 0.3,
+    "fibre_g_per_100g": 1.7,
+    "budget_tier": 1,
+    "substitutes": [
+      "banana"
+    ]
+  },
+  {
+    "id": "pomegranate",
+    "name": "Pomegranate",
+    "aliases": [
+      "anar"
+    ],
+    "category": "fruit",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 cup arils",
+    "portion_g": 100,
+    "kcal_per_100g": 83,
+    "protein_g_per_100g": 1.7,
+    "carb_g_per_100g": 19,
+    "fat_g_per_100g": 1.2,
+    "fibre_g_per_100g": 4,
+    "budget_tier": 2,
+    "substitutes": [
+      "apple"
+    ]
+  },
+  {
+    "id": "coconut-water",
+    "name": "Coconut Water",
+    "aliases": [],
+    "category": "drink",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "1 glass",
+    "portion_g": 200,
+    "kcal_per_100g": 19,
+    "protein_g_per_100g": 0.7,
+    "carb_g_per_100g": 3.7,
+    "fat_g_per_100g": 0.2,
+    "fibre_g_per_100g": 1.1,
+    "budget_tier": 1,
+    "substitutes": []
+  },
+  {
+    "id": "nimbu-pani",
+    "name": "Nimbu Pani",
+    "aliases": [
+      "lemonade"
+    ],
+    "category": "drink",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 glass",
+    "portion_g": 250,
+    "kcal_per_100g": 30,
+    "protein_g_per_100g": 0.2,
+    "carb_g_per_100g": 7,
+    "fat_g_per_100g": 0.1,
+    "fibre_g_per_100g": 0.2,
+    "budget_tier": 1,
+    "substitutes": []
+  },
+  {
+    "id": "filter-coffee",
+    "name": "Filter Coffee",
+    "aliases": [
+      "south indian coffee"
+    ],
+    "category": "drink",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "1 cup",
+    "portion_g": 150,
+    "kcal_per_100g": 40,
+    "protein_g_per_100g": 1.5,
+    "carb_g_per_100g": 5,
+    "fat_g_per_100g": 1.5,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 1,
+    "substitutes": [
+      "milk"
+    ]
+  },
+  {
+    "id": "chai",
+    "name": "Masala Chai",
+    "aliases": [
+      "tea",
+      "chai"
+    ],
+    "category": "drink",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 cup",
+    "portion_g": 150,
+    "kcal_per_100g": 50,
+    "protein_g_per_100g": 1.5,
+    "carb_g_per_100g": 7,
+    "fat_g_per_100g": 2,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 1,
+    "substitutes": [
+      "milk"
+    ]
+  },
+  {
+    "id": "green-tea",
+    "name": "Green Tea",
+    "aliases": [],
+    "category": "drink",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 cup",
+    "portion_g": 200,
+    "kcal_per_100g": 2,
+    "protein_g_per_100g": 0,
+    "carb_g_per_100g": 0,
+    "fat_g_per_100g": 0,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 2,
+    "substitutes": []
+  },
+  {
+    "id": "boiled-potato",
+    "name": "Boiled Potato",
+    "aliases": [],
+    "category": "veg",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 medium",
+    "portion_g": 150,
+    "kcal_per_100g": 87,
+    "protein_g_per_100g": 1.9,
+    "carb_g_per_100g": 20,
+    "fat_g_per_100g": 0.1,
+    "fibre_g_per_100g": 1.8,
+    "budget_tier": 1,
+    "substitutes": [
+      "aloo-sabzi"
+    ]
+  },
+  {
+    "id": "sweet-potato",
+    "name": "Sweet Potato",
+    "aliases": [
+      "shakarkandi"
+    ],
+    "category": "veg",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 medium",
+    "portion_g": 130,
+    "kcal_per_100g": 86,
+    "protein_g_per_100g": 1.6,
+    "carb_g_per_100g": 20,
+    "fat_g_per_100g": 0.1,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 1,
+    "substitutes": [
+      "boiled-potato"
+    ]
+  },
+  {
+    "id": "corn",
+    "name": "Sweet Corn",
+    "aliases": [
+      "bhutta"
+    ],
+    "category": "veg",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 cob",
+    "portion_g": 100,
+    "kcal_per_100g": 96,
+    "protein_g_per_100g": 3.4,
+    "carb_g_per_100g": 21,
+    "fat_g_per_100g": 1.5,
+    "fibre_g_per_100g": 2.4,
+    "budget_tier": 1,
+    "substitutes": []
+  },
+  {
+    "id": "cucumber",
+    "name": "Cucumber",
+    "aliases": [
+      "kheera"
+    ],
+    "category": "salad",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 medium",
+    "portion_g": 100,
+    "kcal_per_100g": 15,
+    "protein_g_per_100g": 0.7,
+    "carb_g_per_100g": 3.6,
+    "fat_g_per_100g": 0.1,
+    "fibre_g_per_100g": 0.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "sprouts"
+    ]
+  },
+  {
+    "id": "tomato",
+    "name": "Tomato",
+    "aliases": [
+      "tamatar"
+    ],
+    "category": "veg",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 medium",
+    "portion_g": 100,
+    "kcal_per_100g": 18,
+    "protein_g_per_100g": 0.9,
+    "carb_g_per_100g": 3.9,
+    "fat_g_per_100g": 0.2,
+    "fibre_g_per_100g": 1.2,
+    "budget_tier": 1,
+    "substitutes": []
+  },
+  {
+    "id": "onion",
+    "name": "Onion",
+    "aliases": [
+      "pyaz"
+    ],
+    "category": "veg",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 medium",
+    "portion_g": 100,
+    "kcal_per_100g": 40,
+    "protein_g_per_100g": 1.1,
+    "carb_g_per_100g": 9,
+    "fat_g_per_100g": 0.1,
+    "fibre_g_per_100g": 1.7,
+    "budget_tier": 1,
+    "substitutes": []
+  },
+  {
+    "id": "salad",
+    "name": "Garden Salad",
+    "aliases": [
+      "mixed salad"
+    ],
+    "category": "salad",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 bowl",
+    "portion_g": 150,
+    "kcal_per_100g": 25,
+    "protein_g_per_100g": 1.5,
+    "carb_g_per_100g": 4,
+    "fat_g_per_100g": 0.5,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 1,
+    "substitutes": [
+      "sprouts",
+      "cucumber"
+    ]
+  },
+  {
+    "id": "hummus",
+    "name": "Hummus",
+    "aliases": [],
+    "category": "dip",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "2 tbsp",
+    "portion_g": 30,
+    "kcal_per_100g": 160,
+    "protein_g_per_100g": 6,
+    "carb_g_per_100g": 12,
+    "fat_g_per_100g": 10,
+    "fibre_g_per_100g": 4,
+    "budget_tier": 2,
+    "substitutes": [
+      "chole"
+    ]
+  },
+  {
+    "id": "guacamole",
+    "name": "Guacamole",
+    "aliases": [],
+    "category": "dip",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "2 tbsp",
+    "portion_g": 30,
+    "kcal_per_100g": 150,
+    "protein_g_per_100g": 2,
+    "carb_g_per_100g": 6,
+    "fat_g_per_100g": 14,
+    "fibre_g_per_100g": 4,
+    "budget_tier": 3,
+    "substitutes": []
+  },
+  {
+    "id": "brown-bread",
+    "name": "Brown Bread",
+    "aliases": [
+      "whole wheat bread"
+    ],
+    "category": "bread",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "2 slices",
+    "portion_g": 60,
+    "kcal_per_100g": 250,
+    "protein_g_per_100g": 9,
+    "carb_g_per_100g": 45,
+    "fat_g_per_100g": 3.5,
+    "fibre_g_per_100g": 6,
+    "budget_tier": 1,
+    "substitutes": [
+      "roti"
+    ]
+  },
+  {
+    "id": "white-bread",
+    "name": "White Bread",
+    "aliases": [],
+    "category": "bread",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "2 slices",
+    "portion_g": 60,
+    "kcal_per_100g": 270,
+    "protein_g_per_100g": 8,
+    "carb_g_per_100g": 50,
+    "fat_g_per_100g": 3,
+    "fibre_g_per_100g": 2.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "brown-bread"
+    ]
+  },
+  {
+    "id": "sandwich",
+    "name": "Veg Sandwich",
+    "aliases": [],
+    "category": "meal",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 sandwich",
+    "portion_g": 150,
+    "kcal_per_100g": 180,
+    "protein_g_per_100g": 6,
+    "carb_g_per_100g": 28,
+    "fat_g_per_100g": 5,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 1,
+    "substitutes": [
+      "brown-bread"
+    ]
+  },
+  {
+    "id": "pasta",
+    "name": "Veg Pasta",
+    "aliases": [],
+    "category": "meal",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 plate",
+    "portion_g": 200,
+    "kcal_per_100g": 140,
+    "protein_g_per_100g": 5,
+    "carb_g_per_100g": 25,
+    "fat_g_per_100g": 3,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 2,
+    "substitutes": [
+      "veg-fried-rice"
+    ]
+  },
+  {
+    "id": "idli-sambar",
+    "name": "Idli Sambar",
+    "aliases": [],
+    "category": "meal",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "3 idlis + sambar",
+    "portion_g": 250,
+    "kcal_per_100g": 110,
+    "protein_g_per_100g": 4,
+    "carb_g_per_100g": 20,
+    "fat_g_per_100g": 2,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 1,
+    "substitutes": [
+      "idli",
+      "sambar"
+    ]
+  },
+  {
+    "id": "dosa-sambar",
+    "name": "Dosa Sambar",
+    "aliases": [],
+    "category": "meal",
+    "region": "south",
+    "diet": "veg",
+    "portion_name": "1 dosa + sambar",
+    "portion_g": 250,
+    "kcal_per_100g": 140,
+    "protein_g_per_100g": 4,
+    "carb_g_per_100g": 24,
+    "fat_g_per_100g": 3.5,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 1,
+    "substitutes": [
+      "dosa",
+      "sambar"
+    ]
+  },
+  {
+    "id": "thali-veg",
+    "name": "Veg Thali",
+    "aliases": [
+      "full veg meal"
+    ],
+    "category": "meal",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 thali",
+    "portion_g": 500,
+    "kcal_per_100g": 130,
+    "protein_g_per_100g": 4,
+    "carb_g_per_100g": 20,
+    "fat_g_per_100g": 4,
+    "fibre_g_per_100g": 2.5,
+    "budget_tier": 1,
+    "substitutes": [
+      "rice",
+      "toor-dal",
+      "roti"
+    ]
+  },
+  {
+    "id": "thali-nonveg",
+    "name": "Nonveg Thali",
+    "aliases": [],
+    "category": "meal",
+    "region": "pan-india",
+    "diet": "nonveg",
+    "portion_name": "1 thali",
+    "portion_g": 500,
+    "kcal_per_100g": 150,
+    "protein_g_per_100g": 8,
+    "carb_g_per_100g": 18,
+    "fat_g_per_100g": 6,
+    "fibre_g_per_100g": 1.5,
+    "budget_tier": 2,
+    "substitutes": [
+      "chicken-curry",
+      "rice"
+    ]
+  },
+  {
+    "id": "boiled-chicken",
+    "name": "Boiled Chicken",
+    "aliases": [
+      "chicken breast boiled"
+    ],
+    "category": "protein",
+    "region": "pan-india",
+    "diet": "nonveg",
+    "portion_name": "100g",
+    "portion_g": 100,
+    "kcal_per_100g": 165,
+    "protein_g_per_100g": 31,
+    "carb_g_per_100g": 0,
+    "fat_g_per_100g": 3.6,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 2,
+    "substitutes": [
+      "chicken-curry"
+    ]
+  },
+  {
+    "id": "grilled-fish",
+    "name": "Grilled Fish",
+    "aliases": [],
+    "category": "protein",
+    "region": "south",
+    "diet": "nonveg",
+    "portion_name": "100g",
+    "portion_g": 100,
+    "kcal_per_100g": 150,
+    "protein_g_per_100g": 25,
+    "carb_g_per_100g": 0,
+    "fat_g_per_100g": 5,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 2,
+    "substitutes": [
+      "fish-curry"
+    ]
+  },
+  {
+    "id": "egg-white",
+    "name": "Egg White",
+    "aliases": [],
+    "category": "protein",
+    "region": "pan-india",
+    "diet": "egg",
+    "portion_name": "4 whites",
+    "portion_g": 120,
+    "kcal_per_100g": 52,
+    "protein_g_per_100g": 11,
+    "carb_g_per_100g": 0.7,
+    "fat_g_per_100g": 0.2,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 1,
+    "substitutes": [
+      "boiled-egg"
+    ]
+  },
+  {
+    "id": "protein-bar",
+    "name": "Protein Bar",
+    "aliases": [],
+    "category": "snack",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 bar",
+    "portion_g": 50,
+    "kcal_per_100g": 350,
+    "protein_g_per_100g": 30,
+    "carb_g_per_100g": 35,
+    "fat_g_per_100g": 10,
+    "fibre_g_per_100g": 5,
+    "budget_tier": 3,
+    "substitutes": [
+      "roasted-chana"
+    ]
+  },
+  {
+    "id": "energy-bar",
+    "name": "Energy Bar",
+    "aliases": [],
+    "category": "snack",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 bar",
+    "portion_g": 40,
+    "kcal_per_100g": 400,
+    "protein_g_per_100g": 8,
+    "carb_g_per_100g": 55,
+    "fat_g_per_100g": 15,
+    "fibre_g_per_100g": 4,
+    "budget_tier": 2,
+    "substitutes": [
+      "dates"
+    ]
+  },
+  {
+    "id": "fruit-salad",
+    "name": "Fruit Salad",
+    "aliases": [],
+    "category": "fruit",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 bowl",
+    "portion_g": 150,
+    "kcal_per_100g": 60,
+    "protein_g_per_100g": 1,
+    "carb_g_per_100g": 14,
+    "fat_g_per_100g": 0.3,
+    "fibre_g_per_100g": 2,
+    "budget_tier": 1,
+    "substitutes": [
+      "banana",
+      "apple"
+    ]
+  },
+  {
+    "id": "sprout-salad",
+    "name": "Sprout Salad",
+    "aliases": [],
+    "category": "salad",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 bowl",
+    "portion_g": 120,
+    "kcal_per_100g": 55,
+    "protein_g_per_100g": 5,
+    "carb_g_per_100g": 8,
+    "fat_g_per_100g": 1,
+    "fibre_g_per_100g": 3,
+    "budget_tier": 1,
+    "substitutes": [
+      "sprouts"
+    ]
+  },
+  {
+    "id": "chia-seeds",
+    "name": "Chia Seeds",
+    "aliases": [],
+    "category": "snack",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 tbsp",
+    "portion_g": 12,
+    "kcal_per_100g": 480,
+    "protein_g_per_100g": 16,
+    "carb_g_per_100g": 42,
+    "fat_g_per_100g": 31,
+    "fibre_g_per_100g": 34,
+    "budget_tier": 2,
+    "substitutes": [
+      "flax-seeds"
+    ]
+  },
+  {
+    "id": "flax-seeds",
+    "name": "Flax Seeds",
+    "aliases": [
+      "alsi"
+    ],
+    "category": "snack",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 tbsp",
+    "portion_g": 10,
+    "kcal_per_100g": 530,
+    "protein_g_per_100g": 18,
+    "carb_g_per_100g": 29,
+    "fat_g_per_100g": 42,
+    "fibre_g_per_100g": 27,
+    "budget_tier": 1,
+    "substitutes": [
+      "chia-seeds"
+    ]
+  },
+  {
+    "id": "pumpkin-seeds",
+    "name": "Pumpkin Seeds",
+    "aliases": [],
+    "category": "snack",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 tbsp",
+    "portion_g": 15,
+    "kcal_per_100g": 550,
+    "protein_g_per_100g": 25,
+    "carb_g_per_100g": 15,
+    "fat_g_per_100g": 46,
+    "fibre_g_per_100g": 6,
+    "budget_tier": 2,
+    "substitutes": [
+      "peanuts"
+    ]
+  },
+  {
+    "id": "sunflower-seeds",
+    "name": "Sunflower Seeds",
+    "aliases": [],
+    "category": "snack",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 tbsp",
+    "portion_g": 15,
+    "kcal_per_100g": 580,
+    "protein_g_per_100g": 21,
+    "carb_g_per_100g": 20,
+    "fat_g_per_100g": 51,
+    "fibre_g_per_100g": 9,
+    "budget_tier": 1,
+    "substitutes": [
+      "peanuts"
+    ]
+  },
+  {
+    "id": "amla",
+    "name": "Amla",
+    "aliases": [
+      "indian gooseberry"
+    ],
+    "category": "fruit",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "2 pieces",
+    "portion_g": 40,
+    "kcal_per_100g": 44,
+    "protein_g_per_100g": 0.9,
+    "carb_g_per_100g": 10,
+    "fat_g_per_100g": 0.6,
+    "fibre_g_per_100g": 4,
+    "budget_tier": 1,
+    "substitutes": []
+  },
+  {
+    "id": "jamun",
+    "name": "Jamun",
+    "aliases": [],
+    "category": "fruit",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "10 pieces",
+    "portion_g": 50,
+    "kcal_per_100g": 60,
+    "protein_g_per_100g": 0.7,
+    "carb_g_per_100g": 14,
+    "fat_g_per_100g": 0.2,
+    "fibre_g_per_100g": 1,
+    "budget_tier": 1,
+    "substitutes": []
+  },
+  {
+    "id": "chikoo",
+    "name": "Chikoo",
+    "aliases": [
+      "sapota"
+    ],
+    "category": "fruit",
+    "region": "west",
+    "diet": "veg",
+    "portion_name": "1 medium",
+    "portion_g": 100,
+    "kcal_per_100g": 83,
+    "protein_g_per_100g": 0.4,
+    "carb_g_per_100g": 20,
+    "fat_g_per_100g": 1.1,
+    "fibre_g_per_100g": 5,
+    "budget_tier": 1,
+    "substitutes": [
+      "banana"
+    ]
+  },
+  {
+    "id": "mango",
+    "name": "Mango",
+    "aliases": [
+      "aam"
+    ],
+    "category": "fruit",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 cup",
+    "portion_g": 150,
+    "kcal_per_100g": 60,
+    "protein_g_per_100g": 0.8,
+    "carb_g_per_100g": 15,
+    "fat_g_per_100g": 0.4,
+    "fibre_g_per_100g": 1.6,
+    "budget_tier": 1,
+    "substitutes": [
+      "banana"
+    ]
+  },
+  {
+    "id": "watermelon",
+    "name": "Watermelon",
+    "aliases": [
+      "tarbooz"
+    ],
+    "category": "fruit",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 cup",
+    "portion_g": 150,
+    "kcal_per_100g": 30,
+    "protein_g_per_100g": 0.6,
+    "carb_g_per_100g": 8,
+    "fat_g_per_100g": 0.2,
+    "fibre_g_per_100g": 0.4,
+    "budget_tier": 1,
+    "substitutes": []
+  },
+  {
+    "id": "muskmelon",
+    "name": "Muskmelon",
+    "aliases": [
+      "kharbooja"
+    ],
+    "category": "fruit",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 cup",
+    "portion_g": 150,
+    "kcal_per_100g": 34,
+    "protein_g_per_100g": 0.8,
+    "carb_g_per_100g": 8,
+    "fat_g_per_100g": 0.2,
+    "fibre_g_per_100g": 0.9,
+    "budget_tier": 1,
+    "substitutes": []
+  },
+  {
+    "id": "buttermilk-spiced",
+    "name": "Spiced Buttermilk",
+    "aliases": [],
+    "category": "drink",
+    "region": "west",
+    "diet": "veg",
+    "portion_name": "1 glass",
+    "portion_g": 200,
+    "kcal_per_100g": 30,
+    "protein_g_per_100g": 1.8,
+    "carb_g_per_100g": 3.5,
+    "fat_g_per_100g": 1,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 1,
+    "substitutes": [
+      "chaas"
+    ]
+  },
+  {
+    "id": "lassi-salted",
+    "name": "Salted Lassi",
+    "aliases": [],
+    "category": "drink",
+    "region": "north",
+    "diet": "veg",
+    "portion_name": "1 glass",
+    "portion_g": 200,
+    "kcal_per_100g": 45,
+    "protein_g_per_100g": 2.5,
+    "carb_g_per_100g": 4,
+    "fat_g_per_100g": 2,
+    "fibre_g_per_100g": 0,
+    "budget_tier": 1,
+    "substitutes": [
+      "lassi",
+      "chaas"
+    ]
+  },
+  {
+    "id": "badam-milk",
+    "name": "Badam Milk",
+    "aliases": [],
+    "category": "drink",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 glass",
+    "portion_g": 200,
+    "kcal_per_100g": 100,
+    "protein_g_per_100g": 4,
+    "carb_g_per_100g": 10,
+    "fat_g_per_100g": 5,
+    "fibre_g_per_100g": 1,
+    "budget_tier": 2,
+    "substitutes": [
+      "milk"
+    ]
+  },
+  {
+    "id": "turmeric-milk",
+    "name": "Turmeric Milk",
+    "aliases": [
+      "haldi doodh"
+    ],
+    "category": "drink",
+    "region": "pan-india",
+    "diet": "veg",
+    "portion_name": "1 glass",
+    "portion_g": 200,
+    "kcal_per_100g": 80,
+    "protein_g_per_100g": 3.5,
+    "carb_g_per_100g": 7,
+    "fat_g_per_100g": 4,
+    "fibre_g_per_100g": 0.2,
+    "budget_tier": 1,
+    "substitutes": [
+      "milk"
+    ]
+  }
+]

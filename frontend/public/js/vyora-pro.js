@@ -81,7 +81,13 @@
       const h3 = card.querySelector("h3");
       if (h3 && h3.textContent.includes("Water")) {
         const val = card.querySelector(".tracker-value");
-        if (val) val.innerHTML = `${waterLiters.toFixed(1)} L <small>/ ${waterGoal.toFixed(1)} L</small>`;
+        if (val) {
+          while (val.firstChild) val.removeChild(val.firstChild);
+          val.appendChild(document.createTextNode(waterLiters.toFixed(1) + ' L '));
+          const sm = document.createElement('small');
+          sm.textContent = '/ ' + waterGoal.toFixed(1) + ' L';
+          val.appendChild(sm);
+        }
       }
     });
   }
@@ -130,9 +136,13 @@
   const syncBtn = document.getElementById("sync-wearable");
   if (syncBtn) {
     syncBtn.addEventListener("click", () => {
-      syncBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Syncing...';
+      { while (syncBtn.firstChild) syncBtn.removeChild(syncBtn.firstChild);
+        const i = document.createElement('i'); i.className = 'fas fa-spinner fa-spin';
+        syncBtn.append(i, document.createTextNode(' Syncing...')); }
       setTimeout(() => {
-        syncBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Sync Wearable';
+        { while (syncBtn.firstChild) syncBtn.removeChild(syncBtn.firstChild);
+        const i = document.createElement('i'); i.className = 'fas fa-sync-alt';
+        syncBtn.append(i, document.createTextNode(' Sync Wearable')); }
         showToast("Wearable data synced successfully");
       }, 1500);
     });

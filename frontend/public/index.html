@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/vyora-pro.css">
 <link rel="stylesheet" href="css/pace.css">
 <link rel="stylesheet" href="css/ovula-home.css">
+<link rel="stylesheet" href="css/food.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/orb/orb.css">
@@ -52,6 +53,10 @@
       <button type="button" class="navbtn" data-target="diet" role="listitem" title="Diet">
         <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c-2 4-6 6-6 10a6 6 0 0 0 12 0c0-4-4-6-6-10z"/></svg></span>
         <span class="nav-label">Diet</span>
+      </button>
+      <button type="button" class="navbtn" data-target="calorie" role="listitem" title="Calorie Check">
+        <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M8 7h8M7 11h10M9 15h6"/><circle cx="12" cy="12" r="9"/></svg></span>
+        <span class="nav-label">Calorie Check</span>
       </button>
       <button type="button" class="navbtn" data-target="locator" role="listitem" title="Gyms &amp; Cafés">
         <span class="nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.2-7-11a7 7 0 1 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
@@ -1998,9 +2003,19 @@
     </div>
   </div>
 
+
+
   <!-- Toast -->
   <div class="toast" id="toast"></div>
     </section>
+
+    <!-- CALORIE CHECK -->
+  <section id="calorie" class="view calorie-view" aria-label="Calorie check">
+    <div class="food-root" id="foodRoot">
+      <!-- populated by js/food.js -->
+    </div>
+  </section>
+  </main>
 
   </main>
 </div>
@@ -2016,7 +2031,7 @@
 <script src="js/workout.js"></script>
 <script src="js/diet.js"></script>
 <script src="js/training.js"></script>
-<script src="js/pace.js"></script>
+<script src="js/pace.js" defer></script>
 <script src="js/locator.js"></script>
 <script src="js/community.js"></script>
 <script src="js/ovula.js"></script>
@@ -2036,6 +2051,7 @@ document.getElementById('heroGuestBtn')?.addEventListener('click', function () {
 });
 document.querySelector('.hero-auth-login')?.addEventListener('click', function (e) { e.preventDefault(); });
 </script>
+<script src="js/food.js" defer></script>
 <script src="js/interactions.js"></script>
 <script type="module" src="js/CrystalizedBall.js"></script>
 </html>

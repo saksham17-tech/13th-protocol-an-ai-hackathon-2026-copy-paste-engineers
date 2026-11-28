@@ -1,6 +1,6 @@
 // Navigation: left sidebar + SPA section switching (preserves data-target / go()).
 (function () {
-  const targets = ["home", "vyora", "workout", "training", "diet", "locator", "community", "ovula", "business", "health", "pro"];
+  const targets = ["home", "vyora", "workout", "training", "diet", "calorie", "locator", "community", "ovula", "business", "health", "pro"];
   const mobileBar = document.getElementById("mobileBar");
   const sidebar = document.getElementById("appSidebar");
   const backdrop = document.getElementById("sidebarBackdrop");

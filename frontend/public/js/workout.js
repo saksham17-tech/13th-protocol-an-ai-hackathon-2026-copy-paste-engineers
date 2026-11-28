@@ -361,19 +361,25 @@
       const duration = session.durationMin || session.duration || session.estimatedMinutes;
       if (duration) {
         const chip = el('span', 'wk-meta-chip');
-        chip.innerHTML = `<b>⏱</b> ${duration} min`;
+        { while (chip.firstChild) chip.removeChild(chip.firstChild);
+          const b = document.createElement('b'); b.textContent = '⏱';
+          chip.append(b, document.createTextNode(' ' + duration + ' min')); }
         sessionMetaEl.appendChild(chip);
       }
       if (session.level || session.intensity) {
         const chip = el('span', 'wk-meta-chip');
-        chip.innerHTML = `<b>▮</b> ${session.level || session.intensity}`;
+        { while (chip.firstChild) chip.removeChild(chip.firstChild);
+          const b = document.createElement('b'); b.textContent = '▮';
+          chip.append(b, document.createTextNode(' ' + (session.level || session.intensity))); }
         sessionMetaEl.appendChild(chip);
       }
       const equip = session.equipment || activePlan?.profileSnapshot?.equipment || activePlan?.equipment;
       if (equip) {
         const label = Array.isArray(equip) ? equip.slice(0, 3).join(' / ') : String(equip);
         const chip = el('span', 'wk-meta-chip');
-        chip.innerHTML = `<b>🏋</b> ${label}`;
+        { while (chip.firstChild) chip.removeChild(chip.firstChild);
+          const b = document.createElement('b'); b.textContent = '🏋';
+          chip.append(b, document.createTextNode(' ' + label)); }
         sessionMetaEl.appendChild(chip);
       }
     }

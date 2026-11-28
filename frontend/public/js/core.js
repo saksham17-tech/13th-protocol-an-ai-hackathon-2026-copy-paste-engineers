@@ -12,21 +12,52 @@ function formatMsgTime(d){
   }
 }
 
+function escapeHtml(s){
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+/** Escape HTML first, then allow only <b>, <br>, and <em>. */
 function formatChatText(text){
-  const d = document.createElement('div');
-  d.textContent = String(text ?? '');
-  let h = d.innerHTML;
-  h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  let h = escapeHtml(text);
+  h = h.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  h = h.replace(/\*([^*]+)\*/g, '<em>$1</em>');
   h = h.replace(/(^|\n)[•\*]\s+/g, '$1• ');
   h = h.replace(/\n/g, '<br>');
+  h = h.replace(/<(?!\/?b\b|\/?em\b|br\b)[^>]*>/gi, '');
   return h;
 }
+function setBubbleHtml(bubble, text){
+  while (bubble.firstChild) bubble.removeChild(bubble.firstChild);
+  const html = formatChatText(text);
+  const range = document.createRange();
+  range.selectNodeContents(bubble);
+  bubble.appendChild(range.createContextualFragment(html));
+}
 function setBotAvatar(avatar, logId){
+  while (avatar.firstChild) avatar.removeChild(avatar.firstChild);
   if (logId === 'ovulaLog') {
-    avatar.innerHTML = '<video class="msg-avatar-lotus" autoplay muted loop playsinline aria-hidden="true"><source src="/assets/ovula-lotus.mp4" type="video/mp4"></video><i class="fa-solid fa-spa msg-avatar-lotus-fallback" aria-hidden="true"></i>';
+    const video = document.createElement('video');
+    video.className = 'msg-avatar-lotus';
+    video.autoplay = true; video.muted = true; video.loop = true; video.playsInline = true;
+    video.setAttribute('aria-hidden', 'true');
+    const source = document.createElement('source');
+    source.src = '/assets/ovula-lotus.mp4'; source.type = 'video/mp4';
+    video.appendChild(source);
+    const icon = document.createElement('i');
+    icon.className = 'fa-solid fa-spa msg-avatar-lotus-fallback';
+    icon.setAttribute('aria-hidden', 'true');
+    avatar.append(video, icon);
     return;
   }
-  avatar.innerHTML = '<img class="msg-avatar-img" src="/assets/vyora-logo.png" alt="VYORA" width="40" height="40" onerror="this.onerror=null;this.src=\'/assets/vyora-avatar.svg\'" />';
+  const img = document.createElement('img');
+  img.className = 'msg-avatar-img';
+  img.src = '/assets/vyora-logo.png'; img.alt = 'VYORA'; img.width = 40; img.height = 40;
+  img.onerror = function(){ this.onerror=null; this.src='/assets/vyora-avatar.svg'; };
+  avatar.appendChild(img);
 }
 function addMsg(logId, cls, text){
   const log = document.getElementById(logId);
@@ -49,14 +80,20 @@ function addMsg(logId, cls, text){
   if (isBot) {
     setBotAvatar(avatar, logId);
   } else {
-    avatar.innerHTML = '<img class="msg-avatar-img" src="/assets/user-avatar.svg" alt="You" width="36" height="36" />';
+    {
+      const img = document.createElement('img');
+      img.className = 'msg-avatar-img';
+      img.src = '/assets/user-avatar.svg'; img.alt = 'You'; img.width = 36; img.height = 36;
+      avatar.appendChild(img);
+    }
+
   }
 
   const col = document.createElement('div');
   col.className = 'msg-col';
   const bubble = document.createElement('div');
   bubble.className = 'msg-bubble';
-  bubble.innerHTML = formatChatText(text);
+  setBubbleHtml(bubble, text);
   const meta = document.createElement('div');
   meta.className = 'msg-meta';
   meta.textContent = formatMsgTime();
@@ -89,7 +126,14 @@ function addTypingMsg(logId){
   bubble.className = 'msg-bubble typing-bubble';
   const loader = document.createElement('div');
   loader.className = 'msg-loader';
-  loader.innerHTML = '<img class="msg-loader-icon" src="/assets/loading_animation.svg" alt="" width="28" height="28" decoding="async" onerror="this.style.display=\'none\'" />';
+  {
+    const img = document.createElement('img');
+    img.className = 'msg-loader-icon';
+    img.src = '/assets/loading_animation.svg'; img.alt = ''; img.width = 28; img.height = 28; img.decoding = 'async';
+    img.onerror = function(){ this.style.display = 'none'; };
+    loader.appendChild(img);
+  }
+
   const text = document.createElement('div');
   text.className = 'msg-typing-text';
   text.hidden = true;

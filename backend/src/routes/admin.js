@@ -10,7 +10,7 @@
  */
 import { db, isoNow } from '../db.js';
 import { str } from '../utils/helpers.js';
-import { authOnly } from '../middleware/auth.js';
+import { authOnly, requireRole } from '../middleware/auth.js';
 import { logAudit } from '../services/auditService.js';
 import { runGoldEvaluationSuite } from '../services/evaluationHarness.js';
 
@@ -35,7 +35,7 @@ function ensureDefaultFlags() {
 export function registerAdminRoutes(app) {
   ensureDefaultFlags();
 
-  app.get('/api/admin/eval/run', authOnly, (req, res) => {
+  app.get('/api/admin/eval/run', authOnly, requireRole('admin'), (req, res) => {
     const report = runGoldEvaluationSuite();
     logAudit({
       actorId: req.user.sub,
@@ -52,7 +52,7 @@ export function registerAdminRoutes(app) {
     res.json(rows.map(r => ({ ...r, enabled: !!r.enabled })));
   });
 
-  app.patch('/api/admin/feature-flags/:key', authOnly, (req, res) => {
+  app.patch('/api/admin/feature-flags/:key', authOnly, requireRole('admin'), (req, res) => {
     ensureDefaultFlags();
     const key = str(req.params.key, 60);
     const existing = db.prepare('SELECT * FROM feature_flags WHERE key = ?').get(key);
@@ -70,7 +70,7 @@ export function registerAdminRoutes(app) {
     res.json({ ok: true, key, enabled: !!enabled, updatedAt: now });
   });
 
-  app.get('/api/admin/overview', authOnly, (req, res) => {
+  app.get('/api/admin/overview', authOnly, requireRole('admin'), (req, res) => {
     ensureDefaultFlags();
     const openCommunityReports = db.prepare("SELECT COUNT(*) AS c FROM community_reports WHERE status = 'open'").get()?.c || 0;
     const openAiSafetyReports = db.prepare("SELECT COUNT(*) AS c FROM ai_safety_reports WHERE status = 'open'").get()?.c || 0;
@@ -98,7 +98,7 @@ export function registerAdminRoutes(app) {
     });
   });
 
-  app.get('/api/admin/ai-reports', authOnly, (req, res) => {
+  app.get('/api/admin/ai-reports', authOnly, requireRole('admin'), (req, res) => {
     const rows = db.prepare(
       `SELECT id, mode, reason, status, created_at AS createdAt
        FROM ai_safety_reports ORDER BY created_at DESC LIMIT 100`
@@ -107,7 +107,7 @@ export function registerAdminRoutes(app) {
     res.json(rows);
   });
 
-  app.patch('/api/admin/ai-reports/:id', authOnly, (req, res) => {
+  app.patch('/api/admin/ai-reports/:id', authOnly, requireRole('admin'), (req, res) => {
     const status = ['open', 'reviewed', 'resolved', 'dismissed'].includes(String(req.body?.status || '').toLowerCase())
       ? String(req.body.status).toLowerCase()
       : null;
@@ -125,7 +125,7 @@ export function registerAdminRoutes(app) {
     res.json({ ok: true, id: row.id, status });
   });
 
-  app.patch('/api/admin/partners/:id/verify', authOnly, (req, res) => {
+  app.patch('/api/admin/partners/:id/verify', authOnly, requireRole('admin'), (req, res) => {
     const status = ['approved', 'suspended', 'pending', 'rejected'].includes(String(req.body?.status || '').toLowerCase())
       ? String(req.body.status).toLowerCase()
       : null;
@@ -143,7 +143,7 @@ export function registerAdminRoutes(app) {
     res.json({ ok: true, id: row.id, name: row.name, status });
   });
 
-  app.get('/api/admin/delivery-failures', authOnly, (req, res) => {
+  app.get('/api/admin/delivery-failures', authOnly, requireRole('admin'), (req, res) => {
     // Redacted operational view: shows reminder ID, channel, attempts, and error code without exposing medication names
     const rows = db.prepare(
       `SELECT d.id, d.reminder_id AS reminderId, r.channel, r.timezone, d.occurrence_key AS occurrenceKey,

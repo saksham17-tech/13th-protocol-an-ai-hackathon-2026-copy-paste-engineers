@@ -13,6 +13,7 @@ process.env.VYORA_NO_CRON = '1';
 process.env.DATABASE_PATH = './database/test_stage14.sqlite';
 
 const { app } = await import('../src/server.js');
+const { db } = await import('../src/db.js');
 const { runGoldEvaluationSuite, GOLD_TEST_SET } = await import('../src/services/evaluationHarness.js');
 
 let server;
@@ -75,6 +76,10 @@ test('Stage 14: Gold-Set Evaluation Harness covers all 9 PRD Prompt 18 categorie
 test('Stage 14: GET /api/admin/eval/run executes Gold-Set evaluation via API and logs audit trail, and PRD_20_PROMPTS_TRACEABILITY.md is complete', async () => {
   const u = await api('/api/session/guest', { method: 'POST', body: { displayName: 'QA Evaluator' } });
   const token = u.data.token;
+  {
+    const payload = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString());
+    db.prepare("UPDATE users SET role = 'admin' WHERE id = ?").run(payload.sub);
+  }
 
   const evalRes = await api('/api/admin/eval/run', { token });
   assert.equal(evalRes.status, 200);

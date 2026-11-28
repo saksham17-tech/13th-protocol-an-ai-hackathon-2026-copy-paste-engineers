@@ -27,6 +27,34 @@ db.exec('PRAGMA foreign_keys = ON');
 const schema = fs.readFileSync(path.join(root, 'database/schema.sql'), 'utf8');
 db.exec(schema);
 
+// Idempotent additive tables for existing DBs that already ran an older schema.sql
+db.exec(`
+CREATE TABLE IF NOT EXISTS food_log_entries (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  log_date TEXT NOT NULL,
+  meal_type TEXT NOT NULL,
+  food_id TEXT,
+  name TEXT NOT NULL,
+  grams REAL NOT NULL,
+  kcal REAL NOT NULL,
+  protein_g REAL NOT NULL,
+  carb_g REAL NOT NULL,
+  fat_g REAL NOT NULL,
+  source TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_food_log_user_date ON food_log_entries(user_id, log_date);
+`);
+
+// Idempotent: add users.role for existing databases
+{
+  const cols = db.prepare('PRAGMA table_info(users)').all().map((c) => c.name);
+  if (!cols.includes('role')) {
+    db.exec("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'user'");
+  }
+}
+
 const seed = db.prepare(
   'INSERT OR IGNORE INTO trainers (id,name,specialty,bio,price,verified,active) VALUES (?,?,?,?,?,?,?)'
 );

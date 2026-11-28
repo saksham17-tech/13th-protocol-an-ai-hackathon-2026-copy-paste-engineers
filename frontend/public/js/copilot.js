@@ -281,7 +281,7 @@ function resetVyoraChat(){
   lastUserMsg = "";
   lastBotReply = "";
   const log = document.getElementById("vyoraLog");
-  if(log) log.innerHTML = "";
+  if(log) { while(log.firstChild) log.removeChild(log.firstChild); }
   showVyoraEmpty();
   const emptyInput = document.getElementById("vyoraInputEmpty");
   if(emptyInput) emptyInput.value = "";

@@ -3,7 +3,7 @@
  */
 import { db, isoNow } from '../db.js';
 import { id, str } from '../utils/helpers.js';
-import { authOnly } from '../middleware/auth.js';
+import { authOnly, requireRole } from '../middleware/auth.js';
 import { logAudit } from '../services/auditService.js';
 
 const COMMUNITY_IMAGE_PATHS = new Set([
@@ -135,7 +135,7 @@ export function registerCommunityAndAdminRoutes(app) {
     });
   });
 
-  app.get('/api/admin/reports', authOnly, (req, res) => {
+  app.get('/api/admin/reports', authOnly, requireRole('admin'), (req, res) => {
     const reports = db.prepare(
       `SELECT id, reporter_id AS reporterId, post_id AS postId, reason, details, status, created_at AS createdAt, resolved_at AS resolvedAt
        FROM community_reports
@@ -145,7 +145,7 @@ export function registerCommunityAndAdminRoutes(app) {
     res.json(reports);
   });
 
-  app.patch('/api/admin/reports/:id', authOnly, (req, res) => {
+  app.patch('/api/admin/reports/:id', authOnly, requireRole('admin'), (req, res) => {
     const status = ['open', 'reviewed', 'actioned', 'dismissed', 'resolved'].includes(String(req.body?.status || '').toLowerCase())
       ? String(req.body.status).toLowerCase()
       : null;

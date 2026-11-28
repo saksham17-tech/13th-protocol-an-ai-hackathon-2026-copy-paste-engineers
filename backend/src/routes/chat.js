@@ -165,10 +165,10 @@ export function registerChatRoutes(app) {
 
     try {
       const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(geminiKey)}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
         {
           method: 'POST',
-          headers: { 'content-type': 'application/json' },
+          headers: { 'content-type': 'application/json', 'x-goog-api-key': geminiKey },
           signal: AbortSignal.timeout(25_000),
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: systemText }] },
@@ -193,10 +193,10 @@ export function registerChatRoutes(app) {
           const fallback = 'gemini-3.6-flash';
           if (fallback !== model) {
             const retry = await fetch(
-              `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(fallback)}:generateContent?key=${encodeURIComponent(geminiKey)}`,
+              `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(fallback)}:generateContent`,
               {
                 method: 'POST',
-                headers: { 'content-type': 'application/json' },
+                headers: { 'content-type': 'application/json', 'x-goog-api-key': geminiKey },
                 signal: AbortSignal.timeout(25_000),
                 body: JSON.stringify({
                   systemInstruction: { parts: [{ text: systemText }] },
@@ -301,10 +301,10 @@ export function registerChatRoutes(app) {
 
     try {
       const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(geminiKey)}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,
         {
           method: 'POST',
-          headers: { 'content-type': 'application/json' },
+          headers: { 'content-type': 'application/json', 'x-goog-api-key': geminiKey },
           signal: AbortSignal.timeout(30_000),
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: systemText }] },
