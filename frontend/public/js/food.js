@@ -1,55 +1,60 @@
 /**
- * Calorie Check — additive page controller for #calorie.
+ * Calorie Check — polished mentor-demo UI.
  * No innerHTML / insertAdjacentHTML / outerHTML.
+ *
+ * Demo meal macros are embedded (no /api/food/search catalogue endpoint).
+ * Values align with backend/data/indian_foods.json (IFCT-style per-100g).
  */
 (function () {
   const root = document.getElementById('foodRoot');
   if (!root) return;
+
+  const REQUEST_TIMEOUT_MS = 25000;
+  const TIMEOUT_MSG =
+    'The food service is taking too long. Try the demo meal below, or retry in a moment.';
+  const DEFAULT_PROTEIN_TARGET = 80;
+
+  /** Embedded per-100g figures from indian_foods.json (no network). */
+  const DEMO_FOODS = {
+    roti: {
+      name: 'Roti',
+      portion_g: 30,
+      kcal_per_100g: 297,
+      protein_g_per_100g: 9.5,
+      carb_g_per_100g: 55,
+      fat_g_per_100g: 3.7,
+      fibre_g_per_100g: 4.5
+    },
+    paneer_sabzi: {
+      name: 'Paneer Sabzi',
+      portion_g: 120,
+      kcal_per_100g: 180,
+      protein_g_per_100g: 12,
+      carb_g_per_100g: 6,
+      fat_g_per_100g: 12,
+      fibre_g_per_100g: 1
+    },
+    curd: {
+      name: 'Curd',
+      portion_g: 100,
+      kcal_per_100g: 60,
+      protein_g_per_100g: 3.5,
+      carb_g_per_100g: 4.5,
+      fat_g_per_100g: 3.5,
+      fibre_g_per_100g: 0
+    }
+  };
+
+  const DEMO_SUGGESTIONS = [
+    { name: 'Dal (1 katori)', protein_g: 9, kcal: 150 },
+    { name: 'Buttermilk (1 glass)', protein_g: 3, kcal: 60 }
+  ];
 
   function el(tag, className, text) {
     const n = document.createElement(tag);
     if (className) n.className = className;
     if (text !== undefined && text !== null) n.textContent = text;
     return n;
-  }
-
-  function getToken() {
-    try {
-      return localStorage.getItem('vyoraSessionToken');
-    } catch (_) {
-      return null;
-    }
-  }
-
-  async function api(path, { method = 'GET', body, isJson = true } = {}) {
-    const token = getToken();
-    if (!token) {
-      const err = new Error('Please log in to use Calorie Check.');
-      err.status = 401;
-      throw err;
-    }
-    const headers = { authorization: 'Bearer ' + token };
-    let payload = body;
-    if (isJson && body !== undefined) {
-      headers['content-type'] = 'application/json';
-      payload = JSON.stringify(body);
-    }
-    const res = await fetch(path, { method, headers, body: payload });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      const err = new Error(data.error || data.message || ('Request failed (' + res.status + ')'));
-      err.status = res.status;
-      err.data = data;
-      throw err;
-    }
-    return data;
-  }
-
-  function todayStr() {
-    const d = new Date();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return d.getFullYear() + '-' + m + '-' + day;
   }
 
   function clear(node) {
@@ -66,9 +71,140 @@
     if (msg) box.appendChild(el('p', 'food-status', msg));
   }
 
+  function getToken() {
+    try {
+      return localStorage.getItem('vyoraSessionToken');
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function readDemoIds() {
+    try {
+      const raw = localStorage.getItem('vyora_food_demo_ids');
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function writeDemoIds(ids) {
+    try {
+      localStorage.setItem('vyora_food_demo_ids', JSON.stringify(ids || []));
+    } catch (_) {}
+  }
+
+  function todayStr() {
+    const d = new Date();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function macrosFromPer100(food, grams) {
+    const g = Number(grams) || 0;
+    const f = g / 100;
+    return {
+      kcal: Math.round(food.kcal_per_100g * f * 10) / 10,
+      protein_g: Math.round(food.protein_g_per_100g * f * 10) / 10,
+      carb_g: Math.round(food.carb_g_per_100g * f * 10) / 10,
+      fat_g: Math.round(food.fat_g_per_100g * f * 10) / 10,
+      fibre_g: Math.round((food.fibre_g_per_100g || 0) * f * 10) / 10
+    };
+  }
+
+  function buildDemoMeal() {
+    const rotiG = DEMO_FOODS.roti.portion_g * 2;
+    const items = [
+      {
+        name: DEMO_FOODS.roti.name,
+        grams: rotiG,
+        portions: 2,
+        mealType: 'lunch',
+        source: 'demo',
+        ...macrosFromPer100(DEMO_FOODS.roti, rotiG)
+      },
+      {
+        name: DEMO_FOODS.paneer_sabzi.name,
+        grams: DEMO_FOODS.paneer_sabzi.portion_g,
+        portions: 1,
+        mealType: 'lunch',
+        source: 'demo',
+        ...macrosFromPer100(DEMO_FOODS.paneer_sabzi, DEMO_FOODS.paneer_sabzi.portion_g)
+      },
+      {
+        name: DEMO_FOODS.curd.name,
+        grams: DEMO_FOODS.curd.portion_g,
+        portions: 1,
+        mealType: 'lunch',
+        source: 'demo',
+        ...macrosFromPer100(DEMO_FOODS.curd, DEMO_FOODS.curd.portion_g)
+      }
+    ];
+    const totals = items.reduce(
+      (t, it) => {
+        t.kcal += it.kcal;
+        t.protein_g += it.protein_g;
+        t.carb_g += it.carb_g;
+        t.fat_g += it.fat_g;
+        t.fibre_g += it.fibre_g;
+        return t;
+      },
+      { kcal: 0, protein_g: 0, carb_g: 0, fat_g: 0, fibre_g: 0 }
+    );
+    for (const k of Object.keys(totals)) totals[k] = Math.round(totals[k] * 10) / 10;
+    return { items, totals, suggestions: DEMO_SUGGESTIONS, isDemo: true };
+  }
+
+  async function api(path, { method = 'GET', body, isJson = true } = {}) {
+    const token = getToken();
+    if (!token) {
+      const err = new Error('Please log in to use Calorie Check.');
+      err.status = 401;
+      throw err;
+    }
+    const headers = { authorization: 'Bearer ' + token };
+    let payload = body;
+    if (isJson && body !== undefined) {
+      headers['content-type'] = 'application/json';
+      payload = JSON.stringify(body);
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+    try {
+      const res = await fetch(path, {
+        method,
+        headers,
+        body: payload,
+        signal: controller.signal
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const err = new Error(data.error || data.message || 'Request failed (' + res.status + ')');
+        err.status = res.status;
+        err.data = data;
+        throw err;
+      }
+      return data;
+    } catch (e) {
+      if (e && e.name === 'AbortError') {
+        const err = new Error(TIMEOUT_MSG);
+        err.status = 408;
+        throw err;
+      }
+      throw e;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   // ---- state ----
   let pendingItems = [];
   let lastTotals = null;
+  let lastSuggestions = [];
+  let lastIsDemo = false;
+  let proteinTarget = DEFAULT_PROTEIN_TARGET;
   let planFoodIds = [];
 
   // ---- shell ----
@@ -85,7 +221,9 @@
 
   const loginMsg = el('div', 'food-login-msg');
   loginMsg.hidden = true;
-  loginMsg.textContent = 'Please log in to use Calorie Check.';
+  const loginText = el('p', '', 'Please log in to use Calorie Check.');
+  const loginHint = el('p', 'food-status', 'Log in');
+  loginMsg.append(loginText, loginHint);
   root.appendChild(loginMsg);
 
   const tabs = el('div', 'food-tabs');
@@ -121,17 +259,9 @@
   function ensureAuth() {
     if (!getToken()) {
       loginMsg.hidden = false;
-      tabs.hidden = true;
-      tabDefs.forEach((t) => {
-        panels[t.id].hidden = true;
-      });
       return false;
     }
     loginMsg.hidden = true;
-    tabs.hidden = false;
-    tabDefs.forEach((t) => {
-      panels[t.id].hidden = false;
-    });
     return true;
   }
 
@@ -141,6 +271,9 @@
   // Photo
   const photoCard = el('div', 'food-card');
   photoCard.appendChild(el('h2', '', 'Photo of your plate'));
+  photoCard.appendChild(
+    el('p', 'food-card-desc', 'Snap a meal. We estimate Indian foods and portions — not medical advice.')
+  );
   const drop = el('div', 'food-drop', 'Tap or drop a photo here (JPEG, PNG, WebP · max 5 MB)');
   const fileInput = document.createElement('input');
   fileInput.type = 'file';
@@ -152,9 +285,14 @@
   preview.alt = 'Selected meal photo';
   const photoErr = el('div', '');
   const photoStatus = el('div', '');
+  const photoActions = el('div', 'food-actions');
   const photoBtn = el('button', 'food-btn', 'Analyse photo');
   photoBtn.type = 'button';
   photoBtn.disabled = true;
+  const demoBtnPhoto = el('button', 'food-btn secondary', 'Load demo meal');
+  demoBtnPhoto.type = 'button';
+  photoActions.append(photoBtn, demoBtnPhoto);
+
   let photoBase64 = null;
   let photoMime = null;
 
@@ -217,24 +355,32 @@
     photoBtn.disabled = true;
     setStatus(photoStatus, 'Analysing photo…');
     setError(photoErr, '');
+    Array.from(photoErr.querySelectorAll('button')).forEach((b) => b.remove());
     try {
       const data = await api('/api/food/analyze-image', {
         method: 'POST',
         body: { imageBase64: photoBase64, mimeType: photoMime }
       });
+      setStatus(photoStatus, '');
       pendingItems = (data.items || []).map((it) => ({
         name: it.name,
         grams: it.grams,
         portions: 1,
-        mealType: 'lunch'
+        mealType: 'lunch',
+        kcal: it.kcal,
+        protein_g: it.protein_g,
+        carb_g: it.carb_g,
+        fat_g: it.fat_g,
+        fibre_g: it.fibre_g
       }));
       lastTotals = data.totals || null;
+      lastSuggestions = (data.suggestions && data.suggestions.suggestions) || data.balance || [];
+      lastIsDemo = false;
+      if (data.proteinTarget_g) proteinTarget = data.proteinTarget_g;
       renderPending(data.unmatched || []);
-      setStatus(photoStatus, 'Photo analysed. Review items below, then add to today.');
     } catch (e) {
       setStatus(photoStatus, '');
       setError(photoErr, '');
-      // Remove any previous Retry buttons before adding a new one
       Array.from(photoErr.querySelectorAll('button')).forEach((b) => b.remove());
       setError(photoErr, e.message || 'Analysis failed');
       const retry = el('button', 'food-btn secondary', 'Retry');
@@ -246,12 +392,15 @@
     }
   });
 
-  photoCard.append(drop, fileInput, preview, photoErr, photoStatus, photoBtn);
+  photoCard.append(drop, fileInput, preview, photoErr, photoStatus, photoActions);
   logPanel.appendChild(photoCard);
 
   // Text parse
   const textCard = el('div', 'food-card');
   textCard.appendChild(el('h2', '', 'Type what you ate'));
+  textCard.appendChild(
+    el('p', 'food-card-desc', 'Describe a meal in plain English. We match common Indian foods.')
+  );
   const textField = el('div', 'food-field');
   textField.appendChild(el('label', '', 'Meal description'));
   const textarea = document.createElement('textarea');
@@ -259,8 +408,13 @@
   textField.appendChild(textarea);
   const textErr = el('div', '');
   const textStatus = el('div', '');
+  const textActions = el('div', 'food-actions');
   const analyseBtn = el('button', 'food-btn', 'Analyse');
   analyseBtn.type = 'button';
+  const demoBtnText = el('button', 'food-btn secondary', 'Load demo meal');
+  demoBtnText.type = 'button';
+  textActions.append(analyseBtn, demoBtnText);
+
   analyseBtn.addEventListener('click', async () => {
     if (!ensureAuth()) return;
     const text = (textarea.value || '').trim();
@@ -273,32 +427,77 @@
     setError(textErr, '');
     try {
       const data = await api('/api/food/parse-text', { method: 'POST', body: { text } });
+      setStatus(textStatus, '');
       pendingItems = (data.items || [])
         .filter((it) => it.matched !== false)
         .map((it) => ({
           name: it.name,
           grams: it.grams,
           portions: it.portions || 1,
-          mealType: 'lunch'
+          mealType: 'lunch',
+          kcal: it.kcal,
+          protein_g: it.protein_g,
+          carb_g: it.carb_g,
+          fat_g: it.fat_g,
+          fibre_g: it.fibre_g
         }));
       lastTotals = data.totals || null;
-      const unmatched = (data.items || []).filter((it) => it.matched === false).map((it) => ({ name: it.name, note: 'Not in catalogue' }));
+      lastSuggestions = (data.suggestions && data.suggestions.suggestions) || [];
+      lastIsDemo = false;
+      if (data.proteinTarget_g) proteinTarget = data.proteinTarget_g;
+      const unmatched = (data.items || [])
+        .filter((it) => it.matched === false)
+        .map((it) => ({ name: it.name, note: 'Not in our catalogue. Adjust the grams or remove it.' }));
       renderPending(unmatched);
-      setStatus(textStatus, 'Parsed. Adjust portions if needed, then add to today.');
     } catch (e) {
+      setStatus(textStatus, '');
       setError(textErr, e.message || 'Parse failed');
     } finally {
       analyseBtn.disabled = false;
     }
   });
-  textCard.append(textField, textErr, textStatus, analyseBtn);
+
+  textCard.append(textField, textErr, textStatus, textActions);
   logPanel.appendChild(textCard);
 
-  // Pending results
+  function loadDemoMeal() {
+    const demo = buildDemoMeal();
+    pendingItems = demo.items.map((it) => ({
+      name: it.name,
+      grams: it.grams,
+      portions: it.portions,
+      mealType: it.mealType,
+      kcal: it.kcal,
+      protein_g: it.protein_g,
+      carb_g: it.carb_g,
+      fat_g: it.fat_g,
+      fibre_g: it.fibre_g,
+      source: 'demo'
+    }));
+    lastTotals = demo.totals;
+    lastSuggestions = demo.suggestions;
+    lastIsDemo = true;
+    setStatus(photoStatus, 'Demo meal: no AI call made.');
+    setStatus(textStatus, 'Demo meal: no AI call made.');
+    setError(photoErr, '');
+    setError(textErr, '');
+    renderPending([]);
+  }
+
+  demoBtnPhoto.addEventListener('click', loadDemoMeal);
+  demoBtnText.addEventListener('click', loadDemoMeal);
+
+  // Review / result
   const resultCard = el('div', 'food-card');
   resultCard.appendChild(el('h2', '', 'Review & save'));
+  resultCard.appendChild(
+    el('p', 'food-card-desc', 'Check portions, then add the meal to today’s log.')
+  );
+  const heroKcal = el('div', 'food-kcal-hero');
   const pendingBox = el('div', '');
   const totalsBox = el('div', 'food-totals');
+  const reviewProtein = el('div', 'food-review-protein');
+  const balanceBox = el('div', 'food-balance');
   const unmatchedBox = el('div', '');
   const saveErr = el('div', '');
   const saveBtn = el('button', 'food-btn', 'Add to today');
@@ -309,12 +508,23 @@
     clear(pendingBox);
     clear(totalsBox);
     clear(unmatchedBox);
+    clear(heroKcal);
+    clear(reviewProtein);
+    clear(balanceBox);
+
     if (!pendingItems.length) {
       saveBtn.disabled = true;
       pendingBox.appendChild(el('p', 'food-status', 'No matched items yet.'));
       return;
     }
     saveBtn.disabled = false;
+
+    // Table header
+    const table = el('div', 'food-table-wrap');
+    const head = el('div', 'food-table-head');
+    ['Name', 'Portion', 'kcal', 'Protein'].forEach((h) => head.appendChild(el('span', '', h)));
+    table.appendChild(head);
+
     pendingItems.forEach((item, idx) => {
       const row = el('div', 'food-edit-row');
       const nameIn = document.createElement('input');
@@ -333,6 +543,12 @@
         const g = Number(gramsIn.value);
         pendingItems[idx].grams = Number.isFinite(g) && g > 0 ? g : undefined;
       });
+      const kcalCell = el('span', 'food-cell', item.kcal != null ? String(Math.round(item.kcal)) : '—');
+      const proCell = el(
+        'span',
+        'food-cell',
+        item.protein_g != null ? String(item.protein_g) + ' g' : '—'
+      );
       const mealSel = document.createElement('select');
       ['breakfast', 'lunch', 'dinner', 'snack', 'other'].forEach((m) => {
         const o = document.createElement('option');
@@ -350,26 +566,74 @@
         pendingItems.splice(idx, 1);
         renderPending(unmatched);
       });
-      row.append(nameIn, gramsIn, mealSel, rm);
+      row.append(nameIn, gramsIn, kcalCell, proCell, mealSel, rm);
       pendingBox.appendChild(row);
     });
-    if (lastTotals) {
-      [
-        ['kcal', lastTotals.kcal],
-        ['protein g', lastTotals.protein_g],
-        ['carbs g', lastTotals.carb_g],
-        ['fat g', lastTotals.fat_g]
-      ].forEach(([label, val]) => {
-        const card = el('div', 'food-total-card');
-        card.appendChild(el('span', '', label));
-        card.appendChild(el('strong', '', val != null ? String(val) : '—'));
-        totalsBox.appendChild(card);
+
+    // Hero kcal
+    const kcal = lastTotals && lastTotals.kcal != null ? Math.round(lastTotals.kcal) : '—';
+    heroKcal.appendChild(el('strong', 'food-kcal-num', String(kcal)));
+    heroKcal.appendChild(el('span', 'food-kcal-label', 'kcal estimated'));
+
+    // Macro cards
+    const macros = [
+      ['Protein', lastTotals && lastTotals.protein_g, 'g'],
+      ['Carbs', lastTotals && lastTotals.carb_g, 'g'],
+      ['Fat', lastTotals && lastTotals.fat_g, 'g'],
+      ['Fibre', lastTotals && (lastTotals.fibre_g != null ? lastTotals.fibre_g : '—'), 'g']
+    ];
+    macros.forEach(([label, val, unit]) => {
+      const card = el('div', 'food-total-card');
+      card.appendChild(el('span', '', label));
+      card.appendChild(
+        el('strong', '', val != null && val !== '—' ? String(val) + ' ' + unit : '—')
+      );
+      totalsBox.appendChild(card);
+    });
+
+    // Protein progress vs target
+    const eatenP = (lastTotals && lastTotals.protein_g) || 0;
+    reviewProtein.appendChild(
+      el(
+        'p',
+        'food-status',
+        eatenP + ' g of ' + proteinTarget + ' g protein today (this meal shown)'
+      )
+    );
+    const bar = el('div', 'food-progress');
+    const fill = document.createElement('span');
+    const pct = proteinTarget > 0 ? Math.min(100, Math.round((eatenP / proteinTarget) * 100)) : 0;
+    fill.style.width = pct + '%';
+    bar.appendChild(fill);
+    reviewProtein.appendChild(bar);
+
+    // Balance suggestions
+    if (lastSuggestions && lastSuggestions.length) {
+      balanceBox.appendChild(el('p', 'food-balance-title', 'Balance your plate'));
+      lastSuggestions.slice(0, 2).forEach((s) => {
+        balanceBox.appendChild(
+          el(
+            'span',
+            'food-chip',
+            (s.name || '') +
+              (s.protein_g != null ? ' · ' + s.protein_g + ' g protein' : '') +
+              (s.kcal != null ? ' · ' + s.kcal + ' kcal' : '')
+          )
+        );
       });
     }
+
     if (unmatched && unmatched.length) {
-      unmatchedBox.appendChild(el('p', 'food-status', 'Unmatched (not saved):'));
       unmatched.forEach((u) => {
-        unmatchedBox.appendChild(el('p', 'food-error', (u.name || '') + (u.note ? ' — ' + u.note : '')));
+        unmatchedBox.appendChild(
+          el(
+            'p',
+            'food-error',
+            (u.name || 'Item') +
+              ' — ' +
+              (u.note || 'Not in our catalogue. Adjust the grams or remove it.')
+          )
+        );
       });
     }
   }
@@ -385,12 +649,18 @@
         portions: it.portions || 1,
         mealType: it.mealType || 'other'
       }));
-      await api('/api/food/log', {
+      const data = await api('/api/food/log', {
         method: 'POST',
         body: { entries, date: dateInput.value || todayStr() }
       });
+      if (lastIsDemo && data.saved) {
+        const ids = readDemoIds().concat((data.saved || []).map((s) => s.id).filter(Boolean));
+        writeDemoIds(ids);
+      }
       pendingItems = [];
       lastTotals = null;
+      lastSuggestions = [];
+      lastIsDemo = false;
       renderPending([]);
       setStatus(saveErr, 'Saved to log.');
       await loadDailyLog();
@@ -400,12 +670,24 @@
     }
   });
 
-  resultCard.append(pendingBox, totalsBox, unmatchedBox, saveErr, saveBtn);
+  resultCard.append(
+    heroKcal,
+    pendingBox,
+    totalsBox,
+    reviewProtein,
+    balanceBox,
+    unmatchedBox,
+    saveErr,
+    saveBtn
+  );
   logPanel.appendChild(resultCard);
 
   // Daily log
   const dailyCard = el('div', 'food-card');
   dailyCard.appendChild(el('h2', '', 'Daily log'));
+  dailyCard.appendChild(
+    el('p', 'food-card-desc', 'Today’s meals grouped by type, with running totals.')
+  );
   const dateRow = el('div', 'food-row');
   const dateField = el('div', 'food-field');
   dateField.appendChild(el('label', '', 'Date'));
@@ -415,35 +697,79 @@
   dateField.appendChild(dateInput);
   const refreshBtn = el('button', 'food-btn secondary', 'Refresh');
   refreshBtn.type = 'button';
-  dateRow.append(dateField, refreshBtn);
+  const clearDemoBtn = el('button', 'food-btn secondary', 'Clear demo entries');
+  clearDemoBtn.type = 'button';
+  dateRow.append(dateField, refreshBtn, clearDemoBtn);
   const dailyErr = el('div', '');
+  const daySummaryBox = el('div', 'food-day-summary');
   const dailyBody = el('div', '');
   const proteinBox = el('div', '');
   const suggestBox = el('div', 'food-chips');
 
   async function loadDailyLog() {
-    if (!ensureAuth()) return;
+    if (!ensureAuth()) {
+      clear(dailyBody);
+      dailyBody.appendChild(
+        el(
+          'p',
+          'food-status',
+          'No meals logged yet today. Analyse a photo or load the demo meal to start.'
+        )
+      );
+      return;
+    }
     setError(dailyErr, '');
     setStatus(dailyBody, 'Loading…');
     clear(proteinBox);
     clear(suggestBox);
+    clear(daySummaryBox);
     try {
       const data = await api('/api/food/log?date=' + encodeURIComponent(dateInput.value || todayStr()));
       clear(dailyBody);
       const entries = data.entries || [];
+      const totals = data.totals || {};
+      if (data.proteinTarget_g) proteinTarget = data.proteinTarget_g;
+
+      // Day summary card
+      daySummaryBox.appendChild(
+        el(
+          'div',
+          'food-summary-line',
+          Math.round(totals.kcal || 0) +
+            ' kcal · ' +
+            (totals.protein_g != null ? totals.protein_g : 0) +
+            ' g protein · ' +
+            entries.length +
+            ' entries'
+        )
+      );
+
       if (!entries.length) {
-        dailyBody.appendChild(el('p', 'food-status', 'No entries for this day.'));
+        dailyBody.appendChild(
+          el(
+            'p',
+            'food-status',
+            'No meals logged yet today. Analyse a photo or load the demo meal to start.'
+          )
+        );
       } else {
+        const order = ['breakfast', 'lunch', 'dinner', 'snack', 'other'];
         const groups = {};
         entries.forEach((e) => {
-          const mt = e.meal_type || 'other';
+          const mt = (e.meal_type || 'other').toLowerCase();
           if (!groups[mt]) groups[mt] = [];
           groups[mt].push(e);
         });
-        Object.keys(groups).forEach((mt) => {
+        const keys = order.filter((k) => groups[k]).concat(Object.keys(groups).filter((k) => !order.includes(k)));
+        keys.forEach((mt) => {
           const g = el('div', 'food-meal-group');
-          g.appendChild(el('h3', '', mt));
+          const label = mt.charAt(0).toUpperCase() + mt.slice(1);
+          g.appendChild(el('h3', '', label));
+          let subKcal = 0;
+          let subP = 0;
           groups[mt].forEach((entry) => {
+            subKcal += entry.kcal || 0;
+            subP += entry.protein_g || 0;
             const row = el('div', 'food-entry');
             const left = el('div', '');
             left.appendChild(
@@ -454,7 +780,7 @@
                   ' · ' +
                   (entry.grams != null ? entry.grams + ' g' : '') +
                   ' · ' +
-                  (entry.kcal != null ? entry.kcal + ' kcal' : '')
+                  (entry.kcal != null ? Math.round(entry.kcal) + ' kcal' : '')
               )
             );
             left.appendChild(
@@ -474,6 +800,8 @@
             del.addEventListener('click', async () => {
               try {
                 await api('/api/food/log/' + encodeURIComponent(entry.id), { method: 'DELETE' });
+                const ids = readDemoIds().filter((id) => id !== entry.id);
+                writeDemoIds(ids);
                 await loadDailyLog();
               } catch (err) {
                 setError(dailyErr, err.message || 'Delete failed');
@@ -482,25 +810,25 @@
             row.append(left, del);
             g.appendChild(row);
           });
+          g.appendChild(
+            el(
+              'p',
+              'food-subtotal',
+              'Subtotal: ' + Math.round(subKcal) + ' kcal · ' + Math.round(subP * 10) / 10 + ' g protein'
+            )
+          );
           dailyBody.appendChild(g);
         });
       }
 
-      const totals = data.totals || {};
-      const target = data.proteinTarget_g != null ? data.proteinTarget_g : null;
       const eaten = totals.protein_g != null ? totals.protein_g : 0;
       proteinBox.appendChild(
-        el(
-          'p',
-          'food-status',
-          'Protein: ' + eaten + (target != null ? ' / ' + target + ' g target' : ' g')
-        )
+        el('p', 'food-status', 'Protein: ' + eaten + ' / ' + proteinTarget + ' g target')
       );
       const bar = el('div', 'food-progress');
       const fill = document.createElement('span');
-      let pct = 0;
-      if (target && target > 0) pct = Math.min(100, Math.round((eaten / target) * 100));
-      fill.style.width = pct + '%';
+      fill.style.width =
+        proteinTarget > 0 ? Math.min(100, Math.round((eaten / proteinTarget) * 100)) + '%' : '0%';
       bar.appendChild(fill);
       proteinBox.appendChild(bar);
 
@@ -508,14 +836,15 @@
       if (sug.length) {
         suggestBox.appendChild(el('p', 'food-status', 'Suggestions to close the gap:'));
         sug.forEach((s) => {
-          const chip = el(
-            'span',
-            'food-chip',
-            (s.name || '') +
-              (s.protein_g != null ? ' · ' + s.protein_g + ' g protein' : '') +
-              (s.kcal != null ? ' · ' + s.kcal + ' kcal' : '')
+          suggestBox.appendChild(
+            el(
+              'span',
+              'food-chip',
+              (s.name || '') +
+                (s.protein_g != null ? ' · ' + s.protein_g + ' g protein' : '') +
+                (s.kcal != null ? ' · ' + s.kcal + ' kcal' : '')
+            )
           );
-          suggestBox.appendChild(chip);
         });
       }
     } catch (e) {
@@ -524,15 +853,42 @@
     }
   }
 
+  clearDemoBtn.addEventListener('click', async () => {
+    if (!ensureAuth()) return;
+    const ids = readDemoIds();
+    if (!ids.length) {
+      setStatus(dailyErr, 'No demo entries to clear.');
+      return;
+    }
+    clearDemoBtn.disabled = true;
+    try {
+      for (const id of ids) {
+        try {
+          await api('/api/food/log/' + encodeURIComponent(id), { method: 'DELETE' });
+        } catch (_) {
+          /* already gone */
+        }
+      }
+      writeDemoIds([]);
+      setStatus(dailyErr, 'Demo entries cleared.');
+      await loadDailyLog();
+    } finally {
+      clearDemoBtn.disabled = false;
+    }
+  });
+
   refreshBtn.addEventListener('click', () => loadDailyLog());
   dateInput.addEventListener('change', () => loadDailyLog());
-  dailyCard.append(dateRow, dailyErr, proteinBox, suggestBox, dailyBody);
+  dailyCard.append(dateRow, dailyErr, daySummaryBox, proteinBox, suggestBox, dailyBody);
   logPanel.appendChild(dailyCard);
 
   // ========== MEAL PLAN ==========
   const planPanel = panels.plan;
   const planCard = el('div', 'food-card');
   planCard.appendChild(el('h2', '', 'Meal plan'));
+  planCard.appendChild(
+    el('p', 'food-card-desc', 'Generate a simple multi-day plan from the Indian foods catalogue.')
+  );
   const planControls = el('div', 'food-grid-2');
 
   function makeSelect(label, options, id) {
@@ -581,9 +937,7 @@
       ['north', 'North'],
       ['south', 'South'],
       ['east', 'East'],
-      ['west', 'West'],
-      ['central', 'Central'],
-      ['northeast', 'Northeast']
+      ['west', 'West']
     ],
     'foodRegion'
   );
@@ -641,9 +995,7 @@
         });
         planBody.appendChild(box);
       });
-      if (!(data.plan || []).length) {
-        planBody.appendChild(el('p', 'food-status', 'No plan returned.'));
-      }
+      if (!(data.plan || []).length) planBody.appendChild(el('p', 'food-status', 'No plan returned.'));
     } catch (e) {
       clear(planBody);
       setError(planErr, e.message || 'Plan failed');
@@ -658,6 +1010,7 @@
   const subsPanel = panels.subs;
   const subsCard = el('div', 'food-card');
   subsCard.appendChild(el('h2', '', 'Substitutions'));
+  subsCard.appendChild(el('p', 'food-card-desc', 'Find similar foods by name under a diet filter.'));
   const subsField = el('div', 'food-field');
   subsField.appendChild(el('label', '', 'Food name or id'));
   const subsInput = document.createElement('input');
@@ -689,13 +1042,10 @@
     setStatus(subsBody, 'Looking up…');
     try {
       let foodId = q;
-      // Resolve name → id via parse-text (no /api/food/search in backend)
       if (!/^[a-z0-9-]+$/i.test(q) || q.includes(' ')) {
         const parsed = await api('/api/food/parse-text', { method: 'POST', body: { text: q } });
         const matched = (parsed.items || []).find((it) => it.matched !== false && it.food_id);
-        if (!matched) {
-          throw new Error('No catalogue match for that name.');
-        }
+        if (!matched) throw new Error('No catalogue match for that name.');
         foodId = matched.food_id;
       }
       const data = await api(
@@ -737,7 +1087,7 @@
   const groceryCard = el('div', 'food-card');
   groceryCard.appendChild(el('h2', '', 'Grocery list'));
   groceryCard.appendChild(
-    el('p', 'food-status', 'Uses foods from the last generated meal plan. Generate a plan first, then select items.')
+    el('p', 'food-card-desc', 'Uses foods from the last generated meal plan.')
   );
   const groceryListBox = el('div', '');
   const groceryBtn = el('button', 'food-btn', 'Build grocery list');
@@ -795,9 +1145,7 @@
         });
         groceryBody.appendChild(box);
       });
-      if (!Object.keys(groups).length) {
-        groceryBody.appendChild(el('p', 'food-status', 'Empty list.'));
-      }
+      if (!Object.keys(groups).length) groceryBody.appendChild(el('p', 'food-status', 'Empty list.'));
     } catch (e) {
       clear(groceryBody);
       setError(groceryErr, e.message || 'Grocery list failed');
@@ -806,7 +1154,6 @@
     }
   });
 
-  // refresh checks when opening grocery tab
   root.querySelector('[data-food-tab="grocery"]')?.addEventListener('click', () => {
     renderGroceryChecks();
   });
@@ -814,16 +1161,24 @@
   groceryCard.append(groceryListBox, groceryBtn, groceryErr, groceryBody);
   groceryPanel.appendChild(groceryCard);
 
-  // Init
-  if (ensureAuth()) {
-    loadDailyLog();
+  // Init — always show shell; demo works without login
+  ensureAuth();
+  if (getToken()) loadDailyLog();
+  else {
+    dailyBody.appendChild(
+      el(
+        'p',
+        'food-status',
+        'No meals logged yet today. Analyse a photo or load the demo meal to start.'
+      )
+    );
   }
 
-  // Re-check token when navigating to calorie
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-target="calorie"]');
     if (b) {
-      if (ensureAuth()) loadDailyLog();
+      ensureAuth();
+      if (getToken()) loadDailyLog();
     }
   });
 })();
