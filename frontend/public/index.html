@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="css/pace.css">
 <link rel="stylesheet" href="css/ovula-home.css">
 <link rel="stylesheet" href="css/food.css">
+<link rel="stylesheet" href="css/auth.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/orb/orb.css">
@@ -84,7 +85,7 @@
       </button>
     </div>
     <div class="rail-foot">
-      <div class="rail-foot-chip" title="Session">
+      <div class="rail-foot-chip" title="Session" data-auth-open>
         <span class="rail-foot-avatar" aria-hidden="true"><img src="assets/vyora-logo.png" alt="" /></span>
         <span class="rail-foot-meta">
           <strong class="rail-foot-name">Guest</strong>
@@ -2015,6 +2016,7 @@
       <!-- populated by js/food.js -->
     </div>
   </section>
+  <div class="auth-modal-backdrop" id="authModal" hidden></div>
   </main>
 
   </main>
@@ -2052,6 +2054,7 @@ document.getElementById('heroGuestBtn')?.addEventListener('click', function () {
 document.querySelector('.hero-auth-login')?.addEventListener('click', function (e) { e.preventDefault(); });
 </script>
 <script src="js/food.js" defer></script>
+<script src="js/auth-ui.js" defer></script>
 <script src="js/interactions.js"></script>
 <script type="module" src="js/CrystalizedBall.js"></script>
 </html>
