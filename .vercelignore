@@ -1,0 +1,9 @@
+node_modules
+.env
+.env.*
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+database/test_*
+.git

@@ -5,11 +5,14 @@
       "src": "api/index.js",
       "use": "@vercel/node",
       "config": {
-        "includeFiles": ["frontend/public/**", "backend/data/**"]
+        "includeFiles": [
+          "frontend/public/**",
+          "backend/data/**",
+          "database/schema.sql",
+          "database/migrations/**"
+        ]
       }
     }
   ],
-  "routes": [
-    { "src": "/(.*)", "dest": "api/index.js" }
-  ]
+  "routes": [{ "src": "/(.*)", "dest": "api/index.js" }]
 }
