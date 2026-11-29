@@ -3,6 +3,7 @@
  */
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
+import { OAuth2Client } from 'google-auth-library';
 import { db, isoNow } from '../db.js';
 import { id, str, validEmail } from '../utils/helpers.js';
 import { authOnly, secret } from '../middleware/auth.js';
@@ -102,6 +103,56 @@ export function registerAuthRoutes(app) {
     } catch (e) {
       console.error(e);
       res.status(500).json({ error: 'Login failed.' });
+    }
+  });
+
+  app.post('/api/auth/google', async (req, res) => {
+    try {
+      const clientId = (process.env.GOOGLE_CLIENT_ID || '').trim();
+      if (!clientId) return res.status(503).json({ error: 'Google sign-in is not configured.' });
+      const credential = String(req.body?.credential || '');
+      if (!credential) return res.status(400).json({ error: 'Missing Google credential.' });
+
+      let payload;
+      try {
+        const ticket = await new OAuth2Client(clientId).verifyIdToken({ idToken: credential, audience: clientId });
+        payload = ticket.getPayload();
+      } catch {
+        return res.status(401).json({ error: 'Google sign-in failed. Try again.' });
+      }
+      if (!payload || !payload.email || !payload.email_verified) {
+        return res.status(401).json({ error: 'Your Google email is not verified.' });
+      }
+
+      const email = String(payload.email).toLowerCase();
+      const cols = 'SELECT id,email,password_hash,display_name,phone,is_guest,email_verified,phone_verified FROM users';
+      let u = db.prepare(`${cols} WHERE email=?`).get(email);
+      if (!u) {
+        const userId = id(), now = isoNow();
+        const displayName = str(payload.name || 'VYORA User', 60) || 'VYORA User';
+        db.prepare(
+          'INSERT INTO users(id,email,password_hash,display_name,phone,created_at,updated_at,is_guest,email_verified,phone_verified) VALUES(?,?,?,?,?,?,?,0,1,0)'
+        ).run(userId, email, null, displayName, null, now, now);
+        db.prepare('INSERT INTO profiles(user_id,profile_json,updated_at) VALUES(?,?,?)').run(userId, '{}', now);
+        u = db.prepare(`${cols} WHERE id=?`).get(userId);
+      } else if (!u.email_verified) {
+        db.prepare('UPDATE users SET email_verified=1, updated_at=? WHERE id=?').run(isoNow(), u.id);
+        u.email_verified = 1;
+      }
+
+      const { token, expiresIn } = issueToken(u);
+      logAudit({ actorId: u.id, action: 'auth.google_login', targetType: 'user', targetId: u.id });
+      res.json({
+        token,
+        expiresIn,
+        user: {
+          id: u.id, email: u.email, phone: u.phone || null, displayName: u.display_name,
+          isGuest: false, emailVerified: true, phoneVerified: !!u.phone_verified
+        }
+      });
+    } catch (e) {
+      console.error(e);
+      res.status(500).json({ error: 'Google sign-in failed. Try again.' });
     }
   });
 

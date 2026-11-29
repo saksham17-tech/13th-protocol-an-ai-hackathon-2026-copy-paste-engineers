@@ -111,9 +111,12 @@
       makeLink('Forgot password?', function () { showView('forgot'); }),
       makeLink('Create account', function () { showView('register'); })
     );
-    root.append(email.wrap, pass.wrap, msg, submit, links);
+    var googleWrap = el('div', 'auth-google');
+    googleWrap.id = 'authGoogleWrap';
+    var divider = el('p', 'auth-divider', 'or');
+    root.append(googleWrap, divider, email.wrap, pass.wrap, msg, submit, links);
     root.addEventListener('submit', function (e) { e.preventDefault(); doLogin(); });
-    refs.login = { root: root, email: email, pass: pass, msg: msg, submit: submit };
+    refs.login = { root: root, email: email, pass: pass, msg: msg, submit: submit, googleWrap: googleWrap, divider: divider };
     return root;
   }
 
@@ -244,6 +247,7 @@
     state.trigger = document.activeElement;
     refs.modal.hidden = false;
     showView(view || 'login');
+    renderGoogleButton();
   }
 
   function clearSecrets() {
@@ -397,6 +401,64 @@
     }
   }
 
+  /* ---------- Google sign-in ---------- */
+
+  var googleReady = false;
+
+  function readGoogleClientId() {
+    var meta = document.querySelector('meta[name="vyora-google-client-id"]');
+    var value = meta ? String(meta.getAttribute('content') || '').trim() : '';
+    return value.indexOf('PASTE_') === 0 ? '' : value;
+  }
+
+  function hideGoogle() {
+    refs.login.googleWrap.hidden = true;
+    refs.login.divider.hidden = true;
+  }
+
+  async function handleGoogleCredential(response) {
+    var r = refs.login;
+    setMsg(r.msg, '');
+    var a = api();
+    if (!a || !response || !response.credential) {
+      setMsg(r.msg, 'Google sign-in did not complete. Try again.', 'error');
+      return;
+    }
+    try {
+      await a.googleLogin(response.credential);
+      await refreshCard();
+      closeModal();
+      toast('Signed in with Google');
+    } catch (err) {
+      setMsg(r.msg, errText(err, 'Google sign-in failed. Try again.'), 'error');
+    }
+  }
+
+  function renderGoogleButton() {
+    var wrap = refs.login.googleWrap;
+    if (!googleReady || wrap.hidden) return;
+    wrap.replaceChildren();
+    window.google.accounts.id.renderButton(wrap, {
+      theme: 'outline', size: 'large', text: 'continue_with', shape: 'rectangular', width: 320
+    });
+  }
+
+  function initGoogle(attempts) {
+    var clientId = readGoogleClientId();
+    if (!clientId) { hideGoogle(); return; }
+    if (!(window.google && window.google.accounts && window.google.accounts.id)) {
+      if ((attempts || 0) < 40) setTimeout(function () { initGoogle((attempts || 0) + 1); }, 250);
+      else hideGoogle();
+      return;
+    }
+    window.google.accounts.id.initialize({
+      client_id: clientId,
+      callback: handleGoogleCredential
+    });
+    googleReady = true;
+    renderGoogleButton();
+  }
+
   /* ---------- sidebar card: name, state, logout ---------- */
 
   function renderLogout(signedIn) {
@@ -479,11 +541,12 @@
 
   function init() {
     refs.modal = document.getElementById('authModal');
-    refs.chip = document.querySelector('[data-auth-open]');
+    refs.chip = document.querySelector('.rail-foot-chip[data-auth-open]');
     if (!refs.modal) return;
     buildModal();
     document.querySelectorAll('[data-auth-open]').forEach(bindTrigger);
     document.addEventListener('keydown', onKeydown);
+    initGoogle(0);
     refreshCard();
   }
 

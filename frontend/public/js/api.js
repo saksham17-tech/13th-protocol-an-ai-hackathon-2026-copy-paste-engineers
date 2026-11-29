@@ -29,6 +29,7 @@
     // Auth & OTP verification
     register:async(email,password,displayName,phone)=>{const data=await post('/api/auth/register',{email,password,displayName,phone});if(data.token){token=data.token;localStorage.setItem('vyoraSessionToken',token);}return data;},
     login:async(email,password)=>{const data=await post('/api/auth/login',{email,password});if(data.token){token=data.token;localStorage.setItem('vyoraSessionToken',token);}return data;},
+    googleLogin:async(credential)=>{const data=await post('/api/auth/google',{credential});if(data.token){token=data.token;localStorage.setItem('vyoraSessionToken',token);}return data;},
     logout:async()=>{try{await post('/api/auth/logout',{});}finally{localStorage.removeItem('vyoraSessionToken');token=null;}},
     linkGuest:async(email,password,displayName)=>{const data=await post('/api/auth/link-guest',{email,password,displayName});if(data.token){token=data.token;localStorage.setItem('vyoraSessionToken',token);}return data;},
     requestOtp:(channel,destination)=>post('/api/auth/verify/request',{channel,destination}),

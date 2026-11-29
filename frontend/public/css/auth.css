@@ -28,3 +28,13 @@
 .auth-logout{margin-top:8px;width:100%;padding:7px 10px;border-radius:8px;border:1px solid var(--line,#d9d6d0);background:transparent;color:inherit;font:inherit;font-size:.8rem;cursor:pointer}
 .auth-logout:disabled{opacity:.6}
 @media (max-width:420px){.auth-dialog{padding:16px}}
+.auth-google{display:flex;justify-content:center;min-height:44px;margin-bottom:4px}
+.auth-google[hidden]{display:none !important}
+.auth-divider{text-align:center;color:var(--muted,#6c6b70);font-size:.8rem;margin:10px 0}
+.auth-divider[hidden]{display:none !important}
+
+/* Keep the custom cursor visible above the modal, and show a text cursor on fields */
+.has-fancy-cursor .vyora-cursor{z-index:450 !important}
+.has-fancy-cursor .auth-modal-backdrop,.has-fancy-cursor .auth-modal-backdrop *{cursor:none !important}
+.has-fancy-cursor .auth-modal-backdrop .auth-input{cursor:text !important}
+.hero-auth .hero-auth-login.btn.ghost{cursor:pointer}
